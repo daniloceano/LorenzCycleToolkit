@@ -87,4 +87,4 @@ futura não é garantida; um novo download deve ser conferido contra os sha256 d
 
 ## 7. Fechamento (D-044)
 
-_(preenchido no commit de encerramento: aprovado pelo responsável, PR #N)_
+Aprovado pelo responsável, PR #94.
