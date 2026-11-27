@@ -43,6 +43,12 @@ def sample_args():
     return args
 
 
+def write_stub(path, *args, **kwargs):
+    """Stand-in for Dataset.to_netcdf: creates the file it is asked to write."""
+    with open(path, "w") as f:
+        f.write("mock netcdf data")
+
+
 @pytest.fixture
 def app_logger():
     """Create a logger for testing."""
@@ -84,6 +90,7 @@ class TestGetCDSAPIData:
         
         # Mock xarray operations
         mock_ds = MagicMock()
+        mock_ds.to_netcdf.side_effect = write_stub  # the output is written under a temporary name
         mock_open_dataset.return_value = mock_ds
         mock_concat.return_value = mock_ds
 
@@ -131,6 +138,7 @@ class TestGetCDSAPIData:
         
         # Mock xarray operations
         mock_ds = MagicMock()
+        mock_ds.to_netcdf.side_effect = write_stub  # the output is written under a temporary name
         mock_open_dataset.return_value = mock_ds
         mock_concat.return_value = mock_ds
 
@@ -169,6 +177,7 @@ class TestGetCDSAPIData:
         
         # Mock xarray operations
         mock_ds = MagicMock()
+        mock_ds.to_netcdf.side_effect = write_stub  # the output is written under a temporary name
         mock_open_dataset.return_value = mock_ds
         mock_concat.return_value = mock_ds
 
@@ -199,6 +208,7 @@ class TestGetCDSAPIData:
         
         # Mock xarray operations
         mock_ds = MagicMock()
+        mock_ds.to_netcdf.side_effect = write_stub  # the output is written under a temporary name
         mock_open_dataset.return_value = mock_ds
         mock_concat.return_value = mock_ds
 
@@ -237,6 +247,7 @@ class TestGetCDSAPIData:
         
         # Mock xarray operations
         mock_ds = MagicMock()
+        mock_ds.to_netcdf.side_effect = write_stub  # the output is written under a temporary name
         mock_open_dataset.return_value = mock_ds
         mock_concat.return_value = mock_ds
 
@@ -267,6 +278,7 @@ class TestGetCDSAPIData:
         
         # Mock xarray operations
         mock_ds = MagicMock()
+        mock_ds.to_netcdf.side_effect = write_stub  # the output is written under a temporary name
         mock_open_dataset.return_value = mock_ds
         mock_concat.return_value = mock_ds
 
@@ -299,6 +311,7 @@ class TestGetCDSAPIData:
         
         # Mock xarray operations
         mock_ds = MagicMock()
+        mock_ds.to_netcdf.side_effect = write_stub  # the output is written under a temporary name
         mock_open_dataset.return_value = mock_ds
         mock_concat.return_value = mock_ds
 
@@ -365,6 +378,7 @@ class TestGetCDSAPIData:
         
         # Mock xarray operations
         mock_ds = MagicMock()
+        mock_ds.to_netcdf.side_effect = write_stub  # the output is written under a temporary name
         mock_open_dataset.return_value = mock_ds
         mock_concat.return_value = mock_ds
 
@@ -403,6 +417,7 @@ class TestGetCDSAPIData:
         
         # Mock xarray operations
         mock_ds = MagicMock()
+        mock_ds.to_netcdf.side_effect = write_stub  # the output is written under a temporary name
         mock_open_dataset.return_value = mock_ds
         mock_concat.return_value = mock_ds
 
@@ -429,6 +444,7 @@ class TestGetCDSAPIData:
         
         # Mock xarray operations
         mock_ds = MagicMock()
+        mock_ds.to_netcdf.side_effect = write_stub  # the output is written under a temporary name
         mock_open_dataset.return_value = mock_ds
         mock_concat.return_value = mock_ds
 
@@ -471,6 +487,7 @@ class TestGetCDSAPIData:
         
         # Mock xarray operations
         mock_ds = MagicMock()
+        mock_ds.to_netcdf.side_effect = write_stub  # the output is written under a temporary name
         mock_open_dataset.return_value = mock_ds
         mock_concat.return_value = mock_ds
 
@@ -486,6 +503,33 @@ class TestGetCDSAPIData:
         # Should include December and January
         assert "12" in months_requested
         assert "01" in months_requested
+
+
+def test_failure_while_writing_leaves_no_destination_or_temporary(sample_track, app_logger, tmp_path):
+    """A failure during the final write leaves neither the destination nor <infile>.cdsapi-tmp.nc."""
+    from src.utils.tools import get_cdsapi_data
+
+    args = argparse.Namespace(infile=str(tmp_path / "era5.nc"), time_resolution=3)
+
+    def partial_write(path, *a, **k):
+        with open(path, "w") as f:
+            f.write("partial")
+        raise OSError("disk full")
+
+    def create_temp_file(dataset, request, output_path):
+        with open(output_path, "w") as f:
+            f.write("mock netcdf data")
+
+    with patch("cdsapi.Client") as client_class, patch("xarray.open_dataset") as opened, \
+            patch("xarray.concat") as concat:
+        client_class.return_value.retrieve.side_effect = create_temp_file
+        ds = MagicMock()
+        ds.to_netcdf.side_effect = partial_write
+        opened.return_value = concat.return_value = ds
+        with pytest.raises(OSError, match="disk full"):
+            get_cdsapi_data(args, sample_track, app_logger)
+    assert not os.path.exists(args.infile)
+    assert not os.path.exists(f"{args.infile}.cdsapi-tmp.nc")
 
 
 if __name__ == "__main__":
