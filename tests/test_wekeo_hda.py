@@ -62,9 +62,11 @@ def netcdf_bytes(ds, tmp_path, name):
 
 # ------------------------------------------------------------------ simulated hda
 class FakeResponse:
-    def __init__(self, body, with_length=True, status=200):
+    def __init__(self, body, with_length=True, status=200, declared=None):
+        # declared: the Content-Length the server announces (default: the length of the body)
         self.body, self.status_code = body, status
-        self.headers = {"Content-Length": str(len(body))} if with_length else {}
+        announced = len(body) if declared is None else declared
+        self.headers = {"Content-Length": str(announced)} if with_length else {}
 
     def __enter__(self):
         return self
@@ -88,8 +90,12 @@ class FakeClient:
 
     timeout = 5
 
-    def __init__(self, tmp_path, with_length=True, pending=0):
+    def __init__(self, tmp_path, with_length=True, pending=0, truncated=()):
+        # truncated: (order id, number of the GET of that order) pairs, 1-based, whose body is cut
+        # short (60 % of the file), as when the connection drops without an error; the
+        # Content-Length, when announced, is the one of the whole file
         self.tmp_path, self.with_length, self.pending = tmp_path, with_length, pending
+        self.truncated = set(truncated)
         self.calls, self.orders = [], {}
         self.session = types.SimpleNamespace(get=self._get)
 
@@ -123,7 +129,16 @@ class FakeClient:
         times = [pd.Timestamp(y, m, int(d), int(t[:2])) for d in q["day"] for t in q["time"]]
         west, south, east, north = q["bbox"]
         body = netcdf_bytes(truth(times, north, west, south, east), self.tmp_path, f"{order_id}.nc")
+        number = sum(1 for kind, i in self.calls if kind == "get" and i == order_id)
+        if (order_id, number) in self.truncated:
+            return FakeResponse(body[:int(len(body) * 0.6)], with_length=self.with_length, declared=len(body))
         return FakeResponse(body, with_length=self.with_length)
+
+    def gets(self, order_id):
+        return sum(1 for kind, i in self.calls if kind == "get" and i == order_id)
+
+    def searched(self):
+        return [q["month"][0] for kind, q in self.calls if kind == "search"]
 
 
 # ------------------------------------------------------------------ fixtures
@@ -349,6 +364,155 @@ def test_response_not_netcdf(tmp_path):
     bad.write_bytes(b"<html>error</html>")
     with pytest.raises(w.WekeoContentError):
         w.netcdf_members(str(bad), str(tmp_path))
+
+
+# ------------------------------------------------------------------ integrity of the downloaded file
+def no_leftovers(path):
+    """Neither the final file nor the temporary name of the assembly exists."""
+    return not os.path.exists(path) and not os.path.exists(f"{path}.wekeo-tmp.nc")
+
+
+def test_truncated_with_content_length_retries_same_order(track, tmp_path):
+    """Bytes received differ from Content-Length: the same order is downloaded again, no new order."""
+    path = tmp_path / "x.nc"
+    client = FakeClient(tmp_path, truncated={("order-1", 1)})
+    out = w.get_wekeo_data(args_for(path), track, LOGGER, client=client, sleep=lambda s: None)
+    assert client.gets("order-1") == 2 and client.gets("order-2") == 1
+    assert client.searched() == ["01", "02"]  # one search/order per month: no new order for the retry
+    with xr.open_dataset(out) as ds:
+        assert len(ds.valid_time) == 8
+
+
+def test_truncated_without_content_length_retries_same_order(track, tmp_path):
+    """No Content-Length: the cut file is caught by reading it, not accepted and not recorded as downloaded."""
+    path = tmp_path / "x.nc"
+    client = FakeClient(tmp_path, with_length=False, truncated={("order-1", 1)})
+    out = w.get_wekeo_data(args_for(path), track, LOGGER, client=client, sleep=lambda s: None)
+    assert client.gets("order-1") == 2
+    assert client.searched() == ["01", "02"]
+    with xr.open_dataset(out) as ds:
+        assert len(ds.valid_time) == 8
+    prov = json.loads((tmp_path / "x.nc.provenance.json").read_text())
+    jan = prov["requests"][0]
+    assert jan["integrity"]["content_length"] is None and jan["integrity"]["length_check"] == "absent"
+    assert jan["integrity"]["netcdf_read"] == "ok"
+    assert len(jan["integrity_failures"]) == 1 and jan["integrity_failures"][0]["attempt"] == 1
+    assert prov["bytes_received_this_run"] > sum(r["bytes"] for r in prov["requests"])  # failed try counted
+
+
+def test_persistently_truncated_without_length_fails_clearly(track, tmp_path):
+    path = tmp_path / "x.nc"
+    client = FakeClient(tmp_path, with_length=False, truncated={("order-1", 1), ("order-1", 2)})
+    with pytest.raises(w.WekeoContentError) as error:
+        w.get_wekeo_data(args_for(path), track, LOGGER, client=client, sleep=lambda s: None)
+    text = str(error.value)
+    assert "2020-01" in text and "order-1" in text and "bytes" in text
+    assert "same order" in text and "no new order" in text
+    assert client.gets("order-1") == w.DOWNLOAD_ATTEMPTS and client.searched() == ["01"]  # never a new order
+    assert no_leftovers(str(path))
+    parts = w.parts_dir(str(path))
+    assert not os.path.exists(os.path.join(parts, "wekeo_2020-01.download"))  # the cut file was deleted
+    entry = json.loads(open(w.ledger_path(str(path))).read())["orders"]["2020-01"]
+    assert entry["status"] != "downloaded" and entry["order_id"] == "order-1" and "sha256" not in entry
+    # "run again to resume the same order" is true: the next run downloads order-1 again, orders nothing new
+    client.truncated = set()
+    out = w.get_wekeo_data(args_for(path), track, LOGGER, client=client, sleep=lambda s: None)
+    assert client.searched() == ["01", "02"] and client.gets("order-1") == w.DOWNLOAD_ATTEMPTS + 1
+    with xr.open_dataset(out) as ds:
+        assert len(ds.valid_time) == 8
+
+
+def test_truncated_part_recorded_as_downloaded_is_detected(track, tmp_path):
+    """A cut part whose sha256 matches the ledger (as written by an earlier run) is not reused."""
+    path = tmp_path / "x.nc"
+    plan = w.plan_requests(track, 6)
+    jan = plan["requests"][0]["query"]
+    client = FakeClient(tmp_path)
+    client.orders["old-1"] = jan
+    full = client._get("fake://old-1", True, 5).body
+    cut = full[:int(len(full) * 0.6)]
+    client.calls.clear()
+    parts = w.parts_dir(str(path))
+    os.makedirs(parts)
+    part = os.path.join(parts, "wekeo_2020-01.download")
+    with open(part, "wb") as f:
+        f.write(cut)
+    import hashlib
+    w._save_ledger(str(path), {"2020-01": {"query": jan, "status": "downloaded", "order_id": "old-1",
+                                           "bytes": len(cut), "sha256": hashlib.sha256(cut).hexdigest()}})
+    out = w.get_wekeo_data(args_for(path), track, LOGGER, client=client, sleep=lambda s: None)
+    assert client.searched() == ["02"]  # January: no new order, only February was ordered
+    assert client.gets("old-1") == 1  # the same order downloaded again
+    with xr.open_dataset(out) as ds:
+        assert len(ds.valid_time) == 8
+
+
+def test_assembly_failure_removes_temporary_file(track, tmp_path):
+    path = tmp_path / "x.nc"
+    client = FakeClient(tmp_path)
+
+    real_write = xr.Dataset.to_netcdf
+
+    def failing_write(self, target, *a, **k):
+        if not str(target).endswith(".wekeo-tmp.nc"):  # the simulated server still writes its files
+            return real_write(self, target, *a, **k)
+        with open(target, "wb") as f:
+            f.write(b"partial")
+        raise OSError("disk full")
+
+    with patch.object(xr.Dataset, "to_netcdf", failing_write):
+        with pytest.raises(OSError, match="disk full"):
+            w.get_wekeo_data(args_for(path), track, LOGGER, client=client, sleep=lambda s: None)
+    assert no_leftovers(str(path))
+    # the downloaded and verified months stay for a later run: nothing is ordered or downloaded again
+    gets = len(client.calls)
+    out = w.get_wekeo_data(args_for(path), track, LOGGER, client=client, sleep=lambda s: None)
+    assert len(client.calls) == gets and os.path.exists(out)
+
+
+def test_provenance_records_content_length_and_check(track, tmp_path):
+    path = tmp_path / "x.nc"
+    w.get_wekeo_data(args_for(path), track, LOGGER, client=FakeClient(tmp_path), sleep=lambda s: None)
+    prov = json.loads((tmp_path / "x.nc.provenance.json").read_text())
+    for record in prov["requests"]:
+        check = record["integrity"]
+        assert check["content_length"] == record["bytes"] and check["length_check"] == "match"
+        assert check["netcdf_read"] == "ok" and check["members"] == 1
+        assert "integrity_failures" not in record
+
+
+def test_verify_reads_every_variable_slice_by_slice(track, tmp_path):
+    times = pd.date_range("2020-01-01", periods=3, freq="6h")
+    ds = truth(times, -10, -65, -45, -30)
+    good = tmp_path / "good.nc"
+    ds.to_netcdf(good)
+    w.verify_netcdf(str(good))  # no error
+    body = good.read_bytes()
+    for fraction in (0.1, 0.5, 0.99):
+        bad = tmp_path / f"bad{fraction}.nc"
+        bad.write_bytes(body[:int(len(body) * fraction)])
+        with pytest.raises(w.WekeoContentError, match="bad"):
+            w.verify_netcdf(str(bad))
+    empty = tmp_path / "empty.nc"
+    empty.write_bytes(b"")
+    with pytest.raises(w.WekeoContentError):
+        w.verify_netcdf(str(empty))
+
+
+def test_truncated_zip_response_is_corrupt(tmp_path):
+    import zipfile
+    times = pd.date_range("2020-01-01", periods=2, freq="6h")
+    member = tmp_path / "era5.nc"
+    truth(times, -10, -65, -45, -30).to_netcdf(member)
+    archive = tmp_path / "ok.zip"
+    with zipfile.ZipFile(archive, "w") as z:
+        z.write(member, "era5.nc")
+    (tmp_path / "parts").mkdir()
+    assert len(w.verify_response(str(archive), str(tmp_path / "parts"))) == 1
+    cut = tmp_path / "cut.zip"
+    cut.write_bytes(archive.read_bytes()[:-60])
+    with pytest.raises(w.WekeoContentError):
+        w.verify_response(str(cut), str(tmp_path / "parts"))
 
 
 # ------------------------------------------------------------------ command line

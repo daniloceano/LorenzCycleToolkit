@@ -33,6 +33,15 @@ Protections:
   limit;
 - **limited tries:** the ``hda`` client retries each HTTP call a few times
   (not its default 500); a download is tried at most twice, on the same order;
+- **integrity:** after every download, and again when a part recorded in the
+  ledger is reused, each NetCDF member is opened with netCDF4 and the five
+  variables are read in full, one time step at a time (the ``Content-Length``
+  comparison alone is not enough: the header may be absent). A file that cannot
+  be read is deleted, is not recorded as downloaded, and the same order is
+  downloaded again within the tries above (never a new order); when they run
+  out, :class:`WekeoContentError` names the month, the order and the bytes
+  received. The provenance record keeps, for each month, whether the response
+  carried a ``Content-Length`` and the result of the checks;
 - **no orphan order:** before each order is submitted, a ledger
   ``<file>.wekeo-orders.json`` records it; its id is added once WEkEO answers.
   A later run with the same destination resumes the orders it recorded instead
@@ -40,7 +49,9 @@ Protections:
   never arrived has an unknown remote state: the route stops until the user
   removes the ledger (same policy as D-033 for the CDS). The ledger and the
   monthly files are deleted once the file is complete; the provenance record
-  ``<file>.provenance.json`` keeps the orders, bytes and SHA-256 sums.
+  ``<file>.provenance.json`` keeps the orders, bytes and SHA-256 sums. The
+  file is assembled under a temporary name (``<file>.wekeo-tmp.nc``), removed
+  on any failure, and moved into place only when complete.
 
 An existing destination file is reused without a check, as with ``--cdsapi``.
 
@@ -66,6 +77,7 @@ import platform
 import shutil
 import time
 import zipfile
+import zlib
 
 import pandas as pd
 import xarray as xr
@@ -116,6 +128,10 @@ class WekeoOrderError(WekeoError):
 
 class WekeoContentError(WekeoError):
     """A response or the assembled file is not what was requested."""
+
+
+class WekeoCorruptFileError(WekeoContentError):
+    """A downloaded file is truncated or otherwise cannot be read in full."""
 
 
 # -------------------------------------------------------------------- plan
@@ -328,19 +344,50 @@ def wait_order(client, order_id, max_seconds=ORDER_MAX_SECONDS, sleep=time.sleep
         delay = min(delay * 1.5, POLL_MAX)
 
 
-def download_order(client, order_id, target, budget, attempts=DOWNLOAD_ATTEMPTS, logger=None):
+def _discard(path):
+    try:
+        os.remove(path)
+    except FileNotFoundError:
+        pass
+
+
+def download_order(client, order_id, target, budget, attempts=DOWNLOAD_ATTEMPTS, logger=None, verify=None,
+                   label=None, info=None):
     """
     Download a ready order to ``target``, counting every byte against ``budget``.
 
+    Args:
+        client: hda.Client (or a simulation of it).
+        order_id (str): Id of the ready order.
+        target (str): File to write.
+        budget (_Budget): Byte budget; every byte received, in any attempt, is counted.
+        attempts (int): Tries of this download, all on the same order.
+        logger (logging.Logger, optional): Logger.
+        verify (callable, optional): Called with ``target`` after each complete download; it raises
+            :class:`WekeoCorruptFileError` for a file that cannot be read in full. Such a file is
+            deleted and the same order is downloaded again, within ``attempts``.
+        label (str, optional): Month of the order, for the error messages.
+        info (dict, optional): Filled with ``content_length`` (int, or None when the response had
+            none) and ``integrity_failures`` (one dict per attempt whose file failed ``verify``).
+
     Returns:
         int: bytes of the file.
+
+    Raises:
+        WekeoVolumeError: if the response would pass the byte budget.
+        WekeoCorruptFileError: if every attempt gave a file that failed ``verify``.
+        WekeoOrderError: if the last attempt failed in the connection.
     """
     import requests
 
+    info = {} if info is None else info
+    info["content_length"] = None
+    info["integrity_failures"] = []
+    where = f"WEkEO order {order_id}" + (f" ({label})" if label else "")
     url = client.full_url("dataaccess/download", order_id)
     last = None
     for attempt in range(1, attempts + 1):
-        received = 0
+        received, length = 0, None
         try:
             with client.session.get(url, stream=True, timeout=client.timeout) as response:
                 response.raise_for_status()
@@ -362,17 +409,42 @@ def download_order(client, order_id, target, budget, attempts=DOWNLOAD_ATTEMPTS,
                     raise requests.exceptions.ConnectionError(
                         f"incomplete response: {received} of {length} bytes")
             budget.used += received
-            return received
         except requests.exceptions.RequestException as exc:
             budget.used += received
             last = exc
             if logger is not None:
-                logger.warning(f"⚠️ WEkEO download of order {order_id}, attempt {attempt}/{attempts} failed: "
+                logger.warning(f"⚠️ {where}, download attempt {attempt}/{attempts} failed: "
                                f"{type(exc).__name__}")
+            continue
         except WekeoVolumeError:
             budget.used += received
             raise
-    raise WekeoOrderError(f"download of WEkEO order {order_id} failed after {attempts} attempts: {last}")
+        if verify is not None:
+            try:
+                verify(target)
+            except WekeoCorruptFileError as exc:
+                _discard(target)
+                last = exc
+                info["integrity_failures"].append({
+                    "attempt": attempt, "bytes": received,
+                    "content_length": None if length is None else int(length), "reason": str(exc)[:300]})
+                if logger is not None:
+                    logger.warning(f"⚠️ {where}, download attempt {attempt}/{attempts}: {received} bytes received "
+                                   f"(Content-Length {'absent' if length is None else length}) and the file "
+                                   f"cannot be read in full; deleted")
+                continue
+        info["content_length"] = None if length is None else int(length)
+        return received
+    _discard(target)
+    if isinstance(last, WekeoCorruptFileError):
+        raise WekeoCorruptFileError(
+            f"{where}: the file received failed the integrity check in {attempts} attempt(s) "
+            f"({info['integrity_failures'][-1]['bytes']} bytes in the last one, "
+            f"{sum(f['bytes'] for f in info['integrity_failures'])} in all): {last}. "
+            f"The file was deleted and nothing was written to the destination. The order stays recorded: "
+            f"run again with the same destination file to download the same order again (no new order)."
+        ) from None
+    raise WekeoOrderError(f"download of {where} failed after {attempts} attempts: {last}")
 
 
 def netcdf_members(path, directory):
@@ -393,14 +465,79 @@ def netcdf_members(path, directory):
     raise WekeoContentError(f"{path}: the WEkEO response is not NetCDF")
 
 
+def verify_netcdf(path, variables=SHORT_NAMES, time_dimension=TIME_DIMENSION):
+    """
+    Open a NetCDF file with netCDF4 and read ``variables`` in full, one time step at a time.
+
+    Any failure to open or read is a corrupt (for instance truncated) file; the memory used is
+    one time step of one variable. Variables the file does not have are not checked here:
+    :func:`assemble` reports them.
+
+    Raises:
+        WekeoCorruptFileError: if the file cannot be opened or read in full.
+    """
+    import netCDF4
+
+    name = os.path.basename(path)
+    try:
+        with netCDF4.Dataset(path) as ds:
+            ds.set_auto_maskandscale(False)  # read the stored values, no conversion
+            for variable in variables:
+                var = ds.variables.get(variable)
+                if var is None:
+                    continue
+                if time_dimension in var.dimensions:
+                    axis = var.dimensions.index(time_dimension)
+                    for i in range(len(ds.dimensions[time_dimension])):
+                        index = [slice(None)] * var.ndim
+                        index[axis] = i
+                        var[tuple(index)]
+                else:
+                    var[...]
+    except Exception as exc:  # noqa: BLE001 - any failure to open or read means a file we cannot use
+        raise WekeoCorruptFileError(f"{name} is corrupt or incomplete ({type(exc).__name__}: {exc})") from None
+
+
+def verify_response(path, directory):
+    """
+    The NetCDF members of a response (see :func:`netcdf_members`), each read in full.
+
+    Members extracted from a zip by a failed check are removed.
+
+    Returns:
+        list[str]: paths of the members.
+
+    Raises:
+        WekeoCorruptFileError: if the response is not a readable NetCDF file or zip of NetCDF files.
+    """
+    before = set(os.listdir(directory))
+    try:
+        members = netcdf_members(path, directory)
+        for member in members:
+            verify_netcdf(member)
+    except (WekeoContentError, zipfile.BadZipFile, zlib.error, EOFError) as exc:
+        for name in set(os.listdir(directory)) - before:
+            _discard(os.path.join(directory, name))
+        if isinstance(exc, WekeoCorruptFileError):
+            raise
+        raise WekeoCorruptFileError(f"{os.path.basename(path)} is not a complete NetCDF response "
+                                    f"({type(exc).__name__}: {exc})") from None
+    return members
+
+
 # -------------------------------------------------------------------- assembly
 def assemble(files, plan, path):
     """
     Concatenate the monthly files along valid_time, keep the times of the CDS
     route and write ``path`` (through a temporary name). Values are not changed.
+
+    The temporary file ``<path>.wekeo-tmp.nc`` is removed on any failure; ``path`` is
+    written only by the final atomic rename.
     """
-    datasets = [xr.open_dataset(f) for f in files]
+    tmp = f"{path}.wekeo-tmp.nc"
+    datasets = []
     try:
+        datasets = [xr.open_dataset(f) for f in files]
         for f, ds in zip(files, datasets):
             missing = [v for v in SHORT_NAMES if v not in ds.data_vars]
             if missing or TIME_DIMENSION not in ds.dims:
@@ -413,13 +550,15 @@ def assemble(files, plan, path):
             raise WekeoContentError(f"{len(absent)} requested time(s) missing from the WEkEO files, first {absent[0]}")
         combined = combined.sel({TIME_DIMENSION: wanted})
         _check_grid(combined, plan)
-        tmp = f"{path}.wekeo-tmp.nc"
         combined.to_netcdf(tmp)
         combined.close()
+        for ds in datasets:
+            ds.close()
+        os.replace(tmp, path)
     finally:
         for ds in datasets:
             ds.close()
-    os.replace(tmp, path)
+        _discard(tmp)  # only left over if the assembly failed (after the rename it no longer exists)
 
 
 def _check_grid(ds, plan):
@@ -475,10 +614,28 @@ def get_wekeo_data(args, track, app_logger, client=None, sleep=time.sleep):
         month = request["month"]
         entry = entries.get(month)
         target = os.path.join(parts, f"wekeo_{month}.download")
+        members = None
         if entry and entry.get("status") == "downloaded" and os.path.exists(target) \
                 and _sha256(target) == entry.get("sha256"):
-            app_logger.info(f"  ♻️ {month}: response already downloaded and verified (ledger)")
-        else:
+            try:
+                members = verify_response(target, parts)
+            except WekeoCorruptFileError as exc:
+                # the sha256 only proves the file is the one that was recorded, not that it is complete
+                app_logger.warning(f"  ⚠️ {month}: the response recorded as downloaded cannot be read in full "
+                                   f"({exc}); deleted, the same order is downloaded again")
+                _discard(target)
+                entry.setdefault("integrity_failures", []).append(
+                    {"attempt": "reuse", "bytes": entry.get("bytes"), "reason": str(exc)[:300]})
+                for key in ("bytes", "sha256", "wait_seconds", "transfer_seconds", "integrity"):
+                    entry.pop(key, None)
+                entry["status"] = "submitted"
+                _save_ledger(path, entries)
+            else:
+                integrity = entry.get("integrity") or {"content_length": None, "length_check": "not recorded"}
+                entry["integrity"] = dict(integrity, netcdf_read="ok", members=len(members))
+                app_logger.info(f"  ♻️ {month}: response already downloaded and verified (ledger sha256, "
+                                f"NetCDF read in full)")
+        if members is None:
             if entry and entry.get("order_id"):
                 order_id = entry["order_id"]
                 app_logger.info(f"  ↩️ {month}: resuming WEkEO order {order_id} recorded in the ledger")
@@ -494,15 +651,37 @@ def get_wekeo_data(args, track, app_logger, client=None, sleep=time.sleep):
                 app_logger.info(f"  📨 {month}: WEkEO order {order_id} submitted")
             waited = wait_order(client, order_id, sleep=sleep)
             t0 = time.monotonic()
-            size = download_order(client, order_id, target, budget, logger=app_logger)
+            found, info = {}, {}
+
+            def verify(part):
+                found["members"] = verify_response(part, parts)
+
+            try:
+                size = download_order(client, order_id, target, budget, logger=app_logger, verify=verify,
+                                      label=month, info=info)
+            except WekeoCorruptFileError:
+                if info.get("integrity_failures"):
+                    entry.setdefault("integrity_failures", []).extend(info["integrity_failures"])
+                    _save_ledger(path, entries)  # status stays "submitted": the order is resumed, not repeated
+                raise
+            members = found["members"]
+            length = info["content_length"]
             entry.update(status="downloaded", bytes=size, sha256=_sha256(target), wait_seconds=round(waited, 3),
-                         transfer_seconds=round(time.monotonic() - t0, 3))
+                         transfer_seconds=round(time.monotonic() - t0, 3),
+                         integrity={"content_length": length, "length_check": "absent" if length is None else "match",
+                                    "netcdf_read": "ok", "members": len(members)})
+            if info["integrity_failures"]:
+                entry.setdefault("integrity_failures", []).extend(info["integrity_failures"])
             _save_ledger(path, entries)
             app_logger.info(f"  ✓ {month}: {size / 1024 ** 2:.2f} MB after {waited:.0f} s in the WEkEO queue")
-        files += netcdf_members(target, parts)
-        records.append({"month": month, "query": request["query"], "order_id": entry.get("order_id"),
-                        "bytes": entry.get("bytes"), "sha256": entry.get("sha256"),
-                        "wait_seconds": entry.get("wait_seconds"), "transfer_seconds": entry.get("transfer_seconds")})
+        files += members
+        record = {"month": month, "query": request["query"], "order_id": entry.get("order_id"),
+                  "bytes": entry.get("bytes"), "sha256": entry.get("sha256"),
+                  "wait_seconds": entry.get("wait_seconds"), "transfer_seconds": entry.get("transfer_seconds"),
+                  "integrity": entry.get("integrity")}
+        if entry.get("integrity_failures"):
+            record["integrity_failures"] = entry["integrity_failures"]
+        records.append(record)
 
     t0 = time.monotonic()
     assemble(files, plan, path)
