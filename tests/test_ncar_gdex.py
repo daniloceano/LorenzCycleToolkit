@@ -104,7 +104,9 @@ def _cds_requests(track, time_resolution, tmp_path):
     infile = tmp_path / "cds.nc"
     infile.write_bytes(b"")
     args = argparse.Namespace(infile=str(infile), time_resolution=time_resolution)
-    with patch("cdsapi.Client", Client), patch("xarray.open_dataset"), patch("xarray.concat"):
+    with patch("cdsapi.Client", Client), patch("xarray.open_dataset"), patch("xarray.concat") as concat:
+        # the output is written under a temporary name and renamed: the stub must create that file
+        concat.return_value.to_netcdf.side_effect = lambda path, *a, **k: Path(path).write_bytes(b"")
         tools.get_cdsapi_data(args, track, LOGGER)
     return captured
 
