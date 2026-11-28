@@ -13,7 +13,7 @@ import ast
 import re
 import sys
 import tomllib
-from importlib.metadata import packages_distributions, requires
+from importlib.metadata import distribution, packages_distributions, requires
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -83,6 +83,15 @@ def test_cyclophaser_declared_at_the_tested_version():
 
 def test_installed_metadata_matches_pyproject():
     """The installed distribution declares the dependencies of pyproject.toml (a stale wheel would not)."""
+    found = distribution("lorenzcycletoolkit")
+    expected = _pyproject()["project"]["version"]
+    assert found.version == expected, (
+        f"the metadata importlib.metadata finds for lorenzcycletoolkit are version {found.version}, "
+        f"pyproject.toml says {expected}; they were read from {getattr(found, '_path', '?')}. Stale metadata "
+        f"(for instance a leftover lorenzcycletoolkit.egg-info in the repository root, which is found first "
+        f"when pytest runs from there, or an old installation) would make this test compare the wrong "
+        f"dependencies. Remove or rename the stale directory and reinstall with `pip install -e .`."
+    )
     required = [d for d in requires("lorenzcycletoolkit") or [] if "extra ==" not in d]
     assert _names(required) == _names(_dependencies())
 
