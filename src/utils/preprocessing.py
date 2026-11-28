@@ -425,9 +425,9 @@ def process_data(
 
     # Drop unnecessary dimensions
     if 'expver' in data.coords:
-        data = data.drop('expver')
+        data = data.drop_vars('expver')
     if 'number' in data.coords:
-        data = data.drop('number')
+        data = data.drop_vars('number')
 
     # Convert pressure levels to Pa
     app_logger.debug(f"🔄 Converting vertical levels to Pascals...")
