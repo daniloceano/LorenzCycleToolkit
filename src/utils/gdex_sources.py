@@ -507,6 +507,12 @@ class KerchunkSource(_Source):
 
         try:
             (size, sha), _ = _retrying(ticket.key, self.attempts, self._backoff, cancel, self.logger, get)
+        except g.NcarTransferError as error:
+            kept = sorted(n for n in os.listdir(self.refs_dir) if n.endswith(".json"))
+            have = (f"the {len(kept)} reference file(s) already in {self.refs_dir} were kept"
+                    if kept else f"no reference file had been downloaded to {self.refs_dir} yet")
+            raise g.NcarTransferError(f"{error}. {have[0].upper() + have[1:]}; run the same command again and only "
+                                      f"the missing ones are downloaded.") from None
         finally:
             if os.path.exists(f"{path}.part"):
                 os.remove(f"{path}.part")   # never leave a partial reference file behind
