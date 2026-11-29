@@ -4,7 +4,284 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-11-29
+
+**Upgrading from 2.0.0 to 2.1.0.** Most commands work as before, but check scripts that call the toolkit for these changes, each described in the entries below:
+the command can now exit with status 2 (invalid arguments, or results that would be overwritten) and status 3 (results complete but a requested figure missing);
+a run refuses to write into a results directory that already has files unless you pass `--overwrite`;
+`-o/--outname` now names the results directory and every file in it, not only the main CSV;
+one vertical control volume is used for all time steps, so results of `--track` and `--choose` change when some pressure level is incomplete at some time step;
+the package now needs `xarray>=2026.9.0`, `dask>=2026.8.0` and `cyclophaser==1.7.3`, and the extras `[arco]` and `[destine]` need zarr 3;
+the input NetCDF file is no longer deleted after a run.
+
+### Stage 5 of the modernisation project: final cleanup (2026-11)
+
+#### Fixed
+
+- **`--wekeo`: every downloaded part is verified in full.** In stage 3 a download made outside
+  `--wekeo` delivered a truncated HDF5 file without any error, and the route only compared the bytes
+  received with `Content-Length` when that header existed. Now each NetCDF member of every response is
+  opened with netCDF4 and its five variables are read in full, one time step at a time, after each
+  download and again when a part recorded in the ledger is reused (the sha256 only proves the file is the
+  recorded one). An unreadable file is deleted, is not recorded as downloaded, and the same order is
+  downloaded again within the existing two tries (never a new order); when they run out the error names
+  the month, the order and the bytes received and says that running again resumes the same order. The
+  provenance record keeps, for each month, whether the response carried a `Content-Length` and the result of
+  the checks. The temporary file of the assembly is removed on any failure. No request, value, file
+  contract, limit or ledger format changes beyond these fields.
+- **`--cdsapi`: the final file is written under a temporary name and renamed** (`<file>.cdsapi-tmp.nc`,
+  removed on any failure), as `--arco` and `--destine` already did, so the destination never holds a
+  partial file. An existing destination is still reused as before.
+- **Invalid domains give clear errors instead of internal ones.** `box_limits` values must be numeric and
+  non-empty (the error names the key, the value and the file); `min_lat > max_lat` is reported before any cut
+  of the data, with the message that the fixed framework already had; a box (fixed, or of each time step in
+  track mode) with fewer than 2 grid points in latitude or longitude now stops before the computation, with
+  the box requested, the area covered by the data and the grid step. Boxes that reach beyond the data only
+  partly are still cut at the edge with a warning, and exit status 1 with traceback is unchanged. A `--track`
+  whose positions lie outside the data now fails in the preparation phase of `run_status.json` timing, not in
+  the LEC phase.
+- `preprocessing.py`: `drop` replaced by `drop_vars` for `expver` and `number` (deprecation warning of xarray);
+  no change in the results.
+- Kerchunk references: when the download of a reference file gives up, the message says which reference files
+  were kept and that running the same command again downloads only the missing ones. Tries and waits are
+  unchanged.
+- `tests/test_packaging.py`: the installed-metadata test first compares the version found with the one in
+  `pyproject.toml` and, if they differ, says where the metadata were read from and how to reinstall (a stale
+  `lorenzcycletoolkit.egg-info` in the repository root is found first when pytest runs from there).
+
+#### Documentation
+
+- **Vertical levels from ten cases** (`remote_data_acquisition.rst`, 3.2): the levels each route delivers and
+  the toolkit uses, and the measured change of the cycle from 32 to 13 levels in ten cyclone cases of
+  1979–1980 (fixed box), with its limits and how to use it; the earlier one-case experiment stays as a
+  subsection. Sentences on the integrity check of `--wekeo`, the references of kerchunk and the final file
+  of `--cdsapi` were added to their sections.
+
+### Stage 4 of the modernisation project: ERA5 download routes (2026-11)
+
+Seven ERA5 routes are now available from `lorenzcycletoolkit.py`: `--cdsapi`, `--wekeo`,
+`--ncar` (methods kerchunk, the default, subset and the experimental ncss), `--arco` and
+`--destine`. They are described, with their requirements, observed times and volumes,
+data differences and limitations, in `docs/source/remote_data_acquisition.rst`.
+
+#### Added
+
+- **`--destine`: ERA5 from the DestinE Earth Data Hub Zarr store in `lorenzcycletoolkit.py`.**
+  Alternative to `--cdsapi`, `--wekeo`, `--ncar` and `--arco` (mutually exclusive) that
+  reads the Zarr v2 ERA5 pressure-level store of the Earth Data Hub (the one of the 2b
+  benchmark, no longer updated since 2026-07-06; later dates are refused before any
+  read) and writes the file of the CDS route (same area, hours, names, units, dimension
+  order and longitude convention; `inputs/namelist_ERA5-cdsapi`). Limits, warned at the
+  start of every run and recorded in the provenance: the product's own **19 pressure
+  levels** (1000 to 1 hPa, not interpolated) and **values stored with reduced
+  precision** (in the 2b comparison, 18 of 240 terms of the cycle differed between 1 %
+  and 2.7 % from the CDS; energy contents and conversions did not change). Hourly data:
+  any `--time-resolution` works. **Requests:** one HTTP request per chunk against the
+  monthly quota of the account (500 000); the requests are estimated and shown before
+  any chunk is read and limited by the new `--max-requests` (default 10 000), every
+  attempt counts, and the HTTP requests really made are recorded. `--max-gib` (default
+  20 GiB) is checked before any read on the whole chunks touched plus a codec margin,
+  and on every byte received; each chunk is read once (no dask graph over the store),
+  4 in parallel, at most 3 tries; 401/403/429 are not retried; a missing chunk is an
+  error, never NaN. Optional dependency: `pip install "lorenzcycletoolkit[destine]"`
+  (the packages of `[arco]`); credential: the Earth Data Hub API key from `~/.netrc`
+  (`machine data.earthdatahub.destine.eu`, `password`) or `DESTINE_EDH_TOKEN`, sent as
+  basic authentication, never logged or recorded. `--delete-downloaded-input` works with
+  `--destine`. New module `src/utils/destine_edh.py`. No change to the other routes or
+  to the computation.
+- **`--arco`: ERA5 from the CDS ARCO Zarr store in `lorenzcycletoolkit.py`.**
+  Alternative to `--cdsapi`, `--wekeo` and `--ncar` (mutually exclusive) that reads the
+  time-chunked ARCO store of the CDS (no request queue) and writes the file of the CDS
+  route (same area with the 15-degree buffer, same hours, names, units, dimension order,
+  longitude convention; `inputs/namelist_ERA5-cdsapi`). Limits of the product, warned at
+  the start of every run and recorded in the provenance: **13 pressure levels** (1000 to
+  50 hPa, not interpolated or completed; the cycle can differ from routes with 37
+  levels), **6-hourly** data (a `--time-resolution` that is not a multiple of 6 is
+  refused before any read) and a transfer several times larger than the data kept.
+  Optional dependency: `pip install "lorenzcycletoolkit[arco]"` (zarr 2, numcodecs,
+  fsspec, aiohttp); credential: the CDS API key of `--cdsapi` (`CDSAPI_KEY`, or
+  `CDSAPI_RC` / `~/.cdsapirc`), sent as a bearer token and never logged or recorded.
+  `--max-gib` (default 20 GiB) is checked before any chunk is read, on the whole chunks
+  the box touches, and every byte received is counted afterwards; reads are retried at
+  most 3 times, 4 in parallel; a missing chunk is an error, never NaN. A provenance
+  record `<file>.provenance.json` lists store, versions, commit, box, times, levels,
+  bytes and SHA-256. `--delete-downloaded-input` works with `--arco`. New module
+  `src/utils/arco_zarr.py`. No change to the other routes or to the computation.
+- **`--wekeo`: ERA5 from WEkEO (Harmonised Data Access) in `lorenzcycletoolkit.py`.**
+  Alternative to `--cdsapi` and `--ncar` (mutually exclusive) with the same request
+  as the CDS route (track area with the 15-degree buffer, 37 pressure levels, the
+  same hours) and the same file contents (names, units, dimension order, longitude
+  convention; `inputs/namelist_ERA5-cdsapi`), one WEkEO request per month. Optional
+  dependency: `pip install "lorenzcycletoolkit[wekeo]"` (hda); credential in
+  `~/.hdarc` or `HDA_USER`/`HDA_PASSWORD`, never read or logged by the toolkit.
+  `--max-gib` (default 20 GiB) and a disk-space check refuse a request before
+  anything is ordered; every byte received counts. Orders are recorded in
+  `<file>.wekeo-orders.json` before submission and resumed (never resubmitted) by a
+  new run; a submission without a recorded order id blocks the route until the
+  ledger is removed. A provenance record `<file>.provenance.json` lists the orders,
+  bytes and SHA-256 sums. `--delete-downloaded-input` works with `--wekeo`. New
+  module `src/utils/wekeo_hda.py`. No change to the other routes or to the
+  computation.
+
+#### Changed
+
+- **Environment updated for zarr 3; `--destine` reads the Earth Data Hub Zarr v3 store
+  by default (stage 4d, decision D-043).** Tested set: zarr 3.4.2 and numcodecs 0.17.1
+  (new in `requirements.txt`, with aiohttp, so that the Zarr tests run in CI), xarray
+  2024.2.0 → 2026.9.0 (the first that reads with zarr 3), fsspec 2024.6.1 → 2026.9.0,
+  dask 2024.7.0 → 2026.8.0, packaging 24.1 → 26.3, typing_extensions 4.12.2 → 4.16.0, plus
+  the dependencies of zarr (donfig, google-crc32c, msgspec) and of aiohttp. numpy, pandas,
+  scipy, netCDF4, h5py, h5netcdf, MetPy, Cartopy and matplotlib are unchanged. In
+  `pyproject.toml`, the extras `[arco]` and `[destine]` now need zarr 3 (`zarr>=3.4.2,<4`),
+  and the lower bounds of xarray and dask are the tested versions. `--arco` and
+  `--destine` refuse zarr 2 and say how to install the extra. The counted store of both
+  routes is read by zarr 3 through a small read-only store adapter: counting, limits,
+  retries and refusal of missing chunks are unchanged, at most 4 reads run at a time
+  (recorded as `max_parallel_reads` in the provenance), and a sharded store is refused.
+  `--destine` now reads the Zarr v3 store `era5-pressure-levels-v0.zarr` (updated
+  monthly; chunks of 60 days × 1 level × 15° × 15°) and the new `--destine-store v2`
+  keeps the v2 store of the benchmark (no longer updated since 2026-07-06) while it is
+  served. In the test case the two stores gave identical values, bit for bit (10 bits
+  of mantissa, although the v3 metadata declare 13), and the same cycle. The
+  provenance records the store version and its Zarr format.
+- **`--help`: `--cdsapi` is no longer marked as experimental, and `--time-resolution`
+  says that it applies to every data source,** with the restriction of each one
+  (`--arco`: multiples of 6 h only; the hourly products: any whole number of hours).
+- **`--ncar`: default volume limit raised from 8 GiB to 20 GiB, and new `--max-gib`
+  in `lorenzcycletoolkit.py`.** The limit (any `--ncar-method`) was fixed at 8 GiB in
+  the main program, which would refuse cases that kerchunk handles (for example
+  case 19790205 of the 2b benchmark, about 10.1 GiB). `--max-gib GIB` (valid only
+  with `--ncar`, same meaning as in `python -m src.utils.ncar_gdex`, which now also
+  defaults to 20 GiB) sets the limit. When the estimate passes the limit, the run
+  stops before requesting any data and reports the estimate, the limit in force and
+  the `--max-gib` needed (with kerchunk the estimate needs the reference files, so
+  any that are missing, 14 to 28 MB each, are downloaded once before the check).
+  No change in the computation or in any value of the data.
+- **`--ncar` uses kerchunk by default; new `--ncar-method {kerchunk,subset,ncss}`.**
+  The access method of the NCAR GDEX route is chosen with `--ncar-method`
+  (valid only with `--ncar`); NCSS stays available as an experimental method.
+  The standalone `python -m src.utils.ncar_gdex` also defaults to kerchunk.
+  The kerchunk reference files are kept in `inputs/kerchunk_refs` (or
+  `--kerchunk-refs DIR`) and downloaded once from GDEX when missing; the
+  provenance record says whether each was downloaded or found.
+- **Guarded CDS mode no longer locks the route after a failed download of a
+  completed request.** When the request finished on the CDS but its download
+  failed or was empty (0 B), the same result is downloaded once more (never
+  resubmitted); if that fails too the case ends as `download_failed`, which
+  does not block later submissions. Unknown or unfinished remote states still
+  block until `resolve`.
+- **Get a Subset: requests "Set for Purge" no longer count** in the limit of
+  7 listed requests (they still block an identical request).
+
+#### Fixed
+
+- **`--cdsapi` and `--wekeo`: the LEC now reads the namelist with which the data were
+  prepared.** The data were prepared with `inputs/namelist_ERA5-cdsapi`, but the LEC
+  read `inputs/namelist` again; when the two differed the run failed after the
+  download (`KeyError: 'time'`). The namelist is now chosen once
+  (`preprocessing.namelist_for_run`) and passed to both steps, and
+  `run_lec_analysis` accepts it as `namelist`. A missing preset is still reported
+  before any request. `--ncar` and local files were not affected (both steps read
+  `inputs/namelist`). No output value of the LEC changes. `docs/source/configuration.rst`
+  no longer asks to copy the namelist for these routes.
+- Get a Subset: files sent chunked (without Content-Length) are no longer refused when the chunk framing exceeds 64 KiB (cases 19790205 and 19790585 of stage 2b). A file may now arrive up to twice its listed size; a larger-than-listed file is kept with a warning, a smaller one is downloaded again, and a body that is not NetCDF is refused.
+
+#### Documentation
+
+- **User documentation of the seven ERA5 routes rewritten (stage 4c).**
+  `remote_data_acquisition.rst` now has a quick choice (routes, accounts, packages,
+  levels and time step, observed times and volumes, difference from the CDS data,
+  status, dates covered, choice by purpose), one section per route (how to enable it,
+  credential step by step, observed times, limitations, best uses), the differences in
+  the data (the three groups of the 2026-11 product comparison, the DestinE
+  reduced-precision warning, the effect of vertical levels), the caveats of the
+  measurements and the known limitations. The provisional "under revision" notes of
+  stage 4 were removed. Linked pages updated: `usage.rst` (download routes and their
+  flags), `troubleshooting.rst` (volume and request refusals, missing package,
+  credential, DestinE HTTP 429 and frozen store, ARCO time step, WEkEO order of unknown
+  state), `installation.rst` (extras `[wekeo]`, `[arco]`, `[destine]`),
+  `configuration.rst` (namelist with `--ncar`), `results.rst` (providers),
+  `examples_and_tutorials.rst` and the moved pages `ncar_gdex_example.rst`,
+  `cdsapi_example.rst`, `era5_products_vertical_levels.rst` and
+  `remote_data_acquisition_case_details.rst`. No code changes.
+
+### Changed (earlier, before stage 4)
+
+- **Input NetCDF files are no longer deleted after a run.** The moving
+  framework deleted the `--cdsapi` input file at the end of every `--track`
+  run, even when the file already existed and was only reused. Input files
+  are now always kept, whatever their origin; `run_status.json` records the
+  decision under `input_cleanup`. No change in the computation.
+
+### Fixed
+
+- **Track sampled more often than the data (track mode).** A 3-hourly track
+  with 6-hourly data stopped with "Data time step (6h) is higher than track
+  time step (3h)": with a local file always, and with `--cdsapi`/`--ncar`
+  and `--time-resolution 6` only after the download, because the check ran
+  before the track was matched to the data times. The track is now
+  subsampled at the data times by exact match (`src/utils/track_alignment.py`),
+  with the same rule for local files, `--cdsapi` and `--ncar`: original
+  coordinates kept, no interpolation, missing data times never filled, track
+  file not modified. A warning gives the intervals and counts once, and
+  `lec_metadata.json` records them under `track_time_alignment`. With
+  `--cdsapi`/`--ncar` the track is also checked against the requested hours
+  before any download. Gaps, truncations, irregular or unordered times,
+  intervals that are not whole multiples, data times off the track times and
+  fewer than two remaining positions are errors. Runs whose track times are
+  all data times are unchanged; on the real case of 2026-11-02 the corrected
+  `--ncar` run gave results identical byte for byte to a run with the track
+  resampled by hand.
+
 ### Added
+
+- **`--delete-downloaded-input`**: with `--cdsapi` or `--ncar`, delete the
+  input file after the run only if this run downloaded it, the run ended
+  with status `success` and the file is unchanged since the download.
+  Local, pre-existing, reused and failed-run files are always kept.
+- **Guarded CDS mode** (opt-in, `--cds-max-seconds` with `--cds-ledger`;
+  `src/utils/cds_guard.py`): global monotonic deadline per case, few HTTP
+  retries, one active submission per ledger and per CDS account on the host, a private ledger written before
+  each submission with the job id when known, a stop policy that blocks new
+  submissions after failures, deadlines or interruptions until an explicit
+  `resolve --confirm-no-pending`, an explicit credential (never `~/.cdsapirc`),
+  no reuse of an existing destination, and an optional best-effort delete of
+  the job just submitted, only while it is accepted or running
+  (`--cds-delete-on-stop`), whose outcome is recorded, never assumed. The normal `--cdsapi` route is unchanged.
+- **Experimental NCAR GDEX access methods** (`python -m src.utils.ncar_gdex
+  --method kerchunk|subset`; `src/utils/gdex_sources.py`): `kerchunk` reads
+  the original GDEX NetCDF-4 files by HTTPS byte ranges located with local
+  kerchunk reference files (`--kerchunk-refs`); `subset` uses the GDEX
+  "Get a Subset" request API (personal token), reuses a completed identical
+  request instead of resubmitting, and purges only a request it created, on
+  request (`--gdex-purge`). Both fill the same verified pieces as NCSS, so
+  checks, resumption, assembly and provenance are unchanged; the method is
+  recorded in the provenance file. The default was then `ncss`; since
+  2026-11-19 it is `kerchunk` (see above).
+
+- **Run timing in `run_status.json`** (D-Bench instrumentation): a new
+  `timing` key records the acquisition (`--cdsapi`/`--ncar`), preparation,
+  LEC and total wall-clock durations, measured with a monotonic clock and
+  without overlap, the data provider and whether the input file was
+  downloaded, reused or local; the `--ncar` transfer and assembly times are
+  copied from the provenance record only when this run retrieved the file
+  itself (handed over by the retrieval, never inferred from timestamps). Unmeasured
+  phases are `null`. The same line is printed before the closing message.
+  No change in the computation, the CSV files or `lec_metadata.json`.
+
+- **Warning for the levels above 10 hPa** (DEC-09): the levels with a
+  pressure lower than 1000 Pa, which are discarded when the data are read, as
+  before, are now reported in the terminal and in the log, with the input grid
+  and the grid after the cut; `vertical.top_cut` in `lec_metadata.json`
+  records the same. 10 hPa itself is kept. No warning when nothing is
+  discarded; no change in the computation.
+- **Warning for a box cut at the data edge** (DEC-11): a box requested beyond
+  the input data is still cut at the data edge and the run goes on; the
+  terminal and the log now warn, for each time step concerned and in every
+  framework, with the limits requested, the limits of the fields actually
+  used and the extent of the data; `horizontal.boxes_cut_at_input_edge` in
+  `lec_metadata.json` lists the time steps and edges. No change in the
+  computation.
 
 - **`vertical.harmonization`** in `lec_metadata.json` (DEC-10 B, every
   framework): the framework, the internal-gap policy, the minimum number of
@@ -177,6 +454,13 @@ All notable changes to this project will be documented in this file.
 
 ### Tests
 
+- `tests/test_cut_and_clipping_reports.py` (DEC-09, DEC-11): levels above
+  10 hPa are reported and give the run of the input without them; no warning
+  without them; 10 hPa is kept and 9.99 hPa is discarded; the same cut with
+  levels in Pa; a box beyond the data is cut and reported, with the limits
+  used, in the fixed, track and `--choose` modes; a box inside the data is not
+  reported; a cut box computes with the box actually used.
+
 - `tests/test_boxplot_terms.py`: every box of `boxplot_terms_*` is a
   rectangle between the quartiles, and its median, whiskers, caps and
   outliers equal those of `matplotlib.cbook.boxplot_stats`, for 5, 2 and 40
@@ -339,7 +623,7 @@ onwards; see the notes below for which terms are affected.
 
 - `docs/source/math.rst` updated for the equations above, with the source of
   each adopted form recorded alongside it.
-## [1.1.11] - 2025-02-26
+## [1.1.11] - 2026-02-26
 
 ### Changed
 

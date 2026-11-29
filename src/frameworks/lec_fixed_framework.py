@@ -29,7 +29,7 @@ from ..utils.calc_budget_and_residual import calc_budget_diff, calc_residuals
 from ..utils.input_files import read_box_limits
 from ..utils.longitude import canonicalize_box
 from ..utils.output_names import results_stem
-from ..utils.run_metadata import RunMetadata, input_extent
+from ..utils.run_metadata import RunMetadata, input_extent, top_cut
 from ..utils.run_status import RunStatus
 from ..utils.vertical_harmonization import harmonize_levels
 
@@ -71,22 +71,6 @@ def lec_fixed(
         args.box_limits, app_logger
     )
     app_logger.info(f"📐 Fixed-domain limits read from: {box_limits_file}")
-
-    if min_lat > max_lat:
-        app_logger.error("❌ Invalid box limits: min_lat > max_lat!")
-        app_logger.error("\n" + "="*70)
-        app_logger.error("🗺️  INVALID BOX LIMITS - LATITUDE")
-        app_logger.error("="*70)
-        app_logger.error(f"min_lat: {min_lat}")
-        app_logger.error(f"max_lat: {max_lat}")
-        app_logger.error("\n💡 Solution:")
-        app_logger.error("   Ensure min_lat < max_lat in your box_limits file")
-        app_logger.error(f"   File: {box_limits_file}")
-        app_logger.error("="*70 + "\n")
-        raise ValueError(
-            f"Invalid box_limits: min_lat ({min_lat}) > max_lat ({max_lat}). "
-            f"Check {box_limits_file}"
-        )
 
     # Express the requested longitudes in the dataset's own convention. A
     # wrapped interval raises an explicit, actionable error rather than
@@ -152,13 +136,14 @@ def lec_fixed(
             "harmonization found these levels complete at every time step"
         )
 
-    metadata = RunMetadata(args, "fixed", variable_list_df, extent)
+    metadata = RunMetadata(args, "fixed", variable_list_df, extent, top_cut(data))
     metadata.record_harmonization(harmonization)
     metadata.record_box(
         box_obj,
         {"west": min_lon, "east": max_lon, "south": min_lat, "north": max_lat},
         "all",
         data[VerticalCoordIndexer].values,
+        app_logger,
     )
 
     # The per-level CSV headers list the levels actually used, which are only

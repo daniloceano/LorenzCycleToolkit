@@ -29,11 +29,13 @@ from ..analysis.generation_and_dissipation_terms import \
 from ..analysis.mass_continuity import MassContinuity
 from ..utils.box_data import BoxData
 from ..utils.calc_budget_and_residual import calc_budget_diff, calc_residuals
+from ..utils.longitude import require_grid_points
 from ..utils.output_names import results_stem
-from ..utils.run_metadata import RunMetadata, input_extent
+from ..utils.run_metadata import RunMetadata, input_extent, top_cut
 from ..utils.run_status import RunStatus
 from ..utils.select_area import draw_box_map, plot_domain_attributes
 from ..utils.tools import find_extremum_coordinates, initialize_logging
+from ..utils.track_alignment import track_alignment
 from ..utils.vertical_harmonization import harmonize_levels
 
 
@@ -96,11 +98,11 @@ def handle_track_file(
     if track.index.tz is not None:
         track.index = track.index.tz_localize(None)
 
-    if args.cdsapi:
-        time_delta = int(
-            (data[TimeIndexer][1] - data[TimeIndexer][0]) / np.timedelta64(1, "h")
-        )
-        track = track[track.index.hour % time_delta == 0]
+    # Keep the positions at the data times: preprocessing.process_data has
+    # already selected the data at the track times, subsampling the track when
+    # the data are sampled less often (track_alignment); the coordinates of the
+    # positions kept are the original ones
+    track = track[track.index.isin(pd.DatetimeIndex(times))]
 
     try:
         data_lon_max, data_lon_min = float(data[LonIndexer].max()), float(
@@ -682,6 +684,13 @@ def lec_moving(
         else:
             data850 = None
         boxes[t] = get_limits(args, t, data850, track if args.track else None)
+        if args.track:
+            # at least two grid points in each direction, before any term is computed
+            require_grid_points(
+                data[LonIndexer].values, data[LatIndexer].values,
+                {key: boxes[t][key] for key in ("min_lon", "max_lon", "min_lat", "max_lat")},
+                extent=input_extent(data), context=f"track mode, box of {boxes[t]['datestr']}",
+            )
     harmonization = harmonize_levels(
         [
             (t, select_time(data, dTdt, TimeName, t)[0],
@@ -746,7 +755,8 @@ def lec_moving(
     terms_dict = create_terms_dict(args)
 
     # What each time step actually used (domain_selection.csv, lec_metadata.json)
-    metadata = RunMetadata(args, mode, variable_list_df, input_extent(data))
+    metadata = RunMetadata(args, mode, variable_list_df, input_extent(data), top_cut(data),
+                           track_alignment(data))
     metadata.record_harmonization(harmonization)
 
     # Iterating over times
@@ -838,6 +848,7 @@ def lec_moving(
              "south": limits["min_lat"], "north": limits["max_lat"]},
             t.strftime("%Y-%m-%d %H:%M:%S"),
             idata[VerticalCoordIndexer].values,
+            app_logger,
         )
 
         # Compute and store various meteorological terms
@@ -869,11 +880,6 @@ def lec_moving(
             "domain_selection": [domain_file],
         }
     )
-
-    if args.cdsapi:
-        app_logger.info("🗑️ Cleaning up CDS API temporary files...")
-        os.remove(args.infile)
-        app_logger.info("✅ Cleanup complete.")
 
     if args.plots:
         app_logger.info("🎨 Generating plots...")
