@@ -1,6 +1,6 @@
 # Etapa 5 — arrumação final (28/11/2026)
 
-**Estado operacional: CONCLUÍDA — aguardando integração (PR único da etapa, D-042).**
+**Estado operacional: CONCLUÍDA (PR #95).**
 
 **Natureza:** correções de código e de testes, documentação e limpeza de branches remotas. Nenhum valor de saída do
 LEC mudou; nenhum pedido às fontes mudou. `main`, tags e releases ficam inalterados.
@@ -190,4 +190,4 @@ clone continua aberta.
 
 ## 11. Fechamento (D-044)
 
-_(preenchido no commit de encerramento: aprovado pelo responsável, PR #N)_
+Aprovado pelo responsável, PR #95.
