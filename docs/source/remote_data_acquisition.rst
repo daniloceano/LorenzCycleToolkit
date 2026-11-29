@@ -501,7 +501,8 @@ permissions for the owner only (``chmod 600``). The toolkit never writes them to
 
 **How it works.** One job per day of the track, with the five fields together. The Climate Data Store queues the
 job, cuts the area and the hours, converts GRIB to NetCDF and makes the file available; the toolkit waits for each
-job, downloads it and merges the days.
+job, downloads it and merges the days; the final file appears only when complete (it is written under a temporary
+name and renamed).
 
 **Credential, step by step.**
 
@@ -556,7 +557,8 @@ account and resolve the ledger. See :doc:`usage`.
 **How it works.** The same request as ``--cdsapi`` (area, 37 levels, hours, variables) is sent to the WEkEO
 Harmonised Data Access (HDA) service, dataset ``EO:ECMWF:DAT:REANALYSIS_ERA5_PRESSURE_LEVELS``, as **one order per
 month**. WEkEO queues the order and delivers NetCDF; the toolkit keeps the hours of the track and writes the same
-file contents as ``--cdsapi`` (names, units, dimension order, longitude convention).
+file contents as ``--cdsapi`` (names, units, dimension order, longitude convention). Each downloaded part is read
+in full; an incomplete file is deleted and the same order is downloaded again, with no new order.
 
 **Credential and package, step by step.**
 
@@ -645,6 +647,8 @@ reads only the chunks of the hours it needs, with HTTPS range requests, and cuts
 **Credential.** None. The reference files (one per field and decade, 14 to 28 MB each) are kept in
 ``inputs/kerchunk_refs`` (or ``--kerchunk-refs DIR``) and downloaded once, only for the fields and decades of the
 request, when missing. With kerchunk the volume check needs these files, so missing ones are downloaded before it.
+If the download of the references gives up, the ones already downloaded stay in that directory and running the same
+command again is enough.
 
 **Usage.**
 
@@ -744,7 +748,8 @@ cases completed and two failed.
 
    ``--arco`` delivers **13 pressure levels** (1000, 925, 850, 700, 600, 500, 400, 300, 250, 200, 150, 100 and
    50 hPa; nothing interpolated or completed) **every 6 hours**. Terms of the cycle can differ from the 37-level
-   routes: in the one case measured, Ca was 5 % lower on average (see :ref:`rda-vertical`). The program repeats this
+   routes: in ten cases measured with a fixed box, the median changes were small (Ca −2 %, Az −3 %), but boundary
+   terms and residuals changed by up to 54 % in single cases (see :ref:`rda-vertical`). The program repeats this
    warning at the start of the run and in the provenance record.
 
 **How it works.** The toolkit reads ECMWF's *Analysis Ready, Cloud Optimised* (ARCO) ERA5 store, a Zarr archive read
@@ -954,11 +959,77 @@ explanation, not verified, is that the service packs the values again for each r
 
 .. _rda-vertical:
 
-3.2 Vertical levels: how Ca, Ce and Ck change
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+3.2 Vertical levels: what changes in the cycle
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The comparisons above use the same 13 levels for every route. The level set of each product is a separate effect,
-measured so far on **one case only**.
+The comparisons in 3.1 use the same 13 levels for every route. In normal use each route delivers its own level
+set, and that is a separate effect on the results.
+
+**Levels of each route.** The toolkit does not interpolate: it uses the levels of the file, discarding those above
+10 hPa and keeping only levels complete inside the box (see :ref:`nominal and effective levels <rda-levels>`).
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 30 30
+
+   * - Route
+     - Levels in the product
+     - Levels used by the toolkit
+   * - ``--cdsapi``, ``--wekeo``, ``--ncar`` (all methods)
+     - 37 (1000–1 hPa)
+     - 32 (1000–10 hPa)
+   * - ``--destine``
+     - 19
+     - 17 (1000–10 hPa)
+   * - ``--arco``
+     - 13
+     - 13 (1000–50 hPa)
+
+Each run records the levels it used in ``lec_metadata.json`` (``vertical.levels_used_Pa``).
+
+Ten-case measurement (2026-11-27)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+**Question.** How much does the Lorenz energy cycle change when the toolkit uses the 13 levels of the ARCO grid
+instead of the 32 levels it uses with the 37-level products?
+
+**Method.** Ten cyclone cases of 1979–1980 over the South Atlantic, fixed box, with residuals. One 37-level file
+per case; the level sets are subsets of the same file, so the values on common levels are identical and only the
+vertical grid changes. For each term, the difference of the time means was divided by the scale of the term (the
+larger of its mean and its temporal standard deviation with 32 levels); the percentages below are medians over
+the ten cases unless stated otherwise. Criteria were fixed before the computation.
+
+**What we observed (32 → 13 levels).**
+
+- **Energy contents and main conversions change little.** Median changes: Az −3.1 %, Ca −2.0 %, Kz −1.6 %,
+  Ae −1.5 % (lower with 13 levels in 9 or 10 of the 10 cases); Ke, Ce, Cz and Ck change by less than 1 % (Ck
+  slightly larger in 6 of 10 cases). Their time series keep a correlation of at least 0.988 with the 32-level
+  ones, and none of them changes the sign of its time mean.
+- **Two different causes.** Removing the levels between 50 and 10 hPa lowers Kz (10 of 10 cases) and Ke: the
+  kinetic energy of that layer leaves the column. Coarser spacing in the same 1000–50 hPa layer explains most of
+  the change in Az, Ca and the generation terms.
+- **Boundary terms and residuals are the most sensitive.** Their medians stay between about 1 % and 6 %, but in
+  single cases they changed much more: up to 37 % (BKz), 47 % (BΦZ), 30 % (BΦE) and 54 % (RKz). The median hides
+  these cases.
+- **Sign reversals are rare.** The overturning conversion (C_overturning) and the residual RGe reversed the sign of
+  their time mean in one case each.
+- The term M has a magnitude close to zero (about 10\ :sup:`-5`); its relative changes (median 15 %) are dominated
+  by noise and say little about the cycle.
+
+**Limits.** Ten cases, one region, two years, fixed box only, and one comparison (32 against 13 levels). The
+17 levels of DestinE were not part of this measurement. The results do not extend automatically to other regions,
+seasons, the track mode or other cyclone types. They are not a recommendation of a level set or of a route.
+
+**Using this in practice.**
+
+- If your conclusions rest on energy contents and the main conversions, the 13-level product gave close values in
+  these cases; check whether the differences above matter for your question.
+- If they rest on boundary terms, residuals or the kinetic energy of the upper levels, the level set can matter;
+  a product with more levels, or a sensitivity check on a few of your cases, reduces the risk.
+- Do not mix level sets within one study, and report the levels used.
+
+Earlier experiment: one case, also with the DestinE grid (2026-11-02)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 **The experiment** (2026-11-02). One cyclone case (29 December 1979 – 4 January 1980, 27 six-hourly times) was
 computed several times from the **same** 37-level CDS file, keeping different subsets of its levels. The values on
@@ -1028,6 +1099,10 @@ the energetic evolution of the cyclone. A reduced level set is therefore not nec
 numerically equivalent to the 37-level products. This is one case, in one season and one region. In the full test of
 ``--destine``, using its levels up to 10 hPa instead of 50 hPa changed the mean Ck by 12.5 % in that case
 (preliminary; an effect of the upper levels, not of 19 against 37 levels).
+
+This case is one of the ten above. Computed in a fixed box, its Ca changed by −0.3 % from 32 to 13 levels, against
+−5.1 % in this earlier experiment, which followed the cyclone (track mode, 29 → 13 levels); the configurations
+differ and the two numbers are not directly comparable.
 
 .. _rda-ncar-cds-37:
 
@@ -1215,8 +1290,10 @@ permanent records of the project (``docs/evolution/``).
 5. Known limitations
 --------------------
 
-- **ARCO has 13 levels.** Their effect on the cycle was measured on **one case only** (Ca −5 % on average; Ce −1.8 %,
-  Ck −0.2 %), by subsampling a CDS file (see :ref:`rda-vertical`).
+- **ARCO has 13 levels.** Their effect on the cycle was measured on ten cases of one region (1979–1980, fixed
+  box) by subsampling 37-level files: small in the median for energy contents and main conversions, up to 54 %
+  for boundary terms and residuals in single cases (see :ref:`rda-vertical`). The 17 levels of DestinE were
+  measured on one case only.
 - **DestinE: reduced precision and large chunks.** Values rounded to 10 bits of mantissa in both stores (see
   :ref:`the DestinE warning <rda-destine-warning>`); the v3 store, the default, was tested on one case, where it gave
   the values of the v2 store. Data added to the v3 store after 2026-07 were not checked. Its chunks of 60 days make

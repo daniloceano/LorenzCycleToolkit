@@ -74,4 +74,5 @@ fields are identical.
 - The temperature-substitution diagnosis was made on case ``19790644``.
 - The largest temperature difference alone does not predict the verdict: ``19790205`` and ``19800296`` are
   equivalent with differences of the same order.
-- The 13-level ARCO comparison and the vertical-resolution analysis (:ref:`rda-vertical`) used case ``19791150``.
+- The earlier one-case vertical-level experiment (:ref:`rda-vertical`) used case ``19791150``; the ten-case measurement
+  of 2026-11-27 used all ten cases.
