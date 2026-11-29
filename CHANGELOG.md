@@ -4,6 +4,49 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Stage 5 of the modernisation project: final cleanup (2026-11)
+
+#### Fixed
+
+- **`--wekeo`: every downloaded part is verified in full.** In stage 3 a download made outside
+  `--wekeo` delivered a truncated HDF5 file without any error, and the route only compared the bytes
+  received with `Content-Length` when that header existed. Now each NetCDF member of every response is
+  opened with netCDF4 and its five variables are read in full, one time step at a time, after each
+  download and again when a part recorded in the ledger is reused (the sha256 only proves the file is the
+  recorded one). An unreadable file is deleted, is not recorded as downloaded, and the same order is
+  downloaded again within the existing two tries (never a new order); when they run out the error names
+  the month, the order and the bytes received and says that running again resumes the same order. The
+  provenance record keeps, for each month, whether the response carried a `Content-Length` and the result of
+  the checks. The temporary file of the assembly is removed on any failure. No request, value, file
+  contract, limit or ledger format changes beyond these fields.
+- **`--cdsapi`: the final file is written under a temporary name and renamed** (`<file>.cdsapi-tmp.nc`,
+  removed on any failure), as `--arco` and `--destine` already did, so the destination never holds a
+  partial file. An existing destination is still reused as before.
+- **Invalid domains give clear errors instead of internal ones.** `box_limits` values must be numeric and
+  non-empty (the error names the key, the value and the file); `min_lat > max_lat` is reported before any cut
+  of the data, with the message that the fixed framework already had; a box (fixed, or of each time step in
+  track mode) with fewer than 2 grid points in latitude or longitude now stops before the computation, with
+  the box requested, the area covered by the data and the grid step. Boxes that reach beyond the data only
+  partly are still cut at the edge with a warning, and exit status 1 with traceback is unchanged. A `--track`
+  whose positions lie outside the data now fails in the preparation phase of `run_status.json` timing, not in
+  the LEC phase.
+- `preprocessing.py`: `drop` replaced by `drop_vars` for `expver` and `number` (deprecation warning of xarray);
+  no change in the results.
+- Kerchunk references: when the download of a reference file gives up, the message says which reference files
+  were kept and that running the same command again downloads only the missing ones. Tries and waits are
+  unchanged.
+- `tests/test_packaging.py`: the installed-metadata test first compares the version found with the one in
+  `pyproject.toml` and, if they differ, says where the metadata were read from and how to reinstall (a stale
+  `lorenzcycletoolkit.egg-info` in the repository root is found first when pytest runs from there).
+
+#### Documentation
+
+- **Vertical levels from ten cases** (`remote_data_acquisition.rst`, 3.2): the levels each route delivers and
+  the toolkit uses, and the measured change of the cycle from 32 to 13 levels in ten cyclone cases of
+  1979–1980 (fixed box), with its limits and how to use it; the earlier one-case experiment stays as a
+  subsection. Sentences on the integrity check of `--wekeo`, the references of kerchunk and the final file
+  of `--cdsapi` were added to their sections.
+
 ### Stage 4 of the modernisation project: ERA5 download routes (2026-11)
 
 Seven ERA5 routes are now available from `lorenzcycletoolkit.py`: `--cdsapi`, `--wekeo`,

@@ -29,7 +29,7 @@ from metpy.calc import vorticity
 from shapely.geometry.polygon import Polygon
 
 from .input_files import read_box_limits
-from .longitude import canonicalize_box, verify_selected_domain
+from .longitude import canonicalize_box, require_grid_points, verify_selected_domain
 from .run_metadata import record_input_extent
 
 nclicks = 2
@@ -286,7 +286,7 @@ def slice_domain(NetCDF_data, args, variable_list_df):
             requested_max_lon,
             requested_min_lat,
             requested_max_lat,
-        ) = read_box_limits(args.box_limits)
+        ) = read_box_limits(args.box_limits, logging.getLogger("lorenzcycletoolkit"))
 
         # express the request in the dataset's own longitude
         # convention, and fail explicitly on wrapped domains.
@@ -354,7 +354,23 @@ def slice_domain(NetCDF_data, args, variable_list_df):
 
     # Keep the extent of the data available before the cut, so that the
     # selected box can be compared with it (domain_selection.csv).
-    record_input_extent(NetCDF_data, LonIndexer, LatIndexer)
+    extent = record_input_extent(NetCDF_data, LonIndexer, LatIndexer)
+
+    # The box needs at least two grid points in each direction; otherwise say so
+    # here, with the box and the area of the data, instead of failing in the
+    # derivatives of the computation.
+    if args.fixed or args.track:
+        require_grid_points(
+            NetCDF_data[LonIndexer].values,
+            NetCDF_data[LatIndexer].values,
+            # the box as requested (fixed) or as derived from the track, not its snapped version
+            ({"min_lon": requested_min_lon, "max_lon": requested_max_lon,
+              "min_lat": requested_min_lat, "max_lat": requested_max_lat} if args.fixed else
+             {"min_lon": WesternLimit, "max_lon": EasternLimit, "min_lat": SouthernLimit, "max_lat": NorthernLimit}),
+            extent=extent,
+            context=(f"slice_domain (fixed, {box_limits_file})" if args.fixed
+                     else f"slice_domain (track mode, {trackfile})"),
+        )
 
     NetCDF_data = NetCDF_data.sel(
         **{

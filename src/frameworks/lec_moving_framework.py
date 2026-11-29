@@ -29,6 +29,7 @@ from ..analysis.generation_and_dissipation_terms import \
 from ..analysis.mass_continuity import MassContinuity
 from ..utils.box_data import BoxData
 from ..utils.calc_budget_and_residual import calc_budget_diff, calc_residuals
+from ..utils.longitude import require_grid_points
 from ..utils.output_names import results_stem
 from ..utils.run_metadata import RunMetadata, input_extent, top_cut
 from ..utils.run_status import RunStatus
@@ -683,6 +684,13 @@ def lec_moving(
         else:
             data850 = None
         boxes[t] = get_limits(args, t, data850, track if args.track else None)
+        if args.track:
+            # at least two grid points in each direction, before any term is computed
+            require_grid_points(
+                data[LonIndexer].values, data[LatIndexer].values,
+                {key: boxes[t][key] for key in ("min_lon", "max_lon", "min_lat", "max_lat")},
+                extent=input_extent(data), context=f"track mode, box of {boxes[t]['datestr']}",
+            )
     harmonization = harmonize_levels(
         [
             (t, select_time(data, dTdt, TimeName, t)[0],

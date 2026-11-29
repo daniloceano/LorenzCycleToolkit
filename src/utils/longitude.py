@@ -252,3 +252,69 @@ def verify_selected_domain(
 
     realised["offsets"] = offsets
     return realised
+
+
+def _points_between_nearest(values, low, high):
+    """Grid values between the grid points nearest to ``low`` and ``high`` (how the box is cut)."""
+    if values.size == 0:
+        return 0
+    low, high = float(low), float(high)  # the limits may be 0-d arrays
+    first = values[np.abs(values - low).argmin()]
+    last = values[np.abs(values - high).argmin()]
+    return int(((values >= min(first, last)) & (values <= max(first, last))).sum())
+
+
+def require_grid_points(lons, lats, box, extent=None, context="domain", minimum=2):
+    """
+    Refuse a box that holds fewer than ``minimum`` grid points in longitude or latitude.
+
+    The box is cut at the grid points nearest to its limits (as ``BoxData``
+    does), so the points counted are the ones the computation would use; the
+    gradients and averages need at least two of each.
+
+    Parameters
+    ----------
+    lons, lats : array-like
+        Grid coordinates of the data, in the convention of ``box``.
+    box : dict
+        ``{"min_lon", "max_lon", "min_lat", "max_lat"}``.
+    extent : dict, optional
+        ``{"west", "east", "south", "north"}`` of the data before any cut; the
+        extent of ``lons`` and ``lats`` when not given.
+    context : str
+        Label used in the error message.
+
+    Returns
+    -------
+    (int, int)
+        Number of grid points in longitude and in latitude.
+
+    Raises
+    ------
+    ValueError
+        If the box has fewer than ``minimum`` grid points in either direction.
+    """
+    lons = np.sort(np.asarray(lons, dtype=float))
+    lats = np.sort(np.asarray(lats, dtype=float))
+    box = {key: float(value) for key, value in box.items()}
+    n_lon = _points_between_nearest(lons, box["min_lon"], box["max_lon"])
+    n_lat = _points_between_nearest(lats, box["min_lat"], box["max_lat"])
+    if n_lon >= minimum and n_lat >= minimum:
+        return n_lon, n_lat
+
+    extent = dict(extent or {})
+    for edge, value in (("west", lons.min() if lons.size else None), ("east", lons.max() if lons.size else None),
+                        ("south", lats.min() if lats.size else None), ("north", lats.max() if lats.size else None)):
+        if extent.get(edge) is None:
+            extent[edge] = value
+    step = lambda v: f"{float(np.median(np.abs(np.diff(v)))):g}" if v.size > 1 else "unknown"  # noqa: E731
+    outside = (box["max_lon"] < extent["west"] or box["min_lon"] > extent["east"]
+               or box["max_lat"] < extent["south"] or box["min_lat"] > extent["north"])
+    raise ValueError(
+        f"{context}: the requested box lon=[{box['min_lon']:g}, {box['max_lon']:g}], "
+        f"lat=[{box['min_lat']:g}, {box['max_lat']:g}] holds {n_lon} grid point(s) in longitude and {n_lat} in "
+        f"latitude, and at least {minimum} of each are needed. The data cover lon=[{extent['west']:g}, "
+        f"{extent['east']:g}], lat=[{extent['south']:g}, {extent['north']:g}] with a grid step of {step(lons)} "
+        f"degrees in longitude and {step(lats)} in latitude."
+        + (" The box does not overlap the data." if outside else "")
+    )

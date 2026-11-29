@@ -759,6 +759,32 @@ def test_an_invalid_reference_download_is_not_kept(tmp_path):
     assert not any(p.name.endswith(".part") for p in cache.iterdir())
 
 
+def test_reference_download_failure_says_what_was_kept_and_to_run_again(tmp_path):
+    import shutil
+    import urllib.error
+
+    server = _served(tmp_path)
+    plan = g.plan_retrieval(POLAR, DAYS)
+    failing = "temperature.2010-2019-remote.json"
+    kept = next(n for n in sorted(server.fake.refs) if n != failing)
+    cache = tmp_path / "refs"
+    cache.mkdir()
+    shutil.copy(server.store_dir / kept, cache / kept)       # a reference file downloaded by an earlier run
+
+    def opener(request, timeout=None):
+        if request.full_url.endswith(failing):
+            raise urllib.error.URLError("connection reset")
+        return server.opener(request, timeout)
+
+    with pytest.raises(g.NcarTransferError) as error:
+        g.retrieve(plan, str(tmp_path / "a.nc"), _names(), logger=LOGGER,
+                   source=gs.KerchunkSource(str(cache), opener=opener, attempts=2, backoff=0))
+    text = str(error.value)
+    assert "failed 2 times" in text and str(cache) in text and "1 reference file(s)" in text
+    assert "run the same command again" in text and "only the missing ones" in text
+    assert not (cache / failing).exists() and not any(p.name.endswith(".part") for p in cache.iterdir())
+
+
 def test_without_download_a_missing_reference_file_stops(tmp_path):
     (tmp_path / "refs").mkdir()
     source = gs.KerchunkSource(str(tmp_path / "refs"), download_refs=False, opener=lambda *a, **k: pytest.fail())

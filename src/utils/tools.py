@@ -238,6 +238,7 @@ def get_cdsapi_data(
         app_logger.info(f"  📅 Day {i}: {date.date()}")
     
     daily_files = []
+    final_tmp = f"{args.infile}.cdsapi-tmp.nc"  # the output is written under this name, then renamed
     # Opt-in limits of controlled runs (--cds-max-seconds); None otherwise
     from .cds_guard import CdsGuard, CdsGuardError, check_client, check_credentials
     guard = CdsGuard.from_args(args)
@@ -425,12 +426,13 @@ def get_cdsapi_data(
         if guard is not None:
             guard.check_time("before writing the output file")
         app_logger.info(f"💾 Saving final dataset to: {args.infile}")
-        combined_ds.to_netcdf(args.infile)
+        combined_ds.to_netcdf(final_tmp)
         combined_ds.close()
         
         # Close all datasets
         for ds in datasets:
             ds.close()
+        os.replace(final_tmp, args.infile)  # atomic: args.infile never holds a partial file
         
         # Verify the final file was created
         if not os.path.exists(args.infile):
@@ -466,6 +468,8 @@ def get_cdsapi_data(
         if guard is not None:
             guard.release()
         # Clean up temporary files and directory
+        if os.path.exists(final_tmp):
+            os.remove(final_tmp)  # only left over if writing the output failed
         app_logger.debug("🧹 Cleaning up temporary files...")
         for temp_file in daily_files:
             try:

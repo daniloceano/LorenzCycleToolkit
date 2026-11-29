@@ -334,7 +334,8 @@ def test_cli_track_run_reports_timing(lectk_workdir):
 
 
 def test_cli_track_failure_keeps_timing(lectk_workdir):
-    """A --track run whose track lies outside the data fails in the LEC phase; its time is kept."""
+    """A --track run whose track lies outside the data fails in the preparation phase (the box of the track
+    holds fewer than 2 grid points, stage 5 P4); its time is kept."""
     lectk_workdir(namelist="namelist_ERA5", track="track_testdata_ERA5")
     lines = Path("inputs/track").read_text().splitlines()
     shifted = [lines[0]] + [f"{t};-80.0;100.0" for t in (line.split(";")[0] for line in lines[1:])]
@@ -344,7 +345,7 @@ def test_cli_track_failure_keeps_timing(lectk_workdir):
     status = oc.load_run_status(TRACK_RESULTS)
     assert status["status"] == "failed"
     phases = _check_track_timing(status)
-    assert phases["preparation"]["completed"] is True
-    assert phases["lec"]["completed"] is False and phases["lec"]["seconds"] is not None
+    assert phases["preparation"]["completed"] is False and phases["preparation"]["seconds"] is not None
+    assert phases["lec"] == {"seconds": None, "completed": None}  # never started
     assert status["timing"]["total_seconds"] is not None
     assert BLOCKED not in run.stderr

@@ -535,9 +535,9 @@ study depends on magnitudes, boundary terms or vertical structure. See :ref:`rda
 Do I need all 37 levels?
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
-Not necessarily. In the case assessed, 13 or 17 levels gave the same time evolution, signs and timing of Ca, Ce and
-Ck, but magnitudes changed (mainly Ca, about 5 % in the time mean). For magnitudes, budgets or vertical structure use
-the same full level set throughout. See :ref:`rda-vertical`.
+Not necessarily. In ten cases measured with a fixed box, 13 levels changed the energy contents and main conversions
+little in the median (Ca −2 %, Az −3 %), but boundary terms and residuals by up to 54 % in single cases; see
+:ref:`rda-vertical`. For magnitudes, budgets or vertical structure use the same full level set throughout.
 
 Will files from different routes give identical results?
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
