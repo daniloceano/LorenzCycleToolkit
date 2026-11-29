@@ -4,9 +4,10 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Usage &mdash; LorenzCycleToolKit 2.0.0 documentation</title>
+  <title>Usage &mdash; LorenzCycleToolKit 2.1.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=c3bed73a" />
 
   
   <!--[if lt IE 9]>
@@ -15,7 +16,7 @@
   
         <script src="_static/jquery.js?v=5d32c60e"></script>
         <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="_static/documentation_options.js?v=51b770b3"></script>
+        <script src="_static/documentation_options.js?v=20623aea"></script>
         <script src="_static/doctools.js?v=9a2dae69"></script>
         <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/js/theme.js"></script>
@@ -44,7 +45,7 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="overview.html">Overview</a></li>
 <li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
@@ -56,26 +57,37 @@
 <li class="toctree-l2"><a class="reference internal" href="#fixed-framework">Fixed Framework</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#moving-framework">Moving Framework</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#interactive-domain-selection">Interactive Domain Selection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#advanced-options">Advanced Options</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#custom-output-names">Custom Output Names</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#existing-results-and-overwrite">Existing Results and <code class="docutils literal notranslate"><span class="pre">--overwrite</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#using-pre-computed-vorticity">Using Pre-computed Vorticity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#working-with-mpas-a-data">Working with MPAS-A Data</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="#advanced-options">Advanced Options</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#custom-output-names">Custom Output Names</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#using-pre-computed-vorticity">Using Pre-computed Vorticity</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#working-with-mpas-a-data">Working with MPAS-A Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#automatic-era5-data-download">Automatic ERA5 Data Download</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#flags">Flags</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#exit-status">Exit Status</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#experimental-options">Experimental options</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="#automatic-era5-data-download">Automatic ERA5 Data Download</a></li>
-<li class="toctree-l1"><a class="reference internal" href="#flags">Flags</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#experimental-options">Experimental options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#problems">Problems</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="#common-issues-and-questions">Common Issues and Questions</a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples_and_tutorials.html">Examples and Tutorials</a></li>
-<li class="toctree-l1"><a class="reference internal" href="cdsapi_example.html">CDS API - Complete Example</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Data Acquisition</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="remote_data_acquisition.html">Remote Data Acquisition Methods</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Results and Scientific Background</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="results.html">Results</a></li>
-<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Troubleshooting and FAQ</a></li>
 <li class="toctree-l1"><a class="reference internal" href="file_naming_convention.html">File Naming Convention</a></li>
 <li class="toctree-l1"><a class="reference internal" href="math.html">Mathematics</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Help and Project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Troubleshooting and FAQ</a></li>
 <li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing</a></li>
 <li class="toctree-l1"><a class="reference internal" href="support.html">Support and Issue Reporting</a></li>
 <li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
@@ -187,53 +199,30 @@ cdo<span class="w"> </span>-select,name<span class="o">=</span>t,z,u,v,w<span cl
 </section>
 <section id="system-requirements-and-performance">
 <h2>System Requirements and Performance<a class="headerlink" href="#system-requirements-and-performance" title="Link to this heading"></a></h2>
-<p><strong>Memory Requirements</strong></p>
-<p>The toolkit loads entire NetCDF files into memory using xarray with dask. Typical requirements:</p>
+<p>The memory and time a run needs are not fixed: they depend on the case and the machine. The main factors are:</p>
 <ul class="simple">
-<li><p><strong>Small domain</strong> (10° × 10°, 7 days, 3-hour resolution): ~500 MB RAM</p></li>
-<li><p><strong>Medium domain</strong> (30° × 30°, 30 days, 6-hour resolution): ~2-4 GB RAM</p></li>
-<li><p><strong>Large domain</strong> (60° × 60°, 60 days, 3-hour resolution): ~8-16 GB RAM</p></li>
+<li><p><strong>Input size</strong>: number of latitudes × longitudes × pressure levels × times × variables, and the numeric precision
+of the file (float64 needs twice the memory of float32). Five variables are required; extra variables in the file
+only add reading time.</p></li>
+<li><p><strong>Framework</strong>: <code class="docutils literal notranslate"><span class="pre">-f</span></code> uses one box for all times; <code class="docutils literal notranslate"><span class="pre">-t</span></code> cuts a box per time step; <code class="docutils literal notranslate"><span class="pre">-c</span></code> waits for your choice at
+every time step.</p></li>
+<li><p><strong>File layout</strong>: compressed files with large blocks can be read much more slowly than an uncompressed, already
+subset file with the same values.</p></li>
+<li><p><strong>Figures</strong>: <code class="docutils literal notranslate"><span class="pre">-p</span></code> adds maps and plots after the computation; maps may also need Natural Earth data.</p></li>
+<li><p><strong>Downloads</strong>: with <code class="docutils literal notranslate"><span class="pre">--cdsapi</span></code>, <code class="docutils literal notranslate"><span class="pre">--wekeo</span></code>, <code class="docutils literal notranslate"><span class="pre">--ncar</span></code>, <code class="docutils literal notranslate"><span class="pre">--arco</span></code> or <code class="docutils literal notranslate"><span class="pre">--destine</span></code> the acquisition usually
+takes much longer than the computation (see <a class="reference internal" href="remote_data_acquisition.html#rda-quick-choice"><span class="std std-ref">1. Quick choice</span></a>).</p></li>
 </ul>
-<p><strong>Performance Tips</strong></p>
-<ol class="arabic simple">
-<li><p><strong>Pre-process your data</strong> to include only the necessary components:</p>
+<p><strong>Measured examples</strong> (observations, not guarantees):</p>
 <ul class="simple">
-<li><p>Time period of interest</p></li>
-<li><p>Spatial domain (with small buffer around analysis region)</p></li>
-<li><p>Pressure levels relevant to your study (e.g., 1000-100 hPa for tropospheric analyses)</p></li>
-<li><p>Required variables only (u, v, ω, T, geopotential)</p></li>
+<li><p>Track 19791150, 27 six-hourly times, 32 effective levels, area of about 42° × 76° at 0.25°, <code class="docutils literal notranslate"><span class="pre">-t</span> <span class="pre">-r</span></code> without
+figures, from an uncompressed local NetCDF file on a shared Linux server (2026-11-02): about 11 s; the same values
+from the CDS NetCDF (3-hourly, compressed in blocks of 19 times) took 128 s.</p></li>
+<li><p>D-Bench acquisition tests, <code class="docutils literal notranslate"><span class="pre">--ncar</span></code> with the energetics in the same process, ten 1979–1980 cases of 0.5 to 6.7 GiB
+(2026-10-31): peak memory 0.48 to 3.21 GiB.</p></li>
 </ul>
-</li>
-<li><p><strong>Choose appropriate temporal resolution</strong>:</p>
-<ul class="simple">
-<li><p>Synoptic-scale analysis: 6-hour intervals</p></li>
-<li><p>Mesoscale systems: 3-hour intervals</p></li>
-<li><p>High-resolution studies: 1-hour intervals (requires significantly more memory)</p></li>
-</ul>
-</li>
-<li><p><strong>For very large datasets</strong>, consider:</p>
-<ul class="simple">
-<li><p>Splitting the analysis into smaller time periods</p></li>
-<li><p>Using ERA5 on a coarser grid (0.5° instead of 0.25°)</p></li>
-<li><p>Processing days or weeks individually</p></li>
-</ul>
-</li>
-</ol>
-<p><strong>Computational Time</strong></p>
-<p>Typical processing times (on a modern desktop with 16 GB RAM):</p>
-<ul class="simple">
-<li><p>Small domain, 7 days: ~2-5 minutes</p></li>
-<li><p>Medium domain, 30 days: ~10-20 minutes</p></li>
-<li><p>Large domain, 60 days: ~30-60 minutes</p></li>
-</ul>
-<p>Time increases with:</p>
-<ul class="simple">
-<li><p>Domain size</p></li>
-<li><p>Number of timesteps</p></li>
-<li><p>Number of vertical levels</p></li>
-<li><p>Plot generation (<code class="docutils literal notranslate"><span class="pre">-p</span></code> flag)</p></li>
-<li><p>Interactive framework (<code class="docutils literal notranslate"><span class="pre">-c</span></code> flag, requires user input at each timestep)</p></li>
-</ul>
+<p><strong>To reduce memory and time</strong>, subset the input to the period, area, levels and variables the analysis needs (see
+“Input Data Requirements” above), omit <code class="docutils literal notranslate"><span class="pre">-p</span></code> for exploratory runs, and split very long periods. Reducing levels or
+the time step changes the results; see <a class="reference internal" href="remote_data_acquisition.html#rda-science"><span class="std std-ref">3. Differences in the data</span></a>.</p>
 </section>
 <section id="fixed-framework">
 <h2>Fixed Framework<a class="headerlink" href="#fixed-framework" title="Link to this heading"></a></h2>
@@ -275,6 +264,7 @@ file to the name without the suffix and edit that copy.</p>
 <section id="interactive-domain-selection">
 <h2>Interactive Domain Selection<a class="headerlink" href="#interactive-domain-selection" title="Link to this heading"></a></h2>
 <p>The interactive (choose) framework allows you to manually select the analysis domain at each timestep.</p>
+<p>The box of every time step is drawn first; the computation starts after the last one, so that the same pressure levels can be used at every time step (see <a class="reference internal" href="results.html"><span class="doc">Results</span></a>).</p>
 <p><strong>Prerequisites</strong></p>
 <ul class="simple">
 <li><p>Prepared NetCDF file (see “Input Data Requirements” above)</p></li>
@@ -285,17 +275,18 @@ file to the name without the suffix and edit that copy.</p>
 </pre></div>
 </div>
 </section>
-</section>
 <section id="advanced-options">
-<h1>Advanced Options<a class="headerlink" href="#advanced-options" title="Link to this heading"></a></h1>
+<h2>Advanced Options<a class="headerlink" href="#advanced-options" title="Link to this heading"></a></h2>
 <section id="custom-output-names">
-<h2>Custom Output Names<a class="headerlink" href="#custom-output-names" title="Link to this heading"></a></h2>
+<h3>Custom Output Names<a class="headerlink" href="#custom-output-names" title="Link to this heading"></a></h3>
 <p>By default, results are saved in <code class="docutils literal notranslate"><span class="pre">LEC_Results/&lt;inputfile&gt;_&lt;framework&gt;/</span></code>. You can customize the output directory name using the <code class="docutils literal notranslate"><span class="pre">-o/--outname</span></code> flag:</p>
 <p><strong>Example</strong>:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>lorenzcycletoolkit.py<span class="w"> </span>data.nc<span class="w"> </span>-r<span class="w"> </span>-f<span class="w"> </span>-o<span class="w"> </span>my_cyclone_analysis
 </pre></div>
 </div>
 <p>This creates the directory: <code class="docutils literal notranslate"><span class="pre">LEC_Results/my_cyclone_analysis_fixed/</span></code></p>
+<p>The name replaces the input-file name in every file of the run: <code class="docutils literal notranslate"><span class="pre">my_cyclone_analysis_fixed_results.csv</span></code>, <code class="docutils literal notranslate"><span class="pre">log.my_cyclone_analysis</span></code> and, in the moving framework, <code class="docutils literal notranslate"><span class="pre">my_cyclone_analysis_track_trackfile</span></code>. Without <code class="docutils literal notranslate"><span class="pre">-o</span></code> every name is derived from the input file, as before. The name must not be empty, <code class="docutils literal notranslate"><span class="pre">.</span></code> or <code class="docutils literal notranslate"><span class="pre">..</span></code>, and must not contain <code class="docutils literal notranslate"><span class="pre">/</span></code> or <code class="docutils literal notranslate"><span class="pre">\</span></code>; otherwise the program stops with exit status 2 before writing anything.</p>
+<p>Versions before this change used <code class="docutils literal notranslate"><span class="pre">--outname</span></code> only to rename the main CSV of the fixed framework (<code class="docutils literal notranslate"><span class="pre">LEC_Results/&lt;inputfile&gt;_fixed/NAME.csv</span></code>) and ignored it in the moving framework.</p>
 <p><strong>Use cases</strong>:</p>
 <ul class="simple">
 <li><p>Organizing multiple analyses of the same dataset with different configurations</p></li>
@@ -303,8 +294,18 @@ file to the name without the suffix and edit that copy.</p>
 <li><p>Avoiding overwriting previous results</p></li>
 </ul>
 </section>
+<section id="existing-results-and-overwrite">
+<h3>Existing Results and <code class="docutils literal notranslate"><span class="pre">--overwrite</span></code><a class="headerlink" href="#existing-results-and-overwrite" title="Link to this heading"></a></h3>
+<p>A run never overwrites the results of an earlier run by default. If its results directory (<code class="docutils literal notranslate"><span class="pre">LEC_Results/&lt;name&gt;_&lt;framework&gt;/</span></code>) already contains files, the program stops with exit status 2 before writing anything, names the files found and suggests <code class="docutils literal notranslate"><span class="pre">--overwrite</span></code> or <code class="docutils literal notranslate"><span class="pre">-o/--outname</span></code>. An empty directory is not an earlier run.</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">--overwrite</span></code> the run reuses the directory: its files are rewritten in place and <strong>nothing is deleted</strong>. Files of the earlier run that this run does not produce (for example the figures of a run with <code class="docutils literal notranslate"><span class="pre">-p</span></code> when the new run has no <code class="docutils literal notranslate"><span class="pre">-p</span></code>) are kept, untouched, and listed in <code class="docutils literal notranslate"><span class="pre">run_status.json</span></code> under <code class="docutils literal notranslate"><span class="pre">previous_results.stale_files</span></code>; they are not results of the new run. To start from an empty directory, remove or rename the old one yourself, or use another <code class="docutils literal notranslate"><span class="pre">--outname</span></code>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>lorenzcycletoolkit.py<span class="w"> </span>data.nc<span class="w"> </span>-r<span class="w"> </span>-f<span class="w">              </span><span class="c1"># first run</span>
+python<span class="w"> </span>lorenzcycletoolkit.py<span class="w"> </span>data.nc<span class="w"> </span>-r<span class="w"> </span>-f<span class="w">              </span><span class="c1"># stops: exit status 2</span>
+python<span class="w"> </span>lorenzcycletoolkit.py<span class="w"> </span>data.nc<span class="w"> </span>-r<span class="w"> </span>-f<span class="w"> </span>--overwrite<span class="w">  </span><span class="c1"># reuses the directory</span>
+</pre></div>
+</div>
+</section>
 <section id="using-pre-computed-vorticity">
-<h2>Using Pre-computed Vorticity<a class="headerlink" href="#using-pre-computed-vorticity" title="Link to this heading"></a></h2>
+<h3>Using Pre-computed Vorticity<a class="headerlink" href="#using-pre-computed-vorticity" title="Link to this heading"></a></h3>
 <p><strong>Flag</strong>: <code class="docutils literal notranslate"><span class="pre">-z</span></code> or <code class="docutils literal notranslate"><span class="pre">--zeta</span></code></p>
 <p>By default, the toolkit computes relative vorticity at 850 hPa for system tracking and visualization. If your track file already contains accurate vorticity values, use the <code class="docutils literal notranslate"><span class="pre">-z</span></code> flag to use those values instead of computing them:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>lorenzcycletoolkit.py<span class="w"> </span>data.nc<span class="w"> </span>-r<span class="w"> </span>-t<span class="w"> </span>-z
@@ -326,7 +327,7 @@ file to the name without the suffix and edit that copy.</p>
 </div>
 </section>
 <section id="working-with-mpas-a-data">
-<h2>Working with MPAS-A Data<a class="headerlink" href="#working-with-mpas-a-data" title="Link to this heading"></a></h2>
+<h3>Working with MPAS-A Data<a class="headerlink" href="#working-with-mpas-a-data" title="Link to this heading"></a></h3>
 <p><strong>Flag</strong>: <code class="docutils literal notranslate"><span class="pre">-m</span></code> or <code class="docutils literal notranslate"><span class="pre">--mpas</span></code></p>
 <p>The Model for Prediction Across Scales - Atmosphere (MPAS-A) uses an unstructured mesh. When using MPAS-A data that has been processed with MPAS-BR routines (converted to pressure levels on a regular grid), use the <code class="docutils literal notranslate"><span class="pre">-m</span></code> flag:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>lorenzcycletoolkit.py<span class="w"> </span>mpas_data.nc<span class="w"> </span>-r<span class="w"> </span>-f<span class="w"> </span>-m
@@ -368,59 +369,42 @@ python<span class="w"> </span>lorenzcycletoolkit.py<span class="w"> </span>mpas_
 </section>
 </section>
 <section id="automatic-era5-data-download">
-<h1>Automatic ERA5 Data Download<a class="headerlink" href="#automatic-era5-data-download" title="Link to this heading"></a></h1>
-<p>The LorenzCycleToolkit supports automatic downloading of ERA5 reanalysis data from the Copernicus Climate Data Store (CDS) using the <code class="docutils literal notranslate"><span class="pre">--cdsapi</span></code> flag. This feature is particularly useful when you have a track file but haven’t yet downloaded the corresponding atmospheric data.</p>
-<p><strong>Prerequisites</strong></p>
-<ol class="arabic">
-<li><p><strong>CDS API Account</strong>: Create a free account at the <a class="reference external" href="https://cds.climate.copernicus.eu/user/register">CDS registration page</a>.</p></li>
-<li><p><strong>API Key Configuration</strong>: After registration, obtain your API key from your <a class="reference external" href="https://cds.climate.copernicus.eu/user">user profile</a> and create a <code class="docutils literal notranslate"><span class="pre">.cdsapirc</span></code> file in your home directory:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>url: https://cds.climate.copernicus.eu/api
-key: YOUR-UID:YOUR-API-KEY
+<h2>Automatic ERA5 Data Download<a class="headerlink" href="#automatic-era5-data-download" title="Link to this heading"></a></h2>
+<p>Instead of a local NetCDF file, the toolkit can download the ERA5 fields of a track itself, then run the
+energetics on them:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>lorenzcycletoolkit.py<span class="w"> </span><span class="k">case</span>.nc<span class="w"> </span>-t<span class="w"> </span>-r<span class="w"> </span>-p<span class="w"> </span>--cdsapi<span class="w"> </span>--trackfile<span class="w"> </span>inputs/track_case<span class="w">    </span><span class="c1"># Copernicus CDS</span>
+python<span class="w"> </span>lorenzcycletoolkit.py<span class="w"> </span><span class="k">case</span>.nc<span class="w"> </span>-t<span class="w"> </span>-r<span class="w"> </span>-p<span class="w"> </span>--wekeo<span class="w"> </span>--trackfile<span class="w"> </span>inputs/track_case<span class="w">     </span><span class="c1"># WEkEO</span>
+python<span class="w"> </span>lorenzcycletoolkit.py<span class="w"> </span><span class="k">case</span>.nc<span class="w"> </span>-t<span class="w"> </span>-r<span class="w"> </span>-p<span class="w"> </span>--ncar<span class="w"> </span>--trackfile<span class="w"> </span>inputs/track_case<span class="w">      </span><span class="c1"># NCAR GDEX (kerchunk)</span>
+python<span class="w"> </span>lorenzcycletoolkit.py<span class="w"> </span><span class="k">case</span>.nc<span class="w"> </span>-t<span class="w"> </span>-r<span class="w"> </span>-p<span class="w"> </span>--arco<span class="w"> </span>--time-resolution<span class="w"> </span><span class="m">6</span><span class="w"> </span>--trackfile<span class="w"> </span>inputs/track_case<span class="w">     </span><span class="c1"># CDS ARCO Zarr</span>
+python<span class="w"> </span>lorenzcycletoolkit.py<span class="w"> </span><span class="k">case</span>.nc<span class="w"> </span>-t<span class="w"> </span>-r<span class="w"> </span>-p<span class="w"> </span>--destine<span class="w"> </span>--time-resolution<span class="w"> </span><span class="m">6</span><span class="w"> </span>--trackfile<span class="w"> </span>inputs/track_case<span class="w">  </span><span class="c1"># DestinE</span>
 </pre></div>
 </div>
-<p>Replace <code class="docutils literal notranslate"><span class="pre">YOUR-UID</span></code> and <code class="docutils literal notranslate"><span class="pre">YOUR-API-KEY</span></code> with your actual credentials.</p>
-</li>
-<li><p><strong>Namelist Configuration</strong>: The <code class="docutils literal notranslate"><span class="pre">--cdsapi</span></code> flag now <strong>automatically</strong> uses the ERA5-compatible namelist (<code class="docutils literal notranslate"><span class="pre">inputs/namelist_ERA5-cdsapi</span></code>). You no longer need to manually copy or configure the namelist file.</p></li>
-</ol>
-<p><strong>How It Works</strong></p>
-<p>When using the <code class="docutils literal notranslate"><span class="pre">--cdsapi</span></code> flag:</p>
-<ol class="arabic simple">
-<li><p>The program reads your track file to determine:
-- Temporal range (exact start and end times, not just dates)
-- Spatial domain (automatically adds a 15° buffer around track boundaries)</p></li>
-<li><p>Downloads ERA5 pressure level data with smart time detection:
-- <strong>First day</strong>: Downloads only from track start time onwards
-- <strong>Last day</strong>: Downloads only until track end time
-- <strong>Middle days</strong>: Downloads complete days (all hours)
-- <strong>Temporal resolution</strong>: Configurable via <code class="docutils literal notranslate"><span class="pre">--time-resolution</span></code> flag (default: 3 hours)
-- <strong>Variables</strong>: U and V wind components, temperature, vertical velocity (omega), geopotential
-- <strong>Pressure levels</strong>: All standard pressure levels (1000 hPa to 1 hPa)</p></li>
-<li><p>Saves the data to the filename specified as the first argument</p></li>
-</ol>
-<p>This smart time detection minimizes unnecessary downloads and reduces API costs.</p>
-<p><strong>Usage Example</strong></p>
-<p>For a track file covering January 1-3, 2020:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>lorenzcycletoolkit.py<span class="w"> </span>my_output_file.nc<span class="w"> </span>-t<span class="w"> </span>-r<span class="w"> </span>-p<span class="w"> </span>--cdsapi<span class="w"> </span>--trackfile<span class="w"> </span>inputs/track_20200101.csv
-</pre></div>
-</div>
-<p><strong>Important Notes</strong></p>
+<p>The first argument is the file the download writes; if it already exists, it is used and nothing is downloaded. The
+area (track extent plus a 15° buffer) and the hours (<code class="docutils literal notranslate"><span class="pre">--time-resolution</span></code>, default 3) are derived from the track
+file. Only one route can be chosen per run. <code class="docutils literal notranslate"><span class="pre">--arco</span></code> (13 levels, 6-hourly) and <code class="docutils literal notranslate"><span class="pre">--destine</span></code> (19 levels, reduced
+precision) deliver products that differ from the others. Accounts, optional packages, times, volumes, limits and how
+the data of the routes compare are described in <a class="reference internal" href="remote_data_acquisition.html"><span class="doc">Remote Data Acquisition Methods</span></a>.</p>
+<p><strong>Input files are kept.</strong> No input NetCDF file is deleted after a run, whether it was given by you, reused or
+downloaded by the run (earlier versions deleted the <code class="docutils literal notranslate"><span class="pre">--cdsapi</span></code> file at the end of every <code class="docutils literal notranslate"><span class="pre">--track</span></code> run, even a
+reused one). To delete a file that the run itself downloaded, add <code class="docutils literal notranslate"><span class="pre">--delete-downloaded-input</span></code>: the file is deleted
+only if it did not exist before the run, the run ended with status <code class="docutils literal notranslate"><span class="pre">success</span></code> and the file is unchanged since the
+download. <code class="docutils literal notranslate"><span class="pre">run_status.json</span></code> records the decision under <code class="docutils literal notranslate"><span class="pre">input_cleanup</span></code>. The same applies to the other routes
+(their provenance records are kept).</p>
+<p><strong>Guarded CDS mode (controlled runs)</strong></p>
+<p>For controlled runs such as benchmarks, <code class="docutils literal notranslate"><span class="pre">--cds-max-seconds</span></code> turns on an opt-in guarded mode of <code class="docutils literal notranslate"><span class="pre">--cdsapi</span></code>. Without it nothing changes. In guarded mode:</p>
 <ul class="simple">
-<li><p>The filename provided (<code class="docutils literal notranslate"><span class="pre">my_output_file.nc</span></code>) doesn’t need to exist beforehand—it will be created by the download process</p></li>
-<li><p><strong>Temporal resolution</strong>: Default is 3 hours. Using 1-hour intervals may exceed CDS API cost limits for large domains/long periods</p></li>
-<li><p>Recommended time resolutions: 3, 6, or 12 hours</p></li>
-<li><p>Download times depend on data volume and CDS server load (typically several minutes)</p></li>
-<li><p>A 15° buffer is automatically applied to ensure adequate spatial coverage</p></li>
-<li><p>If the file already exists, the download is skipped and the existing file is used</p></li>
+<li><p>one global deadline per case, measured with a monotonic clock from the start of the acquisition through the queue, the transfers and the assembly; nothing is submitted after it, and the wait for a queued request stops at it (the case is censored, never a success);</p></li>
+<li><p>few HTTP retries (<code class="docutils literal notranslate"><span class="pre">--cds-retries</span></code>, default 3) and a bounded network timeout (<code class="docutils literal notranslate"><span class="pre">--cds-timeout</span></code>, default 120 s); a request is never resubmitted;</p></li>
+<li><p>one active CDS submission at a time per ledger and per CDS account on this host (a lock per credential in <code class="docutils literal notranslate"><span class="pre">LECTK_CDS_LOCK_DIR</span></code> or <code class="docutils literal notranslate"><span class="pre">~/.cache/lectk</span></code>, named after a truncated hash of the credential; other hosts are not covered);</p></li>
+<li><p>a private ledger (<code class="docutils literal notranslate"><span class="pre">--cds-ledger</span></code>, JSON lines, mode 600, keep it outside Git) gets an entry before each submission and the job id as soon as the CDS gives it; after a failure, a deadline or an interruption it blocks every later submission until you have checked the account for pending requests and run <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">src.utils.cds_guard</span> <span class="pre">resolve</span> <span class="pre">LEDGER</span> <span class="pre">--confirm-no-pending</span> <span class="pre">--note</span> <span class="pre">&quot;...&quot;</span></code> (a human attestation: it does not query the CDS, and it is refused while an acquisition holds the ledger lock);</p></li>
+<li><p>an explicit credential is required (<code class="docutils literal notranslate"><span class="pre">CDSAPI_URL</span></code> and <code class="docutils literal notranslate"><span class="pre">CDSAPI_KEY</span></code>, or <code class="docutils literal notranslate"><span class="pre">CDSAPI_RC</span></code> naming a file of mode 600): <code class="docutils literal notranslate"><span class="pre">~/.cdsapirc</span></code> is not used;</p></li>
+<li><p>the destination file must not exist: an existing file is never reused;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--cds-delete-on-stop</span></code> also sends, after a deadline or an interruption, a best-effort delete of the job just submitted (that job only, never an id from the ledger or a listing), only while it is <code class="docutils literal notranslate"><span class="pre">accepted</span></code> or <code class="docutils literal notranslate"><span class="pre">running</span></code> (a completed job and its results are never deleted), reads its status again and records whether the CDS confirmed it.</p></li>
 </ul>
-<p><strong>Troubleshooting</strong></p>
-<ul class="simple">
-<li><p><strong>Authentication errors</strong>: Verify your <code class="docutils literal notranslate"><span class="pre">.cdsapirc</span></code> file is correctly formatted and contains valid credentials</p></li>
-<li><p><strong>Slow downloads</strong>: CDS API can be slow during peak hours; use the <code class="docutils literal notranslate"><span class="pre">-v</span></code> flag for detailed progress logging</p></li>
-<li><p><strong>File size</strong>: ERA5 files can be large (&gt;1 GB); ensure adequate disk space</p></li>
-</ul>
+<p>Stopping the client does not cancel a remote request: it may remain queued or running and use the account’s quota. A delete that the CDS does not confirm, or a killed process, leaves its state unknown; check the account before submitting again.</p>
 </section>
 <section id="flags">
-<h1>Flags<a class="headerlink" href="#flags" title="Link to this heading"></a></h1>
+<h2>Flags<a class="headerlink" href="#flags" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><cite>-r</cite>, <cite>–residuals</cite>: Compute the Dissipation and Generation terms as residuals.</p></li>
 <li><p><cite>-f</cite>, <cite>–fixed</cite>: Compute the energetics for a fixed domain specified by the ‘box_limits’ file.</p></li>
@@ -430,17 +414,42 @@ key: YOUR-UID:YOUR-API-KEY
 <li><p><cite>-z</cite>, <cite>–zeta</cite>: Use the vorticity from the track file instead of computing it at 850 hPa.</p></li>
 <li><p><cite>-m</cite>, <cite>–mpas</cite>: Specify this flag if working with MPAS-A data processed with MPAS-BR routines.</p></li>
 <li><p><cite>-p</cite>, <cite>–plots</cite>: Generate plots.</p></li>
+<li><p><cite>–allow-partial-plots</cite>: Exit with status 0 when the computation is complete but some requested figures could not be generated (default: exit status 3). The run is still reported as <code class="docutils literal notranslate"><span class="pre">partial</span></code> in <code class="docutils literal notranslate"><span class="pre">run_status.json</span></code> and in the log. See <a class="reference internal" href="#exit-status">Exit Status</a>.</p></li>
+<li><p><cite>–offline-maps</cite>: Draw maps from local Natural Earth data only (<code class="docutils literal notranslate"><span class="pre">CARTOPY_DATA_DIR</span></code> or Cartopy’s data directory) and never download them. A map whose data are missing is reported as failed (partial output); the computation is unaffected. Without this option Cartopy downloads missing Natural Earth files as usual.</p></li>
 <li><p><cite>-v</cite>, <cite>–verbosity</cite>: Enable debug logging for detailed output.</p></li>
-<li><p><cite>–cdsapi</cite>: Automatically download ERA5 data from CDS API based on track file (experimental).</p></li>
-<li><p><cite>–time-resolution</cite>: Temporal resolution in hours for CDS API downloads (default: 3). Recommended values: 3, 6, or 12 hours to avoid exceeding API cost limits.</p></li>
+<li><p><cite>–cdsapi</cite>: Download the ERA5 fields of the track from the Copernicus CDS before the run (see <a class="reference internal" href="remote_data_acquisition.html#rda-cdsapi"><span class="std std-ref">2.1 CDS API (--cdsapi)</span></a>).</p></li>
+<li><p><cite>–wekeo</cite>: Download the ERA5 fields of the track from WEkEO, with the same request as <code class="docutils literal notranslate"><span class="pre">--cdsapi</span></code> (see <a class="reference internal" href="remote_data_acquisition.html#rda-wekeo"><span class="std std-ref">2.2 WEkEO (--wekeo)</span></a>). Needs the extra <code class="docutils literal notranslate"><span class="pre">[wekeo]</span></code>.</p></li>
+<li><p><cite>–ncar</cite>: Download the ERA5 fields of the track from NCAR GDEX before the run (see <a class="reference internal" href="remote_data_acquisition.html#rda-ncar"><span class="std std-ref">NCAR GDEX routes (--ncar)</span></a>).</p></li>
+<li><p><cite>–ncar-method</cite>: With <code class="docutils literal notranslate"><span class="pre">--ncar</span></code>, the access method: <code class="docutils literal notranslate"><span class="pre">kerchunk</span></code> (default, no account), <code class="docutils literal notranslate"><span class="pre">subset</span></code> (GDEX token) or <code class="docutils literal notranslate"><span class="pre">ncss</span></code> (experimental).</p></li>
+<li><p><cite>–kerchunk-refs</cite>: With <code class="docutils literal notranslate"><span class="pre">--ncar</span></code> and kerchunk, directory of the reference files (default <code class="docutils literal notranslate"><span class="pre">inputs/kerchunk_refs</span></code>; missing files are downloaded once).</p></li>
+<li><p><cite>–arco</cite>: Read the ERA5 fields from the CDS ARCO Zarr store: 13 levels, 6-hourly (see <a class="reference internal" href="remote_data_acquisition.html#rda-arco"><span class="std std-ref">2.6 CDS ARCO Zarr (--arco)</span></a>). Needs the extra <code class="docutils literal notranslate"><span class="pre">[arco]</span></code> and the CDS key.</p></li>
+<li><p><cite>–destine</cite>: Read the ERA5 fields from the DestinE Earth Data Hub: 19 levels, reduced precision, store updated monthly (see <a class="reference internal" href="remote_data_acquisition.html#rda-destine"><span class="std std-ref">2.7 DestinE Earth Data Hub (--destine)</span></a>). Needs the extra <code class="docutils literal notranslate"><span class="pre">[destine]</span></code> and an Earth Data Hub key.</p></li>
+<li><p><cite>–destine-store</cite>: With <code class="docutils literal notranslate"><span class="pre">--destine</span></code>, the Earth Data Hub store: <code class="docutils literal notranslate"><span class="pre">v3</span></code> (default, Zarr v3, updated monthly) or <code class="docutils literal notranslate"><span class="pre">v2</span></code> (the Zarr v2 store of the 2026-11 benchmark, no longer updated since 2026-07-06).</p></li>
+<li><p><cite>–max-gib</cite>: With <code class="docutils literal notranslate"><span class="pre">--ncar</span></code>, <code class="docutils literal notranslate"><span class="pre">--wekeo</span></code>, <code class="docutils literal notranslate"><span class="pre">--arco</span></code> or <code class="docutils literal notranslate"><span class="pre">--destine</span></code>, largest volume accepted, in GiB (default 20). Checked on an estimate before anything is downloaded.</p></li>
+<li><p><cite>–max-requests</cite>: With <code class="docutils literal notranslate"><span class="pre">--destine</span></code>, largest number of HTTP requests accepted (default 10 000). Checked before any chunk is read.</p></li>
+<li><p><cite>–time-resolution</cite>: Hours between the times requested, for every download route (default: 3). <code class="docutils literal notranslate"><span class="pre">--arco</span></code> accepts only multiples of 6 (6-hourly product); <code class="docutils literal notranslate"><span class="pre">--cdsapi</span></code>, <code class="docutils literal notranslate"><span class="pre">--ncar</span></code>, <code class="docutils literal notranslate"><span class="pre">--wekeo</span></code> and <code class="docutils literal notranslate"><span class="pre">--destine</span></code> accept any whole number of hours (with <code class="docutils literal notranslate"><span class="pre">--cdsapi</span></code>, 3, 6 or 12 hours avoid most CDS cost limits).</p></li>
+<li><p><cite>–delete-downloaded-input</cite>: With any download route, delete the input NetCDF file after the run, only if this run downloaded it, the run succeeded and the file is unchanged. Without it no input file is ever deleted.</p></li>
+<li><p><cite>–cds-max-seconds</cite>, <cite>–cds-ledger</cite>, <cite>–cds-retries</cite>, <cite>–cds-timeout</cite>, <cite>–cds-case-id</cite>, <cite>–cds-delete-on-stop</cite>: guarded CDS mode for controlled runs (see <em>Guarded CDS mode</em> above).</p></li>
 <li><p><cite>–trackfile</cite>: Specify a custom track file path (default: <code class="docutils literal notranslate"><span class="pre">inputs/track</span></code>).</p></li>
 <li><p><cite>–box_limits</cite>: Specify a custom box limits file path (default: <code class="docutils literal notranslate"><span class="pre">inputs/box_limits</span></code>).</p></li>
 </ul>
 <p>Ensure that the provided NetCDF file and the <cite>namelist</cite> configuration align with the selected flags.</p>
+<section id="exit-status">
+<h3>Exit Status<a class="headerlink" href="#exit-status" title="Link to this heading"></a></h3>
+<p>Every run writes <code class="docutils literal notranslate"><span class="pre">run_status.json</span></code> in its results directory (see <a class="reference internal" href="results.html"><span class="doc">Results</span></a>), with or without <code class="docutils literal notranslate"><span class="pre">-p</span></code>. The exit status of the command line follows the state recorded there:</p>
+<ul class="simple">
+<li><p><strong>0</strong> — the computation is complete and every requested product was generated (<code class="docutils literal notranslate"><span class="pre">success</span></code>).</p></li>
+<li><p><strong>3</strong> — the computation is complete and the CSV results are written, but at least one requested figure could not be generated (<code class="docutils literal notranslate"><span class="pre">partial</span></code>). The log ends with “Analysis complete with PARTIAL output” and names the figures; <code class="docutils literal notranslate"><span class="pre">run_status.json</span></code> gives the cause of each failure. With <code class="docutils literal notranslate"><span class="pre">--allow-partial-plots</span></code> the exit status is <strong>0</strong>, but the run is still <code class="docutils literal notranslate"><span class="pre">partial</span></code> and the warning is still written.</p></li>
+<li><p><strong>1</strong> — the computation failed. The error and its traceback are shown as before, and <code class="docutils literal notranslate"><span class="pre">run_status.json</span></code> records the run as <code class="docutils literal notranslate"><span class="pre">failed</span></code>. An error of the computation is never reported as partial output.</p></li>
+<li><p><strong>2</strong> — invalid command-line arguments (usage message; no results directory and no status file are created).</p></li>
+</ul>
+<p>A product that does not apply to the data is reported as <code class="docutils literal notranslate"><span class="pre">unavailable</span></code>, which is not a failure (exit status 0). This is the case of the cyclophaser life-cycle periods (and of the Lorenz cycle diagrams of the periods and the Lorenz Phase Space, which need them) when the series has fewer usable time steps than cyclophaser 1.7.3 accepts with the options used by the toolkit: 8 for high-resolution data (grid spacing below 2°) or vorticity taken from the track file, 3 otherwise. These limits are technical; they do not establish that the phases found for longer series are physically meaningful. With another cyclophaser version, other options or a time step other than 1, 3 or 6 hours the limits are not known: the periods are reported as failed with a <code class="docutils literal notranslate"><span class="pre">CyclophaserCompatibilityError</span></code> and cyclophaser is not called.</p>
+<p>Figures are optional products: a figure failure never stops the computation, and the remaining figures are still attempted. In the moving framework, a map that cannot be drawn at a time step (for instance because Natural Earth data are unavailable offline) is reported and the energetics of that step are still computed. The messages “🎉 Analysis complete!” and “🎉 All plots generated successfully!” are written only when every requested product was generated.</p>
+</section>
 <section id="experimental-options">
-<h2>Experimental options<a class="headerlink" href="#experimental-options" title="Link to this heading"></a></h2>
+<h3>Experimental options<a class="headerlink" href="#experimental-options" title="Link to this heading"></a></h3>
 <dl>
-<dt><code class="docutils literal notranslate"><span class="pre">apply_floor</span></code> (<code class="xref py py-func docutils literal notranslate"><span class="pre">src.utils.thermodynamics.StaticStability()</span></code>)</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">sigma</span> <span class="pre">=</span> <span class="pre">0.03</span></code> static-stability floor is a numerical safeguard, not
+<dt><code class="docutils literal notranslate"><span class="pre">apply_floor</span></code> (argument of <code class="docutils literal notranslate"><span class="pre">StaticStability</span></code> in <code class="docutils literal notranslate"><span class="pre">src/utils/thermodynamics.py</span></code>)</dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">sigma</span> <span class="pre">=</span> <span class="pre">0.03</span></code> static-stability floor is a numerical safeguard, not
 part of the Lorenz Energy Cycle equations. It is applied by default.
 Passing <code class="docutils literal notranslate"><span class="pre">apply_floor=False</span></code> disables it for a diagnostic experiment, and
 the run log records that at INFO level.</p>
@@ -453,17 +462,11 @@ default for production runs.</p>
 </dl>
 </section>
 </section>
-<section id="common-issues-and-questions">
-<h1>Common Issues and Questions<a class="headerlink" href="#common-issues-and-questions" title="Link to this heading"></a></h1>
-<p>If you encounter problems:</p>
-<ul class="simple">
-<li><p><strong>Track file timesteps don’t match data</strong>: See <a class="reference internal" href="troubleshooting.html"><span class="doc">Troubleshooting and FAQ</span></a> section on “Track File Issues”</p></li>
-<li><p><strong>Units and variable specifications</strong>: See <a class="reference internal" href="troubleshooting.html"><span class="doc">Troubleshooting and FAQ</span></a> section on “Units and Variable Specifications”</p></li>
-<li><p><strong>Memory or performance issues</strong>: See <a class="reference internal" href="troubleshooting.html"><span class="doc">Troubleshooting and FAQ</span></a> section on “Memory and Performance Issues”</p></li>
-<li><p><strong>Configuration errors</strong>: See <a class="reference internal" href="troubleshooting.html"><span class="doc">Troubleshooting and FAQ</span></a> section on “Configuration Issues”</p></li>
-<li><p><strong>CDS API problems</strong>: See <a class="reference internal" href="troubleshooting.html"><span class="doc">Troubleshooting and FAQ</span></a> section on “CDS API Issues”</p></li>
-</ul>
-<p>For a comprehensive list of common issues and solutions, visit the <a class="reference internal" href="troubleshooting.html"><span class="doc">Troubleshooting and FAQ</span></a> page.</p>
+<section id="problems">
+<h2>Problems<a class="headerlink" href="#problems" title="Link to this heading"></a></h2>
+<p>Solutions to common problems (input data and tracks, remote acquisition, memory, figures) are collected in
+<a class="reference internal" href="troubleshooting.html"><span class="doc">Troubleshooting and FAQ</span></a>.</p>
+</section>
 </section>
 
 
@@ -477,7 +480,7 @@ default for production runs.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, Danilo Couto de Souza.</p>
+    <p>&#169; Copyright 2024-2026, Danilo Couto de Souza.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

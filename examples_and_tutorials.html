@@ -4,9 +4,10 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Examples and Tutorials &mdash; LorenzCycleToolKit 2.0.0 documentation</title>
+  <title>Examples and Tutorials &mdash; LorenzCycleToolKit 2.1.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=c3bed73a" />
 
   
   <!--[if lt IE 9]>
@@ -15,13 +16,13 @@
   
         <script src="_static/jquery.js?v=5d32c60e"></script>
         <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="_static/documentation_options.js?v=51b770b3"></script>
+        <script src="_static/documentation_options.js?v=20623aea"></script>
         <script src="_static/doctools.js?v=9a2dae69"></script>
         <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="CDS API - Complete Example" href="cdsapi_example.html" />
+    <link rel="next" title="Remote Data Acquisition Methods" href="remote_data_acquisition.html" />
     <link rel="prev" title="Usage" href="usage.html" /> 
 </head>
 
@@ -44,16 +45,12 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="overview.html">Overview</a></li>
 <li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="configuration.html">Configuration</a></li>
 <li class="toctree-l1"><a class="reference internal" href="usage.html">Usage</a></li>
-<li class="toctree-l1"><a class="reference internal" href="usage.html#advanced-options">Advanced Options</a></li>
-<li class="toctree-l1"><a class="reference internal" href="usage.html#automatic-era5-data-download">Automatic ERA5 Data Download</a></li>
-<li class="toctree-l1"><a class="reference internal" href="usage.html#flags">Flags</a></li>
-<li class="toctree-l1"><a class="reference internal" href="usage.html#common-issues-and-questions">Common Issues and Questions</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Examples and Tutorials</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#tutorial-1-basic-fixed-framework-analysis">Tutorial 1: Basic Fixed Framework Analysis</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#tutorial-2-moving-framework-with-track-file">Tutorial 2: Moving Framework with Track File</a></li>
@@ -63,11 +60,20 @@
 <li class="toctree-l2"><a class="reference internal" href="#next-steps">Next Steps</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="cdsapi_example.html">CDS API - Complete Example</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Data Acquisition</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="remote_data_acquisition.html">Remote Data Acquisition Methods</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Results and Scientific Background</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="results.html">Results</a></li>
-<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Troubleshooting and FAQ</a></li>
 <li class="toctree-l1"><a class="reference internal" href="file_naming_convention.html">File Naming Convention</a></li>
 <li class="toctree-l1"><a class="reference internal" href="math.html">Mathematics</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Help and Project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Troubleshooting and FAQ</a></li>
 <li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing</a></li>
 <li class="toctree-l1"><a class="reference internal" href="support.html">Support and Issue Reporting</a></li>
 <li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
@@ -246,16 +252,10 @@ Vertical Level;;lv_ISBL3
 <h2>Tutorial 3: Downloading and Analyzing ERA5 Data<a class="headerlink" href="#tutorial-3-downloading-and-analyzing-era5-data" title="Link to this heading"></a></h2>
 <p><strong>Objective</strong>: Download ERA5 data using CDS API and perform LEC analysis</p>
 <p><strong>Estimated time</strong>: 30-60 minutes (depending on download speed)</p>
-<p><strong>Prerequisites</strong>: CDS API account and credentials configured</p>
+<p><strong>Prerequisites</strong>: CDS account and credentials configured (see <a class="reference internal" href="remote_data_acquisition.html#rda-cdsapi"><span class="std std-ref">2.1 CDS API (--cdsapi)</span></a>)</p>
 <p><strong>Step 1: Setup CDS API credentials</strong></p>
-<p>Create or edit <code class="docutils literal notranslate"><span class="pre">~/.cdsapirc</span></code>:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>&gt;<span class="w"> </span>~/.cdsapirc<span class="w"> </span><span class="s">&lt;&lt; EOF</span>
-<span class="s">url: https://cds.climate.copernicus.eu/api</span>
-<span class="s">key: YOUR-UID:YOUR-API-KEY</span>
-<span class="s">EOF</span>
-</pre></div>
-</div>
-<p>Replace <code class="docutils literal notranslate"><span class="pre">YOUR-UID:YOUR-API-KEY</span></code> with your credentials from <a class="reference external" href="https://cds.climate.copernicus.eu/user">https://cds.climate.copernicus.eu/user</a></p>
+<p>Register at the Climate Data Store, accept the ERA5 licence and store your personal key in <code class="docutils literal notranslate"><span class="pre">~/.cdsapirc</span></code>, as
+described in <a class="reference internal" href="remote_data_acquisition.html#rda-cdsapi"><span class="std std-ref">2.1 CDS API (--cdsapi)</span></a>.</p>
 <p><strong>Step 2: Prepare track file</strong></p>
 <p>Create a track file for the period you want to analyze:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>&gt;<span class="w"> </span>inputs/track_era5_example<span class="w"> </span><span class="s">&lt;&lt; EOF</span>
@@ -292,7 +292,8 @@ python<span class="w"> </span>lorenzcycletoolkit.py<span class="w"> </span>era5_
 python<span class="w"> </span>lorenzcycletoolkit.py<span class="w"> </span>era5_6h.nc<span class="w"> </span>-t<span class="w"> </span>-r<span class="w"> </span>-p<span class="w"> </span>--cdsapi<span class="w"> </span>--time-resolution<span class="w"> </span><span class="m">6</span><span class="w"> </span>--trackfile<span class="w"> </span>inputs/track_era5_example
 </pre></div>
 </div>
-<p><strong>For more details</strong>, see <a class="reference internal" href="cdsapi_example.html"><span class="doc">CDS API - Complete Example</span></a>.</p>
+<p><strong>For more details</strong> (the other ERA5 routes <code class="docutils literal notranslate"><span class="pre">--wekeo</span></code>, <code class="docutils literal notranslate"><span class="pre">--ncar</span></code>, <code class="docutils literal notranslate"><span class="pre">--arco</span></code> and <code class="docutils literal notranslate"><span class="pre">--destine</span></code>, their limits
+and how their data compare), see <a class="reference internal" href="remote_data_acquisition.html"><span class="doc">Remote Data Acquisition Methods</span></a>.</p>
 </section>
 <section id="tutorial-4-interactive-domain-selection">
 <h2>Tutorial 4: Interactive Domain Selection<a class="headerlink" href="#tutorial-4-interactive-domain-selection" title="Link to this heading"></a></h2>
@@ -407,13 +408,13 @@ cp<span class="w"> </span>inputs/namelist_ERA5-cdsapi<span class="w"> </span>inp
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="usage.html" class="btn btn-neutral float-left" title="Usage" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="cdsapi_example.html" class="btn btn-neutral float-right" title="CDS API - Complete Example" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="remote_data_acquisition.html" class="btn btn-neutral float-right" title="Remote Data Acquisition Methods" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, Danilo Couto de Souza.</p>
+    <p>&#169; Copyright 2024-2026, Danilo Couto de Souza.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

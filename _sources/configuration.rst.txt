@@ -68,10 +68,10 @@ For the moving framework, a `track_file` can be used to define the system's cent
 
 **Note**: The track file uses semicolon (``;``) as the delimiter and must include a ``time`` column that can be parsed as datetime.
 
-Namelist for ERA5 Data (CDS API)
----------------------------------
+Namelist for ERA5 Data (CDS API, WEkEO, ARCO and DestinE)
+----------------------------------------------------------
 
-When using the ``--cdsapi`` flag to automatically download ERA5 data, the toolkit **automatically** uses the ERA5-compatible namelist (``inputs/namelist_ERA5-cdsapi``). You do not need to manually create or configure the namelist file when using this feature.
+When using the ``--cdsapi``, ``--wekeo``, ``--arco`` or ``--destine`` flag to automatically download ERA5 data, the toolkit **automatically** uses the ERA5-compatible namelist (``inputs/namelist_ERA5-cdsapi``), both to prepare the data and to run the LEC. ``inputs/namelist`` is not read in this mode, so you do not need to create or copy it; only the preset must be present.
 
 The ``inputs/namelist_ERA5-cdsapi`` preset contains:
 
@@ -88,7 +88,9 @@ The ``inputs/namelist_ERA5-cdsapi`` preset contains:
     Time;;valid_time
     Vertical Level;;pressure_level
 
-If you have ERA5 data from other sources (not downloaded via ``--cdsapi``), you should manually create your namelist:
+With ``--ncar`` the toolkit writes the file with the names of ``inputs/namelist`` and reads it again with the same namelist; when ``inputs/namelist`` does not exist, ``inputs/namelist.default`` (identical to the ERA5 preset) is used.
+
+If you have ERA5 data from other sources (not downloaded by one of these routes), you should manually create your namelist:
 
 .. code-block:: bash
 
@@ -101,6 +103,6 @@ With your configuration files ready, you can:
 
 - See :doc:`usage` for command-line options and framework selection
 - Follow :doc:`examples_and_tutorials` for complete workflows with sample data
-- Check :doc:`cdsapi_example` if you need to automatically download ERA5 data
+- Check :doc:`remote_data_acquisition` if you need to download ERA5 data automatically
 - Review :doc:`results` to understand the output structure
 

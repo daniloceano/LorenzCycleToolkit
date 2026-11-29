@@ -4,9 +4,10 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Results &mdash; LorenzCycleToolKit 2.0.0 documentation</title>
+  <title>Results &mdash; LorenzCycleToolKit 2.1.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=c3bed73a" />
 
   
   <!--[if lt IE 9]>
@@ -15,14 +16,14 @@
   
         <script src="_static/jquery.js?v=5d32c60e"></script>
         <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="_static/documentation_options.js?v=51b770b3"></script>
+        <script src="_static/documentation_options.js?v=20623aea"></script>
         <script src="_static/doctools.js?v=9a2dae69"></script>
         <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Troubleshooting and FAQ" href="troubleshooting.html" />
-    <link rel="prev" title="CDS API - Complete Example" href="cdsapi_example.html" /> 
+    <link rel="next" title="File Naming Convention" href="file_naming_convention.html" />
+    <link rel="prev" title="Remote Data Acquisition Methods" href="remote_data_acquisition.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -44,26 +45,37 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
-<ul class="current">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="overview.html">Overview</a></li>
 <li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="configuration.html">Configuration</a></li>
 <li class="toctree-l1"><a class="reference internal" href="usage.html">Usage</a></li>
-<li class="toctree-l1"><a class="reference internal" href="usage.html#advanced-options">Advanced Options</a></li>
-<li class="toctree-l1"><a class="reference internal" href="usage.html#automatic-era5-data-download">Automatic ERA5 Data Download</a></li>
-<li class="toctree-l1"><a class="reference internal" href="usage.html#flags">Flags</a></li>
-<li class="toctree-l1"><a class="reference internal" href="usage.html#common-issues-and-questions">Common Issues and Questions</a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples_and_tutorials.html">Examples and Tutorials</a></li>
-<li class="toctree-l1"><a class="reference internal" href="cdsapi_example.html">CDS API - Complete Example</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Data Acquisition</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="remote_data_acquisition.html">Remote Data Acquisition Methods</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Results and Scientific Background</span></p>
+<ul class="current">
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Results</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#main-results-file">Main Results File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#per-level-files-quantities-and-units">Per-Level Files: Quantities and Units</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#vertical-level-figures">Vertical-Level Figures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#figures-produced-by-earlier-versions">Figures Produced by Earlier Versions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#log-file">Log File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#run-status-file">Run Status File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#scientific-metadata-file">Scientific Metadata File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#domain-selection-file">Domain Selection File</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Troubleshooting and FAQ</a></li>
 <li class="toctree-l1"><a class="reference internal" href="file_naming_convention.html">File Naming Convention</a></li>
 <li class="toctree-l1"><a class="reference internal" href="math.html">Mathematics</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Help and Project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Troubleshooting and FAQ</a></li>
 <li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing</a></li>
 <li class="toctree-l1"><a class="reference internal" href="support.html">Support and Issue Reporting</a></li>
 <li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
@@ -117,6 +129,9 @@
 │<span class="w">   </span>│<span class="w">   </span>├──<span class="w"> </span>Ke_level.csv
 │<span class="w">   </span>│<span class="w">   </span>├──<span class="w"> </span>Kz_level.csv
 │<span class="w">   </span>│<span class="w">   </span>├──<span class="w"> </span>M_level.csv
+│<span class="w">   </span>├──<span class="w"> </span>domain_selection.csv
+│<span class="w">   </span>├──<span class="w"> </span>lec_metadata.json
+│<span class="w">   </span>├──<span class="w"> </span>run_status.json
 │<span class="w">   </span>├──<span class="w"> </span>testdata_ERA5_fixed_results.csv
 </pre></div>
 </div>
@@ -131,28 +146,29 @@
 </ul>
 </li>
 <li><p><strong>log.*</strong> (log file): Contains detailed information about the processing and calculations performed during the analysis.</p></li>
-<li><p><strong>results_vertical_levels/</strong>: Contains CSV files for each LEC term at various vertical levels. Each conversion term may be split into multiple sub-terms for detailed analysis. For example:</p>
+<li><p><strong>run_status.json</strong>: Status of the run: whether the computation completed and whether each requested product was generated (see <a class="reference internal" href="#run-status-file">Run Status File</a>).</p></li>
+<li><p><strong>lec_metadata.json</strong>: What the computation used: input file and its SHA-256, namelist, times, the retained pressure layer, the units of every column of the main results file and, for every per-level file, its units, its relation to the column value and its layout (see <a class="reference internal" href="#scientific-metadata-file">Scientific Metadata File</a>).</p></li>
+<li><p><strong>domain_selection.csv</strong>: The box actually selected at each time step, compared with the box requested and with the extent of the input data (see <a class="reference internal" href="#domain-selection-file">Domain Selection File</a>).</p></li>
+<li><p><strong>results_vertical_levels/</strong>: One CSV file per term with its vertical profile (rows: times; columns: pressure levels in Pa). The header lists the levels actually used (the levels common to all time steps, in every framework) and each value is written under its own level. The files do <strong>not</strong> all hold the same kind of quantity and do <strong>not</strong> share the units of the main results file: see <a class="reference internal" href="#per-level-files-quantities-and-units">Per-Level Files: Quantities and Units</a> before plotting, comparing or integrating them.</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">Ae_level.csv</span></code>: Contains the values of the eddy component of Available Potential Energy (Ae) at different levels.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">Az_level.csv</span></code>: Contains the values of the zonal component of Available Potential Energy (Az) at different levels.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">Ca_1_level.csv</span></code>, <code class="docutils literal notranslate"><span class="pre">Ca_2_level.csv</span></code>: Contains the values of the conversion term Ca at different levels, split into multiple sub-terms for detailed horizontal and vertical advection analysis.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">Ce_level.csv</span></code>: Contains the values of the conversion term Ce at different levels.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">Ck_1_level.csv</span></code>, <code class="docutils literal notranslate"><span class="pre">Ck_2_level.csv</span></code>, <code class="docutils literal notranslate"><span class="pre">Ck_3_level.csv</span></code>, <code class="docutils literal notranslate"><span class="pre">Ck_4_level.csv</span></code>, <code class="docutils literal notranslate"><span class="pre">Ck_5_level.csv</span></code>: Contains the values of the conversion term Ck at different levels, split into five sub-terms representing different physical processes (horizontal shear, meridional momentum transport, Coriolis effect, vertical shear).</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">Cz_1_level.csv</span></code>, <code class="docutils literal notranslate"><span class="pre">Cz_2_level.csv</span></code>: Contains the values of the conversion term Cz at different levels, split into horizontal and vertical components.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">C_overturning_level.csv</span></code>: Contains the domain-mean overturning pressure work at each level. This is a diagnostic and does not enter the budget.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">Ge_level.csv</span></code>: Contains the values of the generation term Ge (eddy) at different levels.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">Gz_level.csv</span></code>: Contains the values of the generation term Gz (zonal) at different levels.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">Ke_level.csv</span></code>: Contains the values of the eddy component of Kinetic Energy (Ke) at different levels.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">Kz_level.csv</span></code>: Contains the values of the zonal component of Kinetic Energy (Kz) at different levels.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">M_level.csv</span></code>: Contains the mass-continuity residual M(p), in s⁻¹, which sets the numerical noise floor of the budget.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Az_level.csv</span></code>, <code class="docutils literal notranslate"><span class="pre">Ae_level.csv</span></code>: zonal and eddy available potential energy per unit pressure.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Kz_level.csv</span></code>, <code class="docutils literal notranslate"><span class="pre">Ke_level.csv</span></code>: area means of the squared zonal-mean and eddy wind components, ⟨[u]²+[v]²⟩ and ⟨u*²+v*²⟩. They equal <strong>twice</strong> the kinetic energy per unit mass and are written <strong>without</strong> the factor 1/(2g) of the column integral.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Cz_level.csv</span></code>, <code class="docutils literal notranslate"><span class="pre">Ca_level.csv</span></code>, <code class="docutils literal notranslate"><span class="pre">Ce_level.csv</span></code>: conversions per unit pressure.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Ck_level.csv</span></code>: the Ck conversion per unit pressure multiplied by g (written <strong>without</strong> the factor 1/g of the column integral).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Gz_level.csv</span></code>, <code class="docutils literal notranslate"><span class="pre">Ge_level.csv</span></code>: generation of Az and Ae per unit pressure.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">C_overturning_level.csv</span></code>: domain-mean overturning pressure work per unit pressure. A diagnostic; it does not enter the budget.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">M_level.csv</span></code>: mass-continuity residual M(p), in s⁻¹, which sets the numerical noise floor of the budget.</p></li>
+<li><p>Split terms: <code class="docutils literal notranslate"><span class="pre">Ca_1_level.csv</span></code> and <code class="docutils literal notranslate"><span class="pre">Ca_2_level.csv</span></code> (horizontal and vertical parts of the Ca integrand), <code class="docutils literal notranslate"><span class="pre">Ck_1_level.csv</span></code> … <code class="docutils literal notranslate"><span class="pre">Ck_5_level.csv</span></code> (the five parts of the Ck integrand, multiplied by g), <code class="docutils literal notranslate"><span class="pre">Cz_1_level.csv</span></code>/<code class="docutils literal notranslate"><span class="pre">Ce_1_level.csv</span></code> (the pressure factor R/(p g)) and <code class="docutils literal notranslate"><span class="pre">Cz_2_level.csv</span></code>/<code class="docutils literal notranslate"><span class="pre">Ce_2_level.csv</span></code> (the omega–temperature covariances). In the fixed framework <code class="docutils literal notranslate"><span class="pre">Cz_1</span></code> and <code class="docutils literal notranslate"><span class="pre">Ce_1</span></code> do not depend on time and are written as two rows (the levels, then the factor).</p></li>
 </ul>
-<p><strong>Note</strong>: The split of conversion terms into sub-components allows for detailed analysis of the physical processes contributing to energy transformations at each vertical level.</p>
-<p><strong>Note</strong>: Hovmöller diagrams and boxplots are produced for the energy, conversion and generation/dissipation groups only, so <code class="docutils literal notranslate"><span class="pre">C_overturning_level.csv</span></code> and <code class="docutils literal notranslate"><span class="pre">M_level.csv</span></code> are archived for analysis but are not plotted at vertical levels. Their column integrals do appear in the time series figures.</p>
+<p><strong>Note</strong>: Hovmöller diagrams and boxplots are produced for the energy, conversion and generation groups only, so <code class="docutils literal notranslate"><span class="pre">C_overturning_level.csv</span></code> and <code class="docutils literal notranslate"><span class="pre">M_level.csv</span></code> are archived for analysis but are not plotted at vertical levels. Their column integrals do appear in the time series figures.</p>
 </li>
 </ul>
 <section id="main-results-file">
 <h2>Main Results File<a class="headerlink" href="#main-results-file" title="Link to this heading"></a></h2>
-<p>The main CSV file (e.g., <code class="docutils literal notranslate"><span class="pre">testdata_ERA5_fixed_results.csv</span></code>) contains the integrated LEC terms over the entire atmospheric column for each timestep. This file provides a time series of the energy cycle and is the primary output for analysis.</p>
+<p>The main CSV file (e.g., <code class="docutils literal notranslate"><span class="pre">testdata_ERA5_fixed_results.csv</span></code>) contains, for each time step, the LEC terms integrated over the <strong>retained pressure layer</strong>: the pressure levels of the input that have complete data inside the box, from the top level to the bottom level of the input (for the ERA5 sample, 700 to 1000 hPa). It is not an integral over the entire atmospheric column. The retained levels, the top and bottom pressures and any excluded level are recorded in <code class="docutils literal notranslate"><span class="pre">lec_metadata.json</span></code> (<code class="docutils literal notranslate"><span class="pre">vertical</span></code>). This file provides a time series of the energy cycle and is the primary output for analysis.</p>
+<p>Levels with a pressure lower than 10 hPa (1000 Pa) are discarded when the data are read; 10 hPa itself is kept. When the input has such levels, the terminal and the log give a warning with the discarded levels, the input grid and the grid after this cut, and <code class="docutils literal notranslate"><span class="pre">vertical.top_cut</span></code> in <code class="docutils literal notranslate"><span class="pre">lec_metadata.json</span></code> records the same.</p>
+<p>In every framework (<code class="docutils literal notranslate"><span class="pre">-f</span></code>, <code class="docutils literal notranslate"><span class="pre">-t</span></code>, <code class="docutils literal notranslate"><span class="pre">--choose</span></code>) the same levels are used at every time step. A level of the input grid whose data are incomplete inside the box of <strong>any</strong> time step (in the fixed framework the box is the same at every time step) is excluded from <strong>all</strong> of them, so every column value, tendency and residual covers the same layer. Nothing is interpolated and the input file is not modified. Only levels of the input grid can be excluded: a deliberately sparse grid (for example 1000, 850, 500 and 250 hPa) with complete data is used as it is, whereas a level that is in the grid but whose data are incomplete, even entirely missing, is excluded. The terminal and the log name the framework and show the input grid, the levels complete at each time step, the excluded levels with the time steps that caused each exclusion, and the layer used. Excluding levels at the top or at the bottom only makes the layer thinner; the run stops with an error, before any result is written, when fewer than two levels remain or when an excluded level lies between the top and the bottom of the levels kept (an internal gap): the toolkit does not integrate across missing data. Two levels are only the numerical minimum for the column integral and the vertical derivatives to exist: they do not make the result representative of the atmospheric column, and with few levels the static stability and the vertical derivatives at the top and bottom of the layer are coarse. With <code class="docutils literal notranslate"><span class="pre">--choose</span></code> the boxes of all time steps are drawn first and the computation starts after the last one; with an internal gap the run stops after the drawing. Check <code class="docutils literal notranslate"><span class="pre">vertical.harmonization</span></code> in <code class="docutils literal notranslate"><span class="pre">lec_metadata.json</span></code> to see which layer was used.</p>
+<p>The first column holds the time; its header cell is empty (the header line starts with a comma).</p>
 <p><strong>File Columns</strong>:</p>
 <ul>
 <li><p><strong>Time</strong>: Timestamp of each analysis step</p></li>
@@ -176,6 +192,7 @@
 <li><p><strong>BΦZ, BΦE</strong>: Boundary pressure work terms (W/m²), always exported</p></li>
 <li><p><strong>C_overturning</strong>: Domain-mean overturning pressure work (W/m²). A diagnostic; it does <strong>not</strong> enter <code class="docutils literal notranslate"><span class="pre">RGz</span></code> or <code class="docutils literal notranslate"><span class="pre">RKz</span></code>.</p></li>
 <li><p><strong>M</strong>: Mass-continuity residual (kg·m⁻²·s⁻¹). Sets the numerical noise floor of the budget; it does <strong>not</strong> enter the residuals.</p></li>
+<li><p><strong>∂Az/∂t, ∂Ae/∂t, ∂Kz/∂t, ∂Ke/∂t (finite diff.)</strong>: Tendencies of the energy reservoirs (W/m², i.e. J m⁻² s⁻¹), from <code class="docutils literal notranslate"><span class="pre">numpy.gradient</span></code> over the elapsed time in seconds: second-order centred differences at interior times (non-uniform spacing allowed) and first-order one-sided differences at the first and last times.</p></li>
 <li><p><strong>Generation and Dissipation terms</strong> (W/m²):</p>
 <p>When using <code class="docutils literal notranslate"><span class="pre">-r/--residuals</span></code> flag:</p>
 <ul class="simple">
@@ -207,6 +224,221 @@ modes.</p>
 </pre></div>
 </div>
 </section>
+<section id="per-level-files-quantities-and-units">
+<span id="per-level-units"></span><h2>Per-Level Files: Quantities and Units<a class="headerlink" href="#per-level-files-quantities-and-units" title="Link to this heading"></a></h2>
+<p>The column value of a term in the main results file is <code class="docutils literal notranslate"><span class="pre">factor</span> <span class="pre">×</span> <span class="pre">∫</span> <span class="pre">profile</span> <span class="pre">dp</span></code>, with the trapezoidal rule over the pressure levels of the per-level file (pressure in Pa). The factor is <strong>not the same for every term</strong>: most profiles already contain every physical factor, but <code class="docutils literal notranslate"><span class="pre">Kz</span></code>/<code class="docutils literal notranslate"><span class="pre">Ke</span></code> are written without 1/(2g) and <code class="docutils literal notranslate"><span class="pre">Ck</span></code> without 1/g. Notation: [x] zonal mean, x* = x − [x], ⟨x⟩ area mean, [x]″ = [x] − ⟨[x]⟩, σ static stability, g gravitational acceleration, Q diabatic heating rate.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 11.1%" />
+<col style="width: 44.4%" />
+<col style="width: 13.3%" />
+<col style="width: 11.1%" />
+<col style="width: 11.1%" />
+<col style="width: 8.9%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>File</p></th>
+<th class="head"><p>Quantity written</p></th>
+<th class="head"><p>Units</p></th>
+<th class="head"><p>Column term</p></th>
+<th class="head"><p>Column units</p></th>
+<th class="head"><p>Factor</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Az</p></td>
+<td><p>⟨[T]″²⟩/(2σ)</p></td>
+<td><p>J/m**2/Pa</p></td>
+<td><p>Az</p></td>
+<td><p>J/m**2</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p>Ae</p></td>
+<td><p>⟨T*²⟩/(2σ)</p></td>
+<td><p>J/m**2/Pa</p></td>
+<td><p>Ae</p></td>
+<td><p>J/m**2</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p>Kz</p></td>
+<td><p>⟨[u]²+[v]²⟩ (twice the zonal kinetic energy per unit mass)</p></td>
+<td><p>m**2/s**2</p></td>
+<td><p>Kz</p></td>
+<td><p>J/m**2</p></td>
+<td><p>1/(2g)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Ke</p></td>
+<td><p>⟨u*²+v*²⟩ (twice the eddy kinetic energy per unit mass)</p></td>
+<td><p>m**2/s**2</p></td>
+<td><p>Ke</p></td>
+<td><p>J/m**2</p></td>
+<td><p>1/(2g)</p></td>
+</tr>
+<tr class="row-even"><td><p>Cz</p></td>
+<td><p>−Cz_1·Cz_2 (positive: Az to Kz)</p></td>
+<td><p>W/m**2/Pa</p></td>
+<td><p>Cz</p></td>
+<td><p>W/m**2</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p>Ca</p></td>
+<td><p>−(Ca_1+Ca_2) (positive: Az to Ae)</p></td>
+<td><p>W/m**2/Pa</p></td>
+<td><p>Ca</p></td>
+<td><p>W/m**2</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p>Ce</p></td>
+<td><p>−Ce_1·Ce_2 (positive: Ae to Ke)</p></td>
+<td><p>W/m**2/Pa</p></td>
+<td><p>Ce</p></td>
+<td><p>W/m**2</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p>Ck</p></td>
+<td><p>Ck_1+…+Ck_5, g times Ck per unit pressure (positive: Ke to Kz)</p></td>
+<td><p>W/kg</p></td>
+<td><p>Ck</p></td>
+<td><p>W/m**2</p></td>
+<td><p>1/g</p></td>
+</tr>
+<tr class="row-even"><td><p>C_overturning</p></td>
+<td><p>−⟨ω⟩α/g, α = R⟨T⟩/p</p></td>
+<td><p>W/m**2/Pa</p></td>
+<td><p>C_overturning</p></td>
+<td><p>W/m**2</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p>Gz</p></td>
+<td><p>⟨[Q]″[T]″⟩/(c_p σ)</p></td>
+<td><p>W/m**2/Pa</p></td>
+<td><p>Gz</p></td>
+<td><p>W/m**2</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p>Ge</p></td>
+<td><p>⟨Q*T*⟩/(c_p σ)</p></td>
+<td><p>W/m**2/Pa</p></td>
+<td><p>Ge</p></td>
+<td><p>W/m**2</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p>M</p></td>
+<td><p>⟨D_EW⟩+⟨D_NS⟩+∂⟨ω⟩/∂p</p></td>
+<td><p>1/s</p></td>
+<td><p>M</p></td>
+<td><p>kg/m**2/s</p></td>
+<td><p>special</p></td>
+</tr>
+<tr class="row-even"><td><p>Ca_1</p></td>
+<td><p>⟨v*T* ∂[T]″/∂φ⟩/(aσ)</p></td>
+<td><p>W/m**2/Pa</p></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Ca_2</p></td>
+<td><p>⟨ω*T* ∂[T]″/∂p⟩/σ</p></td>
+<td><p>W/m**2/Pa</p></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Ck_1</p></td>
+<td><p>⟨u*v* cosφ ∂([u]/cosφ)/∂φ⟩/a</p></td>
+<td><p>W/kg</p></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Ck_2</p></td>
+<td><p>⟨v*² ∂[v]/∂φ⟩/a</p></td>
+<td><p>W/kg</p></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Ck_3</p></td>
+<td><p>⟨tanφ u*² [v]⟩/a</p></td>
+<td><p>W/kg</p></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Ck_4</p></td>
+<td><p>⟨ω*u* ∂[u]/∂p⟩</p></td>
+<td><p>W/kg</p></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Ck_5</p></td>
+<td><p>⟨ω*v* ∂[v]/∂p⟩</p></td>
+<td><p>W/kg</p></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Cz_1</p></td>
+<td><p>R/(p g)</p></td>
+<td><p>m/Pa/K</p></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Ce_1</p></td>
+<td><p>R/(p g)</p></td>
+<td><p>m/Pa/K</p></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Cz_2</p></td>
+<td><p>⟨[ω]″[T]″⟩</p></td>
+<td><p>K*Pa/s</p></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Ce_2</p></td>
+<td><p>⟨ω*T*⟩</p></td>
+<td><p>K*Pa/s</p></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Units are written as Pint strings (<code class="docutils literal notranslate"><span class="pre">J/m**2/Pa</span></code> is J m⁻² Pa⁻¹). The split terms combine as Ca = −(Ca_1 + Ca_2), Ck = Ck_1 + … + Ck_5, Cz = −Cz_1·Cz_2 and Ce = −Ce_1·Ce_2. For <code class="docutils literal notranslate"><span class="pre">M</span></code> the column is (∫(⟨D_EW⟩ + ⟨D_NS⟩) dp + ω_bottom − ω_top)/g: the vertical part uses the exact boundary difference of ω, so ∫ M dp / g does not reproduce the column value. The sign conventions are those of the budget residuals (e.g. RKz = ∂Kz/∂t − Cz − Ck − BKz).</p>
+<p>Consequences for users of the per-level files:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Kz_level.csv</span></code> and <code class="docutils literal notranslate"><span class="pre">Ke_level.csv</span></code> are not energies per unit area or per unit mass. Integrating them in pressure and dividing by g gives <strong>twice</strong> the column value; divide by 2g.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Ck_level.csv</span></code> is in W/kg, not W m⁻² Pa⁻¹: divide by g before comparing it level by level with Cz, Ca or Ce.</p></li>
+<li><p>Profiles of different terms are comparable level by level only when their units in the table are the same.</p></li>
+</ul>
+<p>The same information is available in Python as <code class="docutils literal notranslate"><span class="pre">src.utils.output_spec.VERTICAL_PROFILE_SPEC</span></code>. <code class="docutils literal notranslate"><span class="pre">Dz_level.csv</span></code> and <code class="docutils literal notranslate"><span class="pre">De_level.csv</span></code>, written only by the direct dissipation pathway (without <code class="docutils literal notranslate"><span class="pre">-r</span></code>, with friction fields in the input), are <strong>not verified</strong>: their units, level and column relation are under review and are not documented here.</p>
+</section>
+<section id="vertical-level-figures">
+<h2>Vertical-Level Figures<a class="headerlink" href="#vertical-level-figures" title="Link to this heading"></a></h2>
+<p>With <code class="docutils literal notranslate"><span class="pre">-p</span></code>, three kinds of figures are drawn from the per-level files, each for the energy (Az, Ae, Kz, Ke), conversion (Cz, Ca, Ck, Ce) and generation (Gz, Ge) groups:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">boxplots/boxplot_vertical_levels_&lt;group&gt;.png</span></code>: one box per pressure level, summarising the values at that level over all times. The statistics are <strong>unweighted</strong> by the interval between times.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">boxplots/vertical_timeseries_&lt;group&gt;.png</span></code>: one box per time, summarising the values at all pressure levels at that time. The statistics are <strong>unweighted</strong> by layer thickness: a box is not a vertical integral or a mass-weighted vertical mean, and its median is not related to the column value.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hovmollers/hovmoller_&lt;group&gt;.png</span></code>: time–pressure diagrams of the profiles.</p></li>
+</ul>
+<p>Each panel (axis or colour bar) is labelled with the quantity and units of its own term, as in the table above; the panels of one figure can have different units, which a note under the figure recalls. The plotted values are those of the CSV files, unconverted. Pressure is shown in hPa on the axis labels and ticks only; the files keep it in Pa.</p>
+</section>
+<section id="figures-produced-by-earlier-versions">
+<h2>Figures Produced by Earlier Versions<a class="headerlink" href="#figures-produced-by-earlier-versions" title="Link to this heading"></a></h2>
+<p>Versions up to and including 2.0.0 drew the vertical-level figures with the units of the column values:</p>
+<ul class="simple">
+<li><p><strong>Affected files</strong>: <code class="docutils literal notranslate"><span class="pre">boxplots/boxplot_vertical_levels_{energy,conversion,generation_dissipation}.png</span></code>, <code class="docutils literal notranslate"><span class="pre">boxplots/vertical_timeseries_{…}.png</span></code> and <code class="docutils literal notranslate"><span class="pre">hovmollers/hovmoller_{…}.png</span></code>. The time series, the boxplots of the column terms (<code class="docutils literal notranslate"><span class="pre">boxplots/boxplot_terms_*.png</span></code>), the LEC diagrams and the maps were not affected.</p></li>
+<li><p><strong>What was wrong</strong>: the labels. Each figure carried one group label for all its panels: “Energy (J·m⁻²)” for the energy group, “Conversion (W·m⁻²)” for the conversion group and “Generation/Dissipation (W·m⁻²)” for the generation group. In the boxplots by level and by time this label was shown on the panels of the left column only; in the Hovmöller diagrams every colour bar carried it, and the pressure axis had no label. The plotted values were the per-level values described in the table above (for Kz and Ke, ⟨[u]²+[v]²⟩ and ⟨u*²+v*²⟩ in m² s⁻²; for Ck, W/kg). These values are correct as per-level quantities of the version that produced them, but they are not in the labelled units.</p></li>
+<li><p><strong>Missing level</strong>: <code class="docutils literal notranslate"><span class="pre">boxplot_vertical_levels_*.png</span></code> omitted the first pressure level of the file (the level of lowest pressure, e.g. 700 hPa in the sample data). The Hovmöller diagrams and the boxplots by time included every level.</p></li>
+<li><p><strong>How to recognise an affected figure</strong>: group labels with column units (J·m⁻² or W·m⁻²) on a vertical-level figure; pressure ticks in Pa (e.g. “85000.0”); one box fewer than the number of levels in <code class="docutils literal notranslate"><span class="pre">results_vertical_levels</span></code>.</p></li>
+<li><p><strong>How to regenerate</strong>: run the toolkit again with <code class="docutils literal notranslate"><span class="pre">-p</span></code> on the same input with this version; the CSV files of the computation are unchanged by this correction, so only the figures differ. Note that numerical results of versions before 2.0.0 differ for other reasons (see the 2.0.0 entry of the changelog).</p></li>
+</ul>
+</section>
 <section id="log-file">
 <h2>Log File<a class="headerlink" href="#log-file" title="Link to this heading"></a></h2>
 <p>The log file (<code class="docutils literal notranslate"><span class="pre">log.&lt;filename&gt;</span></code>) provides detailed information about the processing and calculations performed during the analysis. It includes:</p>
@@ -215,7 +447,89 @@ modes.</p>
 <li><p>Configuration used for the analysis</p></li>
 <li><p>Processing steps and timing information</p></li>
 <li><p>Any errors or warnings encountered during execution</p></li>
-<li><p>Download progress (when using <code class="docutils literal notranslate"><span class="pre">--cdsapi</span></code>)</p></li>
+<li><p>Download progress (when using a download route such as <code class="docutils literal notranslate"><span class="pre">--cdsapi</span></code>)</p></li>
+</ul>
+</section>
+<section id="run-status-file">
+<h2>Run Status File<a class="headerlink" href="#run-status-file" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">run_status.json</span></code> is written by every command-line run, first with the state <code class="docutils literal notranslate"><span class="pre">running</span></code> before the data are read and then with the final state. It is an additional file: the CSV files are not changed. The file is replaced in one step (temporary file and rename), so a run that is killed leaves <code class="docutils literal notranslate"><span class="pre">running</span></code>, never a complete-looking status. Schema version 1:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">schema_version</span></code> (<code class="docutils literal notranslate"><span class="pre">1</span></code>), <code class="docutils literal notranslate"><span class="pre">lectk_version</span></code>, <code class="docutils literal notranslate"><span class="pre">command</span></code> (arguments, method, input file), <code class="docutils literal notranslate"><span class="pre">started_utc</span></code>, <code class="docutils literal notranslate"><span class="pre">finished_utc</span></code>, <code class="docutils literal notranslate"><span class="pre">log_file</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">status</span></code>: <code class="docutils literal notranslate"><span class="pre">success</span></code> (computation complete, every requested product generated), <code class="docutils literal notranslate"><span class="pre">partial</span></code> (computation complete, at least one requested figure failed), <code class="docutils literal notranslate"><span class="pre">failed</span></code> (the computation or the run failed) or <code class="docutils literal notranslate"><span class="pre">running</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">exit_code</span></code>: the exit status of the command line (0, 3 or 1; <code class="docutils literal notranslate"><span class="pre">null</span></code> while running or after an interruption). <code class="docutils literal notranslate"><span class="pre">allow_partial_plots</span></code> and <code class="docutils literal notranslate"><span class="pre">plots_requested</span></code> record the options.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">scientific</span></code>: <code class="docutils literal notranslate"><span class="pre">status</span></code> of the computation and the <code class="docutils literal notranslate"><span class="pre">error</span></code> (type and message) when it failed. <code class="docutils literal notranslate"><span class="pre">interrupted</span></code> and <code class="docutils literal notranslate"><span class="pre">error</span></code> describe a run stopped by an exception.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">summary</span></code>: number of products in each state.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">input_cleanup</span></code>: what happened to the input NetCDF file after a complete run (<code class="docutils literal notranslate"><span class="pre">requested</span></code>, <code class="docutils literal notranslate"><span class="pre">path</span></code>, <code class="docutils literal notranslate"><span class="pre">deleted</span></code>, <code class="docutils literal notranslate"><span class="pre">reason</span></code>). Input files are kept unless <code class="docutils literal notranslate"><span class="pre">--delete-downloaded-input</span></code> was given and the file was downloaded by this run, which succeeded, and is unchanged; <code class="docutils literal notranslate"><span class="pre">null</span></code> when the run stopped before this step (the file is then kept).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">timing</span></code>: wall-clock durations of the run, measured with a monotonic clock (<code class="docutils literal notranslate"><span class="pre">time.perf_counter</span></code>); <code class="docutils literal notranslate"><span class="pre">null</span></code> for a phase that was not measured, never an estimate. <code class="docutils literal notranslate"><span class="pre">phases</span></code> holds <code class="docutils literal notranslate"><span class="pre">acquisition</span></code> (the download route call that obtains the input file: a download, or with <code class="docutils literal notranslate"><span class="pre">--ncar</span></code> the check of an existing file; <code class="docutils literal notranslate"><span class="pre">null</span></code> for a local file and for an existing file of <code class="docutils literal notranslate"><span class="pre">--cdsapi</span></code>, <code class="docutils literal notranslate"><span class="pre">--wekeo</span></code>, <code class="docutils literal notranslate"><span class="pre">--arco</span></code> or <code class="docutils literal notranslate"><span class="pre">--destine</span></code>), <code class="docutils literal notranslate"><span class="pre">preparation</span></code> (reading, validating and slicing the data, without the acquisition) and <code class="docutils literal notranslate"><span class="pre">lec</span></code> (the framework, including its figures when <code class="docutils literal notranslate"><span class="pre">plots_requested</span></code>), each with <code class="docutils literal notranslate"><span class="pre">seconds</span></code> and <code class="docutils literal notranslate"><span class="pre">completed</span></code> (<code class="docutils literal notranslate"><span class="pre">false</span></code> when an error stopped the phase); <code class="docutils literal notranslate"><span class="pre">total_seconds</span></code> covers the whole command. <code class="docutils literal notranslate"><span class="pre">provider</span></code> is <code class="docutils literal notranslate"><span class="pre">local</span></code>, <code class="docutils literal notranslate"><span class="pre">cds</span></code>, <code class="docutils literal notranslate"><span class="pre">wekeo</span></code>, <code class="docutils literal notranslate"><span class="pre">ncar</span></code>, <code class="docutils literal notranslate"><span class="pre">arco</span></code> or <code class="docutils literal notranslate"><span class="pre">destine</span></code>; <code class="docutils literal notranslate"><span class="pre">input_data</span></code> is <code class="docutils literal notranslate"><span class="pre">downloaded</span></code> (by this run), <code class="docutils literal notranslate"><span class="pre">reused</span></code> (an existing file) or <code class="docutils literal notranslate"><span class="pre">local</span></code> (<code class="docutils literal notranslate"><span class="pre">null</span></code> when it cannot be established, e.g. a failed download). <code class="docutils literal notranslate"><span class="pre">ncar_provenance</span></code> copies the transfer and assembly times and the response counts of the <code class="docutils literal notranslate"><span class="pre">--ncar</span></code> provenance record only when this run retrieved and wrote the file itself (the record is handed over by that retrieval, not inferred from timestamps); a file written by another run, even concurrently, is <code class="docutils literal notranslate"><span class="pre">reused</span></code> without those times. They are parts of the acquisition time. The same durations are printed in a <code class="docutils literal notranslate"><span class="pre">⏱️</span> <span class="pre">Timing</span></code> line before the closing message.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">products</span></code>: one entry per product with <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">kind</span></code> (<code class="docutils literal notranslate"><span class="pre">scientific</span></code>, <code class="docutils literal notranslate"><span class="pre">figure</span></code> or <code class="docutils literal notranslate"><span class="pre">diagnostic</span></code>), <code class="docutils literal notranslate"><span class="pre">required</span></code>, <code class="docutils literal notranslate"><span class="pre">status</span></code>, <code class="docutils literal notranslate"><span class="pre">expected</span></code> (files the product must write), <code class="docutils literal notranslate"><span class="pre">written</span></code> (files written by this run), <code class="docutils literal notranslate"><span class="pre">missing</span></code>, <code class="docutils literal notranslate"><span class="pre">reason</span></code>, <code class="docutils literal notranslate"><span class="pre">error</span></code>, <code class="docutils literal notranslate"><span class="pre">failures</span></code> (one per failed call, e.g. per time step), <code class="docutils literal notranslate"><span class="pre">depends_on</span></code>, <code class="docutils literal notranslate"><span class="pre">consequences</span></code> and <code class="docutils literal notranslate"><span class="pre">notes</span></code> (caveats that do not change the state, e.g. that the cyclophaser periods are a technical result only, or that with fewer than 20 steps cyclophaser 1.7.3 replaces the whole band-pass series with its low-pass series). <code class="docutils literal notranslate"><span class="pre">offline_maps</span></code> records the <code class="docutils literal notranslate"><span class="pre">--offline-maps</span></code> option. Paths are relative to the results directory.</p></li>
+</ul>
+<p>Product states: <code class="docutils literal notranslate"><span class="pre">success</span></code> (requested and every expected file written by this run), <code class="docutils literal notranslate"><span class="pre">failed</span></code> (requested and not, or not completely, generated), <code class="docutils literal notranslate"><span class="pre">unavailable</span></code> (not applicable to the data for a known reason checked before the call; not a failure: currently the cyclophaser periods of series shorter than the tested minimum, and the products that need them), <code class="docutils literal notranslate"><span class="pre">not_requested</span></code> (optional product without <code class="docutils literal notranslate"><span class="pre">-p</span></code>). <code class="docutils literal notranslate"><span class="pre">pending</span></code> appears only while the run is in progress.</p>
+<p>Required products: <code class="docutils literal notranslate"><span class="pre">results_csv</span></code>, <code class="docutils literal notranslate"><span class="pre">vertical_level_csvs</span></code>, in the moving framework <code class="docutils literal notranslate"><span class="pre">trackfile</span></code>, and <code class="docutils literal notranslate"><span class="pre">lec_metadata</span></code> and <code class="docutils literal notranslate"><span class="pre">domain_selection</span></code>. Optional products with <code class="docutils literal notranslate"><span class="pre">-p</span></code> — fixed framework: <code class="docutils literal notranslate"><span class="pre">timeseries</span></code>, <code class="docutils literal notranslate"><span class="pre">box_limits_map</span></code>, <code class="docutils literal notranslate"><span class="pre">boxplots</span></code>, <code class="docutils literal notranslate"><span class="pre">hovmoller</span></code>, <code class="docutils literal notranslate"><span class="pre">lec_cycle</span></code>; moving framework: <code class="docutils literal notranslate"><span class="pre">domain_maps</span></code> (one map per time step), <code class="docutils literal notranslate"><span class="pre">track_map</span></code>, <code class="docutils literal notranslate"><span class="pre">zeta_hgt_timeseries</span></code>, <code class="docutils literal notranslate"><span class="pre">timeseries</span></code>, <code class="docutils literal notranslate"><span class="pre">hovmoller</span></code>, <code class="docutils literal notranslate"><span class="pre">boxplots</span></code>, <code class="docutils literal notranslate"><span class="pre">periods</span></code> (cyclophaser life-cycle periods and <code class="docutils literal notranslate"><span class="pre">periods.csv</span></code>), <code class="docutils literal notranslate"><span class="pre">lec_cycle</span></code>, <code class="docutils literal notranslate"><span class="pre">lec_periods</span></code> and <code class="docutils literal notranslate"><span class="pre">lps</span></code> (these two need <code class="docutils literal notranslate"><span class="pre">periods</span></code>).</p>
+<p>Example (moving framework, ERA5 sample: 5 hourly steps, fewer than the 8 needed for the periods):</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;schema_version&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;success&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;exit_code&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;offline_maps&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;scientific&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;success&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;error&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">},</span>
+<span class="w">  </span><span class="nt">&quot;products&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;results_csv&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;kind&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;scientific&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;required&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;success&quot;</span><span class="p">,</span>
+<span class="w">     </span><span class="nt">&quot;written&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;testdata_ERA5_track_results.csv&quot;</span><span class="p">]},</span>
+<span class="w">    </span><span class="p">{</span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;periods&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;kind&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;diagnostic&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;required&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;unavailable&quot;</span><span class="p">,</span>
+<span class="w">     </span><span class="nt">&quot;reason&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;5 usable time steps &lt; minimum 8 for the high_res options of cyclophaser 1.7.3 (Savitzky-Golay window not larger than the polynomial order); cyclophaser not called&quot;</span><span class="p">,</span>
+<span class="w">     </span><span class="nt">&quot;consequences&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;lec_periods&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;lps&quot;</span><span class="p">]},</span>
+<span class="w">    </span><span class="p">{</span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;lps&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;kind&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;figure&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;required&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;unavailable&quot;</span><span class="p">,</span>
+<span class="w">     </span><span class="nt">&quot;depends_on&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;periods&quot;</span><span class="p">],</span>
+<span class="w">     </span><span class="nt">&quot;reason&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;not generated: requires &#39;periods&#39;, which is unavailable (5 usable time steps &lt; minimum 8 ...)&quot;</span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>(Abridged: the file lists every product and every field.)</p>
+<p><code class="docutils literal notranslate"><span class="pre">previous_results</span></code> is <code class="docutils literal notranslate"><span class="pre">null</span></code> unless the run reused, with <code class="docutils literal notranslate"><span class="pre">--overwrite</span></code>, a results directory that already held files (see <a class="reference internal" href="usage.html"><span class="doc">Usage</span></a>). Then it gives <code class="docutils literal notranslate"><span class="pre">n_files_before</span></code> and <code class="docutils literal notranslate"><span class="pre">stale_files</span></code>: files of the earlier run that this run did not rewrite. They are left in place, untouched, and are <strong>not</strong> results of this run (for example the figures of an earlier run with <code class="docutils literal notranslate"><span class="pre">-p</span></code> when the new run has no <code class="docutils literal notranslate"><span class="pre">-p</span></code>).</p>
+</section>
+<section id="scientific-metadata-file">
+<h2>Scientific Metadata File<a class="headerlink" href="#scientific-metadata-file" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">lec_metadata.json</span></code> is written by every run once the computation is complete, before the figures. It is an additional file: no CSV file changes. Schema version 1:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">lectk_version</span></code>, <code class="docutils literal notranslate"><span class="pre">generated_utc</span></code>, <code class="docutils literal notranslate"><span class="pre">command</span></code> (method, <code class="docutils literal notranslate"><span class="pre">-r</span></code>, <code class="docutils literal notranslate"><span class="pre">--outname</span></code>, box-limits or track file, <code class="docutils literal notranslate"><span class="pre">-z</span></code>, <code class="docutils literal notranslate"><span class="pre">-m</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">input</span></code>: file name, <code class="docutils literal notranslate"><span class="pre">sha256</span></code> and size of the input file, and the namelist (variable name and declared units of each row).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">time</span></code>: number of times, first and last time, and the distinct time steps in seconds.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">horizontal</span></code>: the extent of the input data, the name of <code class="docutils literal notranslate"><span class="pre">domain_selection.csv</span></code> and <code class="docutils literal notranslate"><span class="pre">boxes_cut_at_input_edge</span></code>, the time steps (<code class="docutils literal notranslate"><span class="pre">all</span></code> in the fixed framework) whose requested box was cut at an edge of the data, with the edges.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">vertical</span></code>: the input levels, the levels used (<code class="docutils literal notranslate"><span class="pre">levels_used_Pa</span></code>), the excluded levels (<code class="docutils literal notranslate"><span class="pre">dropped_levels_Pa</span></code>), <code class="docutils literal notranslate"><span class="pre">p_top_Pa</span></code> and <code class="docutils literal notranslate"><span class="pre">p_bottom_Pa</span></code> of the retained layer, and the levels in the header of the per-level files. In the moving framework <code class="docutils literal notranslate"><span class="pre">by_time</span></code> lists, for each time step, the levels used and the excluded levels. In every framework the levels are common to all time steps (<code class="docutils literal notranslate"><span class="pre">levels_used_vary_with_time</span></code> is <code class="docutils literal notranslate"><span class="pre">false</span></code>). <code class="docutils literal notranslate"><span class="pre">harmonization</span></code> records the framework (<code class="docutils literal notranslate"><span class="pre">mode</span></code>), the rule, the internal-gap policy (<code class="docutils literal notranslate"><span class="pre">internal_gap_policy</span></code>), the minimum number of levels (<code class="docutils literal notranslate"><span class="pre">minimum_levels</span></code>), the number of time steps (<code class="docutils literal notranslate"><span class="pre">time_steps</span></code>), the levels available, used and excluded, the time steps that caused each exclusion (<code class="docutils literal notranslate"><span class="pre">excluded_because_incomplete_at</span></code>), the levels complete at each time step (<code class="docutils literal notranslate"><span class="pre">complete_levels_by_time</span></code>) and the input and effective layers (<code class="docutils literal notranslate"><span class="pre">input_layer_Pa</span></code>, <code class="docutils literal notranslate"><span class="pre">effective_layer_Pa</span></code>). <code class="docutils literal notranslate"><span class="pre">top_cut</span></code> (DEC-09) records the rule of the cut at 10 hPa, the grid of the input before the cut (<code class="docutils literal notranslate"><span class="pre">input_grid_before_cut_Pa</span></code>) and the levels it discarded (<code class="docutils literal notranslate"><span class="pre">discarded_levels_Pa</span></code>); <code class="docutils literal notranslate"><span class="pre">input_levels_Pa</span></code> is the grid after the cut.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">main_results</span></code>: the file, the empty header of the time column and the units of every column (<code class="docutils literal notranslate"><span class="pre">J/m**2</span></code> for Az, Ae, Kz, Ke; <code class="docutils literal notranslate"><span class="pre">kg/m**2/s</span></code> for M; <code class="docutils literal notranslate"><span class="pre">W/m**2</span></code> for the other terms, the tendencies and the residuals). <code class="docutils literal notranslate"><span class="pre">Dz</span></code> and <code class="docutils literal notranslate"><span class="pre">De</span></code> are marked <code class="docutils literal notranslate"><span class="pre">NOT</span> <span class="pre">VERIFIED</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">vertical_level_files</span></code>: for each of the 23 per-level files, its <code class="docutils literal notranslate"><span class="pre">units</span></code>, <code class="docutils literal notranslate"><span class="pre">role</span></code>, <code class="docutils literal notranslate"><span class="pre">column_term</span></code>, <code class="docutils literal notranslate"><span class="pre">column_units</span></code> and <code class="docutils literal notranslate"><span class="pre">column_factor</span></code> (as in <a class="reference internal" href="#per-level-files-quantities-and-units">Per-Level Files: Quantities and Units</a>) and its <code class="docutils literal notranslate"><span class="pre">layout</span></code>: <code class="docutils literal notranslate"><span class="pre">time_by_level</span></code> (one row per time, one column per level) or <code class="docutils literal notranslate"><span class="pre">time_invariant_profile</span></code> (<code class="docutils literal notranslate"><span class="pre">Cz_1</span></code> and <code class="docutils literal notranslate"><span class="pre">Ce_1</span></code> in the fixed framework: a row <code class="docutils literal notranslate"><span class="pre">level</span></code> with the levels, then a row with the values, which do not depend on time).</p></li>
+</ul>
+<p>Reading a per-level file in both layouts as a time × level table (example; not part of the toolkit’s API):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">json</span>
+<span class="kn">import</span> <span class="nn">pandas</span> <span class="k">as</span> <span class="nn">pd</span>
+
+<span class="n">meta</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="nb">open</span><span class="p">(</span><span class="s2">&quot;LEC_Results/testdata_ERA5_fixed/lec_metadata.json&quot;</span><span class="p">))</span>
+<span class="n">times</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;LEC_Results/testdata_ERA5_fixed/testdata_ERA5_fixed_results.csv&quot;</span><span class="p">,</span>
+                    <span class="n">index_col</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">parse_dates</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">index</span>
+<span class="n">entry</span> <span class="o">=</span> <span class="p">{</span><span class="n">e</span><span class="p">[</span><span class="s2">&quot;term&quot;</span><span class="p">]:</span> <span class="n">e</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">meta</span><span class="p">[</span><span class="s2">&quot;vertical_level_files&quot;</span><span class="p">]}[</span><span class="s2">&quot;Cz_1&quot;</span><span class="p">]</span>
+<span class="n">path</span> <span class="o">=</span> <span class="s2">&quot;LEC_Results/testdata_ERA5_fixed/&quot;</span> <span class="o">+</span> <span class="n">entry</span><span class="p">[</span><span class="s2">&quot;file&quot;</span><span class="p">]</span>
+<span class="k">if</span> <span class="n">entry</span><span class="p">[</span><span class="s2">&quot;layout&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;time_invariant_profile&quot;</span><span class="p">:</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">index_col</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>          <span class="c1"># rows &quot;level&quot; and &quot;Cz_1&quot;</span>
+    <span class="n">profile</span> <span class="o">=</span> <span class="n">rows</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>          <span class="c1"># values per level (Pa)</span>
+    <span class="n">table</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">([</span><span class="n">profile</span><span class="o">.</span><span class="n">values</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">times</span><span class="p">),</span> <span class="n">index</span><span class="o">=</span><span class="n">times</span><span class="p">,</span>
+                         <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="nb">float</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">rows</span><span class="o">.</span><span class="n">columns</span><span class="p">])</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">table</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">index_col</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">parse_dates</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="domain-selection-file">
+<h2>Domain Selection File<a class="headerlink" href="#domain-selection-file" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">domain_selection.csv</span></code> has one row per time step (moving framework) or one row with time <code class="docutils literal notranslate"><span class="pre">all</span></code> (fixed framework). Limits are in degrees, in the longitude convention of the input data after preprocessing (for example −60 rather than 300):</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">requested_west/east/south/north</span></code>: the box limits given to the computation (the box-limits file, or the track centre ± width/2 and ± length/2).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">selected_west/east/south/north</span></code>: the first and last longitude and latitude of the fields actually used. Each limit is the grid point nearest to the request.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">offset_*</span></code>: selected minus requested.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">n_lon</span></code>, <code class="docutils literal notranslate"><span class="pre">n_lat</span></code>: number of grid points of the box.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">input_west/east/south/north</span></code>: extent of the input data; <code class="docutils literal notranslate"><span class="pre">*_at_input_edge</span></code>: whether the selected edge is the edge of the data.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">requested_outside_input</span></code>: the edges requested beyond the data (<code class="docutils literal notranslate"><span class="pre">none</span></code> otherwise). Such a box is cut at the edge of the data without an error, in every framework, and the computation goes on with the box actually used; the terminal and the log give a warning, for each time step concerned, with the limits requested, the limits of the fields actually used and the extent of the data.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fields_share_selection</span></code>: whether temperature, wind, omega and geopotential use the same grid points.</p></li>
 </ul>
 <p>Use the <code class="docutils literal notranslate"><span class="pre">-v/--verbosity</span></code> flag for more detailed debug-level logging.</p>
 </section>
@@ -225,14 +539,14 @@ modes.</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="cdsapi_example.html" class="btn btn-neutral float-left" title="CDS API - Complete Example" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="troubleshooting.html" class="btn btn-neutral float-right" title="Troubleshooting and FAQ" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="remote_data_acquisition.html" class="btn btn-neutral float-left" title="Remote Data Acquisition Methods" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="file_naming_convention.html" class="btn btn-neutral float-right" title="File Naming Convention" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, Danilo Couto de Souza.</p>
+    <p>&#169; Copyright 2024-2026, Danilo Couto de Souza.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

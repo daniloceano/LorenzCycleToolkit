@@ -4,9 +4,10 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Troubleshooting and FAQ &mdash; LorenzCycleToolKit 2.0.0 documentation</title>
+  <title>Troubleshooting and FAQ &mdash; LorenzCycleToolKit 2.1.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=c3bed73a" />
 
   
   <!--[if lt IE 9]>
@@ -15,14 +16,14 @@
   
         <script src="_static/jquery.js?v=5d32c60e"></script>
         <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="_static/documentation_options.js?v=51b770b3"></script>
+        <script src="_static/documentation_options.js?v=20623aea"></script>
         <script src="_static/doctools.js?v=9a2dae69"></script>
         <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="File Naming Convention" href="file_naming_convention.html" />
-    <link rel="prev" title="Results" href="results.html" /> 
+    <link rel="next" title="Contributing" href="contributing.html" />
+    <link rel="prev" title="Mathematics" href="math.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -44,59 +45,85 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
-<ul class="current">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="overview.html">Overview</a></li>
 <li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="configuration.html">Configuration</a></li>
 <li class="toctree-l1"><a class="reference internal" href="usage.html">Usage</a></li>
-<li class="toctree-l1"><a class="reference internal" href="usage.html#advanced-options">Advanced Options</a></li>
-<li class="toctree-l1"><a class="reference internal" href="usage.html#automatic-era5-data-download">Automatic ERA5 Data Download</a></li>
-<li class="toctree-l1"><a class="reference internal" href="usage.html#flags">Flags</a></li>
-<li class="toctree-l1"><a class="reference internal" href="usage.html#common-issues-and-questions">Common Issues and Questions</a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples_and_tutorials.html">Examples and Tutorials</a></li>
-<li class="toctree-l1"><a class="reference internal" href="cdsapi_example.html">CDS API - Complete Example</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Data Acquisition</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="remote_data_acquisition.html">Remote Data Acquisition Methods</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Results and Scientific Background</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="results.html">Results</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_naming_convention.html">File Naming Convention</a></li>
+<li class="toctree-l1"><a class="reference internal" href="math.html">Mathematics</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Help and Project</span></p>
+<ul class="current">
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Troubleshooting and FAQ</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#track-file-issues">Track File Issues</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#track-file-has-more-timesteps-than-input-data">Track file has more timesteps than input data</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#track-file-has-fewer-timesteps-than-input-data">Track file has fewer timesteps than input data</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#track-file-has-timesteps-not-present-in-data">Track file has timesteps not present in data</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#track-temporal-resolution-differs-from-data">Track temporal resolution differs from data</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#units-and-variable-specifications">Units and Variable Specifications</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#do-variables-need-to-match-units-specified-in-namelist">Do variables need to match units specified in namelist?</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#pressure-levels-must-be-in-pa-or-hpa">Pressure levels must be in Pa or hPa?</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#why-does-my-analysis-fail-with-units-error">Why does my analysis fail with “units” error?</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#data-format-and-loading-issues">Data Format and Loading Issues</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#could-not-open-file-error">“Could not open file” error</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#namelist-does-not-match-the-data-error">“Namelist does not match the data” error</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#memory-and-performance-issues">Memory and Performance Issues</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#memoryerror-or-system-becomes-unresponsive">“MemoryError” or system becomes unresponsive</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#analysis-takes-too-long">Analysis takes too long</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#configuration-issues">Configuration Issues</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#installation-and-configuration">1. Installation and Configuration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#modulenotfounderror-when-running-the-toolkit"><code class="docutils literal notranslate"><span class="pre">ModuleNotFoundError</span></code> when running the toolkit</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#no-such-file-or-directory-inputs-namelist">“No such file or directory: ‘inputs/namelist’”</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#no-such-file-or-directory-inputs-box-limits-fixed-framework">“No such file or directory: ‘inputs/box_limits’” (fixed framework)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#no-such-file-or-directory-inputs-track-moving-framework">“No such file or directory: ‘inputs/track’” (moving framework)</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="#cds-api-issues">CDS API Issues</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#cds-api-authentication-fails">CDS API authentication fails</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#cds-api-download-is-very-slow">CDS API download is very slow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#input-data-and-tracks">2. Input Data and Tracks</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#could-not-open-file-error">“Could not open file” error</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#namelist-does-not-match-the-data-error">“Namelist does not match the data” error</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#why-does-my-analysis-fail-with-units-error">Why does my analysis fail with “units” error?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#track-file-extends-beyond-the-data">Track file extends beyond the data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#track-file-covers-a-shorter-period-than-the-data">Track file covers a shorter period than the data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#track-times-missing-from-the-data">Track times missing from the data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#track-sampled-more-often-than-the-data-automatic-alignment">Track sampled more often than the data (automatic alignment)</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="#still-having-issues">Still Having Issues?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#remote-acquisition">3. Remote Acquisition</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#cds-api-authentication-fails-or-http-403">CDS API: authentication fails or HTTP 403</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#cds-api-request-too-large-or-cost-limits-exceeded">CDS API: “Request too large” or cost limits exceeded</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#cds-api-download-hangs-or-is-very-slow">CDS API: download hangs or is very slow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#download-stopped-before-starting-volume-or-request-limit">Download stopped before starting: volume or request limit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#optional-package-missing-wekeo-arco-destine">Optional package missing (<code class="docutils literal notranslate"><span class="pre">--wekeo</span></code>, <code class="docutils literal notranslate"><span class="pre">--arco</span></code>, <code class="docutils literal notranslate"><span class="pre">--destine</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#credential-not-found-or-refused-wekeo-arco-destine-get-a-subset">Credential not found or refused (<code class="docutils literal notranslate"><span class="pre">--wekeo</span></code>, <code class="docutils literal notranslate"><span class="pre">--arco</span></code>, <code class="docutils literal notranslate"><span class="pre">--destine</span></code>, Get a Subset)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#destine-http-429-or-no-longer-updated"><code class="docutils literal notranslate"><span class="pre">--destine</span></code>: HTTP 429 or “no longer updated”</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#arco-time-resolution-is-not-a-multiple-of-6-h"><code class="docutils literal notranslate"><span class="pre">--arco</span></code>: “–time-resolution … is not a multiple of 6 h”</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#wekeo-the-order-was-being-submitted-when-an-earlier-run-stopped"><code class="docutils literal notranslate"><span class="pre">--wekeo</span></code>: the order “was being submitted when an earlier run stopped”</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ncar-the-date-is-not-available"><code class="docutils literal notranslate"><span class="pre">--ncar</span></code>: the date is not available</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ncar-timeouts-http-503-or-504"><code class="docutils literal notranslate"><span class="pre">--ncar</span></code>: timeouts, HTTP 503 or 504</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ncar-the-existing-file-is-not-reused"><code class="docutils literal notranslate"><span class="pre">--ncar</span></code>: the existing file is not reused</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ncar-another-retrieval-is-writing-the-file"><code class="docutils literal notranslate"><span class="pre">--ncar</span></code>: “another retrieval is writing” the file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#request-not-made-before-a-download">“request not made” before a download</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="file_naming_convention.html">File Naming Convention</a></li>
-<li class="toctree-l1"><a class="reference internal" href="math.html">Mathematics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#performance-and-memory">4. Performance and Memory</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#memoryerror-or-system-becomes-unresponsive">“MemoryError” or system becomes unresponsive</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#analysis-takes-too-long">Analysis takes too long</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#results-and-figures">5. Results and Figures</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#the-run-ends-with-partial-output-and-exit-status-3">The run ends with “PARTIAL output” and exit status 3</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#maps-fail-when-working-offline">Maps fail when working offline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#the-life-cycle-periods-and-the-lorenz-phase-space-are-unavailable">The life-cycle periods and the Lorenz Phase Space are unavailable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#the-periods-fail-with-cyclophasercompatibilityerror">The periods fail with CyclophaserCompatibilityError</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#frequently-asked-questions">6. Frequently Asked Questions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#which-acquisition-method-should-i-use">Which acquisition method should I use?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#do-i-need-all-37-levels">Do I need all 37 levels?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#will-files-from-different-routes-give-identical-results">Will files from different routes give identical results?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#is-the-track-ever-interpolated">Is the track ever interpolated?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#do-variables-need-to-match-units-specified-in-namelist">Do variables need to match units specified in namelist?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pressure-levels-must-be-in-pa-or-hpa">Pressure levels must be in Pa or hPa?</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#reporting-a-problem">7. Reporting a Problem</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing</a></li>
 <li class="toctree-l1"><a class="reference internal" href="support.html">Support and Issue Reporting</a></li>
 <li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
@@ -129,220 +156,131 @@
              
   <section id="troubleshooting-and-faq">
 <h1>Troubleshooting and FAQ<a class="headerlink" href="#troubleshooting-and-faq" title="Link to this heading"></a></h1>
-<p>This page addresses common issues and frequently asked questions when using the LorenzCycleToolkit.</p>
-<section id="track-file-issues">
-<h2>Track File Issues<a class="headerlink" href="#track-file-issues" title="Link to this heading"></a></h2>
-<section id="track-file-has-more-timesteps-than-input-data">
-<h3>Track file has more timesteps than input data<a class="headerlink" href="#track-file-has-more-timesteps-than-input-data" title="Link to this heading"></a></h3>
-<p><strong>Problem</strong>: Your track file extends beyond the temporal coverage of your NetCDF data file.</p>
-<p><strong>Example</strong>:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Track file: 2020-01-01 00:00 to 2020-01-10 23:00
-Input data:  2020-01-01 00:00 to 2020-01-08 18:00
+<p>This page is the single place for solutions to common problems with the LorenzCycleToolkit. Each section is
+organised by symptom; the last sections answer frequent questions and explain how to report a problem.</p>
+<nav class="contents local" id="on-this-page">
+<p class="topic-title">On this page</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#installation-and-configuration" id="id1">1. Installation and Configuration</a></p>
+<ul>
+<li><p><a class="reference internal" href="#modulenotfounderror-when-running-the-toolkit" id="id2"><code class="docutils literal notranslate"><span class="pre">ModuleNotFoundError</span></code> when running the toolkit</a></p></li>
+<li><p><a class="reference internal" href="#no-such-file-or-directory-inputs-namelist" id="id3">“No such file or directory: ‘inputs/namelist’”</a></p></li>
+<li><p><a class="reference internal" href="#no-such-file-or-directory-inputs-box-limits-fixed-framework" id="id4">“No such file or directory: ‘inputs/box_limits’” (fixed framework)</a></p></li>
+<li><p><a class="reference internal" href="#no-such-file-or-directory-inputs-track-moving-framework" id="id5">“No such file or directory: ‘inputs/track’” (moving framework)</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#input-data-and-tracks" id="id6">2. Input Data and Tracks</a></p>
+<ul>
+<li><p><a class="reference internal" href="#could-not-open-file-error" id="id7">“Could not open file” error</a></p></li>
+<li><p><a class="reference internal" href="#namelist-does-not-match-the-data-error" id="id8">“Namelist does not match the data” error</a></p></li>
+<li><p><a class="reference internal" href="#why-does-my-analysis-fail-with-units-error" id="id9">Why does my analysis fail with “units” error?</a></p></li>
+<li><p><a class="reference internal" href="#track-file-extends-beyond-the-data" id="id10">Track file extends beyond the data</a></p></li>
+<li><p><a class="reference internal" href="#track-file-covers-a-shorter-period-than-the-data" id="id11">Track file covers a shorter period than the data</a></p></li>
+<li><p><a class="reference internal" href="#track-times-missing-from-the-data" id="id12">Track times missing from the data</a></p></li>
+<li><p><a class="reference internal" href="#track-sampled-more-often-than-the-data-automatic-alignment" id="id13">Track sampled more often than the data (automatic alignment)</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#remote-acquisition" id="id14">3. Remote Acquisition</a></p>
+<ul>
+<li><p><a class="reference internal" href="#cds-api-authentication-fails-or-http-403" id="id15">CDS API: authentication fails or HTTP 403</a></p></li>
+<li><p><a class="reference internal" href="#cds-api-request-too-large-or-cost-limits-exceeded" id="id16">CDS API: “Request too large” or cost limits exceeded</a></p></li>
+<li><p><a class="reference internal" href="#cds-api-download-hangs-or-is-very-slow" id="id17">CDS API: download hangs or is very slow</a></p></li>
+<li><p><a class="reference internal" href="#download-stopped-before-starting-volume-or-request-limit" id="id18">Download stopped before starting: volume or request limit</a></p></li>
+<li><p><a class="reference internal" href="#optional-package-missing-wekeo-arco-destine" id="id19">Optional package missing (<code class="docutils literal notranslate"><span class="pre">--wekeo</span></code>, <code class="docutils literal notranslate"><span class="pre">--arco</span></code>, <code class="docutils literal notranslate"><span class="pre">--destine</span></code>)</a></p></li>
+<li><p><a class="reference internal" href="#credential-not-found-or-refused-wekeo-arco-destine-get-a-subset" id="id20">Credential not found or refused (<code class="docutils literal notranslate"><span class="pre">--wekeo</span></code>, <code class="docutils literal notranslate"><span class="pre">--arco</span></code>, <code class="docutils literal notranslate"><span class="pre">--destine</span></code>, Get a Subset)</a></p></li>
+<li><p><a class="reference internal" href="#destine-http-429-or-no-longer-updated" id="id21"><code class="docutils literal notranslate"><span class="pre">--destine</span></code>: HTTP 429 or “no longer updated”</a></p></li>
+<li><p><a class="reference internal" href="#arco-time-resolution-is-not-a-multiple-of-6-h" id="id22"><code class="docutils literal notranslate"><span class="pre">--arco</span></code>: “–time-resolution … is not a multiple of 6 h”</a></p></li>
+<li><p><a class="reference internal" href="#wekeo-the-order-was-being-submitted-when-an-earlier-run-stopped" id="id23"><code class="docutils literal notranslate"><span class="pre">--wekeo</span></code>: the order “was being submitted when an earlier run stopped”</a></p></li>
+<li><p><a class="reference internal" href="#ncar-the-date-is-not-available" id="id24"><code class="docutils literal notranslate"><span class="pre">--ncar</span></code>: the date is not available</a></p></li>
+<li><p><a class="reference internal" href="#ncar-timeouts-http-503-or-504" id="id25"><code class="docutils literal notranslate"><span class="pre">--ncar</span></code>: timeouts, HTTP 503 or 504</a></p></li>
+<li><p><a class="reference internal" href="#ncar-the-existing-file-is-not-reused" id="id26"><code class="docutils literal notranslate"><span class="pre">--ncar</span></code>: the existing file is not reused</a></p></li>
+<li><p><a class="reference internal" href="#ncar-another-retrieval-is-writing-the-file" id="id27"><code class="docutils literal notranslate"><span class="pre">--ncar</span></code>: “another retrieval is writing” the file</a></p></li>
+<li><p><a class="reference internal" href="#request-not-made-before-a-download" id="id28">“request not made” before a download</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#performance-and-memory" id="id29">4. Performance and Memory</a></p>
+<ul>
+<li><p><a class="reference internal" href="#memoryerror-or-system-becomes-unresponsive" id="id30">“MemoryError” or system becomes unresponsive</a></p></li>
+<li><p><a class="reference internal" href="#analysis-takes-too-long" id="id31">Analysis takes too long</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#results-and-figures" id="id32">5. Results and Figures</a></p>
+<ul>
+<li><p><a class="reference internal" href="#the-run-ends-with-partial-output-and-exit-status-3" id="id33">The run ends with “PARTIAL output” and exit status 3</a></p></li>
+<li><p><a class="reference internal" href="#maps-fail-when-working-offline" id="id34">Maps fail when working offline</a></p></li>
+<li><p><a class="reference internal" href="#the-life-cycle-periods-and-the-lorenz-phase-space-are-unavailable" id="id35">The life-cycle periods and the Lorenz Phase Space are unavailable</a></p></li>
+<li><p><a class="reference internal" href="#the-periods-fail-with-cyclophasercompatibilityerror" id="id36">The periods fail with CyclophaserCompatibilityError</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#frequently-asked-questions" id="id37">6. Frequently Asked Questions</a></p>
+<ul>
+<li><p><a class="reference internal" href="#which-acquisition-method-should-i-use" id="id38">Which acquisition method should I use?</a></p></li>
+<li><p><a class="reference internal" href="#do-i-need-all-37-levels" id="id39">Do I need all 37 levels?</a></p></li>
+<li><p><a class="reference internal" href="#will-files-from-different-routes-give-identical-results" id="id40">Will files from different routes give identical results?</a></p></li>
+<li><p><a class="reference internal" href="#is-the-track-ever-interpolated" id="id41">Is the track ever interpolated?</a></p></li>
+<li><p><a class="reference internal" href="#do-variables-need-to-match-units-specified-in-namelist" id="id42">Do variables need to match units specified in namelist?</a></p></li>
+<li><p><a class="reference internal" href="#pressure-levels-must-be-in-pa-or-hpa" id="id43">Pressure levels must be in Pa or hPa?</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#reporting-a-problem" id="id44">7. Reporting a Problem</a></p></li>
+</ul>
+</nav>
+<section id="installation-and-configuration">
+<span id="ts-installation"></span><h2><a class="toc-backref" href="#id1" role="doc-backlink">1. Installation and Configuration</a><a class="headerlink" href="#installation-and-configuration" title="Link to this heading"></a></h2>
+<section id="modulenotfounderror-when-running-the-toolkit">
+<h3><a class="toc-backref" href="#id2" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">ModuleNotFoundError</span></code> when running the toolkit</a><a class="headerlink" href="#modulenotfounderror-when-running-the-toolkit" title="Link to this heading"></a></h3>
+<p><strong>Cause</strong>: the environment with the toolkit’s dependencies is not active.</p>
+<p><strong>Solution</strong>: activate the environment created during <a class="reference internal" href="installation.html"><span class="doc">Installation</span></a> (for example
+<code class="docutils literal notranslate"><span class="pre">conda</span> <span class="pre">activate</span> <span class="pre">lorenz</span></code>) and run the command again from the repository root.</p>
+</section>
+<section id="no-such-file-or-directory-inputs-namelist">
+<h3><a class="toc-backref" href="#id3" role="doc-backlink">“No such file or directory: ‘inputs/namelist’”</a><a class="headerlink" href="#no-such-file-or-directory-inputs-namelist" title="Link to this heading"></a></h3>
+<p><strong>Problem</strong>: You didn’t create the namelist file.</p>
+<p><strong>Solution</strong>: When <code class="docutils literal notranslate"><span class="pre">inputs/namelist</span></code> is absent the toolkit uses <code class="docutils literal notranslate"><span class="pre">inputs/namelist.default</span></code>; this message
+means neither exists in the directory you run from. Run from the repository root, or copy one of the presets:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># For ERA5 data</span>
+cp<span class="w"> </span>inputs/namelist_ERA5-cdsapi<span class="w"> </span>inputs/namelist
+
+<span class="c1"># For NCEP Reanalysis 2</span>
+cp<span class="w"> </span>inputs/namelist_NCEP-R2<span class="w"> </span>inputs/namelist
+
+<span class="c1"># For NCEP Reanalysis 1</span>
+cp<span class="w"> </span>inputs/namelist_NCEP-R1<span class="w"> </span>inputs/namelist
 </pre></div>
 </div>
-<p><strong>Error message</strong>:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>❌ Track final timestamp (2020-01-10 23:00:00) is later than data final timestamp
-(2020-01-08 18:00:00). Please adjust the track file or re-download the data.
+<p><strong>See also</strong>: <a class="reference internal" href="configuration.html"><span class="doc">Configuration</span></a> for detailed instructions.</p>
+</section>
+<section id="no-such-file-or-directory-inputs-box-limits-fixed-framework">
+<h3><a class="toc-backref" href="#id4" role="doc-backlink">“No such file or directory: ‘inputs/box_limits’” (fixed framework)</a><a class="headerlink" href="#no-such-file-or-directory-inputs-box-limits-fixed-framework" title="Link to this heading"></a></h3>
+<p><strong>Problem</strong>: Using <code class="docutils literal notranslate"><span class="pre">-f</span></code> flag but haven’t created box_limits file.</p>
+<p><strong>Solution</strong>: Create the file with your domain bounds:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>&gt;<span class="w"> </span>inputs/box_limits<span class="w"> </span><span class="s">&lt;&lt; EOF</span>
+<span class="s">min_lon;-60</span>
+<span class="s">max_lon;-30</span>
+<span class="s">min_lat;-45</span>
+<span class="s">max_lat;-20</span>
+<span class="s">EOF</span>
 </pre></div>
 </div>
-<p><strong>Solutions</strong>:</p>
+</section>
+<section id="no-such-file-or-directory-inputs-track-moving-framework">
+<h3><a class="toc-backref" href="#id5" role="doc-backlink">“No such file or directory: ‘inputs/track’” (moving framework)</a><a class="headerlink" href="#no-such-file-or-directory-inputs-track-moving-framework" title="Link to this heading"></a></h3>
+<p><strong>Problem</strong>: Using <code class="docutils literal notranslate"><span class="pre">-t</span></code> flag but haven’t specified a track file.</p>
+<p><strong>Solution</strong>: Either:</p>
 <ol class="arabic">
-<li><p><strong>Trim your track file</strong> to match the data coverage:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">pandas</span> <span class="k">as</span> <span class="nn">pd</span>
-
-<span class="c1"># Load track file</span>
-<span class="n">track</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s1">&#39;inputs/track&#39;</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39;;&#39;</span><span class="p">,</span> <span class="n">parse_dates</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;time&#39;</span><span class="p">],</span> <span class="n">index_col</span><span class="o">=</span><span class="s1">&#39;time&#39;</span><span class="p">)</span>
-
-<span class="c1"># Trim to match data period</span>
-<span class="n">track_trimmed</span> <span class="o">=</span> <span class="n">track</span><span class="p">[</span><span class="s1">&#39;2020-01-01&#39;</span><span class="p">:</span><span class="s1">&#39;2020-01-08 18:00&#39;</span><span class="p">]</span>
-
-<span class="c1"># Save trimmed track</span>
-<span class="n">track_trimmed</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="s1">&#39;inputs/track_trimmed&#39;</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39;;&#39;</span><span class="p">)</span>
-</pre></div>
-</div>
-</li>
-<li><p><strong>Download additional data</strong> to cover the full track period (if using CDS API):</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>lorenzcycletoolkit.py<span class="w"> </span>extended_data.nc<span class="w"> </span>-t<span class="w"> </span>-r<span class="w"> </span>--cdsapi<span class="w"> </span>--trackfile<span class="w"> </span>inputs/track
-</pre></div>
-</div>
-</li>
-<li><p><strong>Use a pre-downloaded file</strong> that covers the full period</p></li>
-</ol>
-</section>
-<section id="track-file-has-fewer-timesteps-than-input-data">
-<h3>Track file has fewer timesteps than input data<a class="headerlink" href="#track-file-has-fewer-timesteps-than-input-data" title="Link to this heading"></a></h3>
-<p><strong>Problem</strong>: Your track file covers a shorter period than your input data.</p>
-<p><strong>Example</strong>:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Track file: 2020-01-03 00:00 to 2020-01-05 18:00
-Input data:  2020-01-01 00:00 to 2020-01-10 23:00
-</pre></div>
-</div>
-<p><strong>Behavior</strong>: This is <strong>perfectly fine</strong>! The toolkit will automatically use only the timesteps from the input data that match the track file period.</p>
-<p><strong>What happens</strong>:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># The toolkit automatically does this:</span>
-<span class="n">data</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">sel</span><span class="p">(</span><span class="n">time</span><span class="o">=</span><span class="n">track</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>
-</pre></div>
-</div>
-<p>Your analysis will run from 2020-01-03 00:00 to 2020-01-05 18:00, using only the relevant portion of the input data.</p>
-<p><strong>Use case</strong>: This is useful when you have a large dataset but only want to analyze a specific event or time period.</p>
-</section>
-<section id="track-file-has-timesteps-not-present-in-data">
-<h3>Track file has timesteps not present in data<a class="headerlink" href="#track-file-has-timesteps-not-present-in-data" title="Link to this heading"></a></h3>
-<p><strong>Problem</strong>: Some track timesteps don’t match any data timesteps (e.g., track has 1-hour intervals but data has 3-hour intervals).</p>
-<p><strong>Example</strong>:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Track timesteps: 00:00, 01:00, 02:00, 03:00, 04:00, ...
-Data timesteps:  00:00, 03:00, 06:00, 09:00, ...
-</pre></div>
-</div>
-<p><strong>Error message</strong>:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>KeyError: &#39;Some timesteps from track not found in data&#39;
-</pre></div>
-</div>
-<p><strong>Solutions</strong>:</p>
-<ol class="arabic">
-<li><p><strong>Resample your track file</strong> to match data temporal resolution:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">pandas</span> <span class="k">as</span> <span class="nn">pd</span>
-
-<span class="c1"># Load track</span>
-<span class="n">track</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s1">&#39;inputs/track&#39;</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39;;&#39;</span><span class="p">,</span> <span class="n">parse_dates</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;time&#39;</span><span class="p">],</span> <span class="n">index_col</span><span class="o">=</span><span class="s1">&#39;time&#39;</span><span class="p">)</span>
-
-<span class="c1"># Resample to 3-hour intervals (matching data)</span>
-<span class="n">track_resampled</span> <span class="o">=</span> <span class="n">track</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s1">&#39;3H&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">first</span><span class="p">()</span>  <span class="c1"># or .interpolate() for interpolation</span>
-
-<span class="c1"># Remove any NaN rows</span>
-<span class="n">track_resampled</span> <span class="o">=</span> <span class="n">track_resampled</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
-
-<span class="c1"># Save resampled track</span>
-<span class="n">track_resampled</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="s1">&#39;inputs/track_resampled&#39;</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39;;&#39;</span><span class="p">)</span>
-</pre></div>
-</div>
-</li>
-<li><p><strong>If using CDS API</strong>, the toolkit automatically handles this by resampling the track:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># The toolkit will resample your track to match --time-resolution</span>
-python<span class="w"> </span>lorenzcycletoolkit.py<span class="w"> </span>data.nc<span class="w"> </span>-t<span class="w"> </span>-r<span class="w"> </span>--cdsapi<span class="w"> </span>--time-resolution<span class="w"> </span><span class="m">3</span><span class="w"> </span>--trackfile<span class="w"> </span>inputs/track
+<li><p><strong>Create a track file</strong> at <code class="docutils literal notranslate"><span class="pre">inputs/track</span></code></p></li>
+<li><p><strong>Use the –trackfile flag</strong> to specify a different path:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>lorenzcycletoolkit.py<span class="w"> </span>data.nc<span class="w"> </span>-r<span class="w"> </span>-t<span class="w"> </span>--trackfile<span class="w"> </span>path/to/your/track.csv
 </pre></div>
 </div>
 </li>
 </ol>
 </section>
-<section id="track-temporal-resolution-differs-from-data">
-<h3>Track temporal resolution differs from data<a class="headerlink" href="#track-temporal-resolution-differs-from-data" title="Link to this heading"></a></h3>
-<p><strong>Problem</strong>: Track has higher temporal resolution than the data (e.g., 1-hour track vs 6-hour data).</p>
-<p><strong>Behavior</strong>: The toolkit checks this and raises an error if track resolution is higher than data resolution.</p>
-<p><strong>Error message</strong>:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>❌ Track time step is higher than data time step. Please resample the track
-to match the data time step.
-</pre></div>
-</div>
-<p><strong>Why this matters</strong>: You cannot analyze a system every hour if your atmospheric data is only available every 6 hours.</p>
-<p><strong>Solution</strong>: Resample your track file to match or exceed the data temporal resolution:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">pandas</span> <span class="k">as</span> <span class="nn">pd</span>
-
-<span class="n">track</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s1">&#39;inputs/track&#39;</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39;;&#39;</span><span class="p">,</span> <span class="n">parse_dates</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;time&#39;</span><span class="p">],</span> <span class="n">index_col</span><span class="o">=</span><span class="s1">&#39;time&#39;</span><span class="p">)</span>
-
-<span class="c1"># If data is 6-hourly, resample track to 6-hourly</span>
-<span class="n">track_6h</span> <span class="o">=</span> <span class="n">track</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s1">&#39;6H&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">first</span><span class="p">()</span>  <span class="c1"># Takes the first value in each 6h window</span>
-<span class="c1"># OR use interpolation if you want intermediate positions</span>
-<span class="n">track_6h</span> <span class="o">=</span> <span class="n">track</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s1">&#39;6H&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">interpolate</span><span class="p">()</span>
-
-<span class="n">track_6h</span> <span class="o">=</span> <span class="n">track_6h</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
-<span class="n">track_6h</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="s1">&#39;inputs/track_6h&#39;</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39;;&#39;</span><span class="p">)</span>
-</pre></div>
-</div>
 </section>
-</section>
-<section id="units-and-variable-specifications">
-<h2>Units and Variable Specifications<a class="headerlink" href="#units-and-variable-specifications" title="Link to this heading"></a></h2>
-<section id="do-variables-need-to-match-units-specified-in-namelist">
-<h3>Do variables need to match units specified in namelist?<a class="headerlink" href="#do-variables-need-to-match-units-specified-in-namelist" title="Link to this heading"></a></h3>
-<p><strong>Short answer</strong>: No, but the namelist must specify the <strong>actual units in your file</strong>.</p>
-<p><strong>How it works</strong>:</p>
-<ol class="arabic simple">
-<li><p>The namelist tells the toolkit what units are <strong>currently</strong> in your NetCDF file</p></li>
-<li><p>The toolkit reads the data with those units</p></li>
-<li><p>The toolkit <strong>automatically converts</strong> everything to SI units internally using MetPy</p></li>
-</ol>
-<p><strong>Example</strong>:</p>
-<p>If your ERA5 file has temperature in Kelvin:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>;standard_name;Variable;Units
-Air Temperature;air_temperature;t;K
-</pre></div>
-</div>
-<p>The toolkit will:</p>
-<ul class="simple">
-<li><p>Read temperature as Kelvin</p></li>
-<li><p>Keep it in Kelvin for calculations (Kelvin is already SI)</p></li>
-</ul>
-<p>If your file had temperature in Celsius (unusual):</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>;standard_name;Variable;Units
-Air Temperature;air_temperature;t;degC
-</pre></div>
-</div>
-<p>The toolkit would:</p>
-<ul class="simple">
-<li><p>Read temperature as Celsius</p></li>
-<li><p>Convert to Kelvin internally</p></li>
-<li><p>Perform all calculations in SI units</p></li>
-</ul>
-<p><strong>Important</strong>: The “Units” column in the namelist should match what’s <strong>actually in your file</strong>, not what you want. The toolkit handles conversions automatically.</p>
-</section>
-<section id="pressure-levels-must-be-in-pa-or-hpa">
-<h3>Pressure levels must be in Pa or hPa?<a class="headerlink" href="#pressure-levels-must-be-in-pa-or-hpa" title="Link to this heading"></a></h3>
-<p><strong>Answer</strong>: Either is fine! The toolkit automatically converts to Pascals (Pa) internally.</p>
-<p><strong>Example from the code</strong>:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># The toolkit does this automatically:</span>
-<span class="n">levels_Pa</span> <span class="o">=</span> <span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="n">LevelIndexer</span><span class="p">]</span> <span class="o">*</span> <span class="n">units</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="n">LevelIndexer</span><span class="p">]</span><span class="o">.</span><span class="n">units</span><span class="p">)))</span><span class="o">.</span><span class="n">metpy</span><span class="o">.</span><span class="n">convert_units</span><span class="p">(</span><span class="s2">&quot;Pa&quot;</span><span class="p">)</span>
-</pre></div>
-</div>
-<p>Your file can have:</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">pressure_level</span></code> in hPa: [1000, 925, 850, 700, 500, …]</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">pressure_level</span></code> in Pa: [100000, 92500, 85000, 70000, 50000, …]</p></li>
-</ul>
-<p>Both will work correctly. Just make sure the units attribute in your NetCDF file is set correctly.</p>
-</section>
-<section id="why-does-my-analysis-fail-with-units-error">
-<h3>Why does my analysis fail with “units” error?<a class="headerlink" href="#why-does-my-analysis-fail-with-units-error" title="Link to this heading"></a></h3>
-<p><strong>Problem</strong>: Error mentioning units or unit conversion.</p>
-<p><strong>Common causes</strong>:</p>
-<ol class="arabic">
-<li><p><strong>Missing units attribute in NetCDF file</strong>:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">xarray</span> <span class="k">as</span> <span class="nn">xr</span>
-
-<span class="c1"># Check if variables have units</span>
-<span class="n">ds</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">open_dataset</span><span class="p">(</span><span class="s1">&#39;your_file.nc&#39;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">ds</span><span class="p">[</span><span class="s1">&#39;t&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">attrs</span><span class="p">)</span>  <span class="c1"># Should show &#39;units&#39;: &#39;K&#39;</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">ds</span><span class="p">[</span><span class="s1">&#39;pressure_level&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">attrs</span><span class="p">)</span>  <span class="c1"># Should show &#39;units&#39;: &#39;hPa&#39; or &#39;Pa&#39;</span>
-</pre></div>
-</div>
-<p><strong>Solution</strong>: Add units to your NetCDF file:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ds</span><span class="p">[</span><span class="s1">&#39;t&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s1">&#39;units&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;K&#39;</span>
-<span class="n">ds</span><span class="p">[</span><span class="s1">&#39;pressure_level&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s1">&#39;units&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;hPa&#39;</span>
-<span class="n">ds</span><span class="o">.</span><span class="n">to_netcdf</span><span class="p">(</span><span class="s1">&#39;your_file_fixed.nc&#39;</span><span class="p">)</span>
-</pre></div>
-</div>
-</li>
-<li><p><strong>Non-standard unit names</strong>: Use standard CF conventions:</p>
-<ul class="simple">
-<li><p>Temperature: <code class="docutils literal notranslate"><span class="pre">K</span></code> or <code class="docutils literal notranslate"><span class="pre">degC</span></code> (not <code class="docutils literal notranslate"><span class="pre">Kelvin</span></code> or <code class="docutils literal notranslate"><span class="pre">celsius</span></code>)</p></li>
-<li><p>Pressure: <code class="docutils literal notranslate"><span class="pre">Pa</span></code> or <code class="docutils literal notranslate"><span class="pre">hPa</span></code> (not <code class="docutils literal notranslate"><span class="pre">mb</span></code> or <code class="docutils literal notranslate"><span class="pre">millibars</span></code>)</p></li>
-<li><p>Winds: <code class="docutils literal notranslate"><span class="pre">m/s</span></code> or <code class="docutils literal notranslate"><span class="pre">m</span> <span class="pre">s-1</span></code> (not <code class="docutils literal notranslate"><span class="pre">m/sec</span></code>)</p></li>
-</ul>
-</li>
-<li><p><strong>Geopotential vs Geopotential Height</strong>:</p>
-<ul class="simple">
-<li><p>Geopotential: units should be <code class="docutils literal notranslate"><span class="pre">m**2</span> <span class="pre">s**-2</span></code> or <code class="docutils literal notranslate"><span class="pre">m2</span> <span class="pre">s-2</span></code></p></li>
-<li><p>Geopotential Height: units should be <code class="docutils literal notranslate"><span class="pre">m</span></code></p></li>
-</ul>
-<p>The toolkit handles both, but you must specify correctly in your namelist.</p>
-</li>
-</ol>
-</section>
-</section>
-<section id="data-format-and-loading-issues">
-<h2>Data Format and Loading Issues<a class="headerlink" href="#data-format-and-loading-issues" title="Link to this heading"></a></h2>
+<section id="input-data-and-tracks">
+<span id="ts-input-data"></span><h2><a class="toc-backref" href="#id6" role="doc-backlink">2. Input Data and Tracks</a><a class="headerlink" href="#input-data-and-tracks" title="Link to this heading"></a></h2>
 <section id="could-not-open-file-error">
-<h3>“Could not open file” error<a class="headerlink" href="#could-not-open-file-error" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id7" role="doc-backlink">“Could not open file” error</a><a class="headerlink" href="#could-not-open-file-error" title="Link to this heading"></a></h3>
 <p><strong>Error message</strong>:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>❌ Could not open file. Check if path, namelist file, and file format (.nc) are correct.
 </pre></div>
@@ -373,7 +311,7 @@ Air Temperature;air_temperature;t;degC
 </ol>
 </section>
 <section id="namelist-does-not-match-the-data-error">
-<h3>“Namelist does not match the data” error<a class="headerlink" href="#namelist-does-not-match-the-data-error" title="Link to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id8" role="doc-backlink">“Namelist does not match the data” error</a><a class="headerlink" href="#namelist-does-not-match-the-data-error" title="Link to this heading"></a></h3>
 <p><strong>Error message</strong>:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>❌ The variable list does not match the data. Check if the &#39;namelist&#39; text file is correct.
 </pre></div>
@@ -425,173 +363,391 @@ cp<span class="w"> </span>inputs/namelist_NCEP-R2<span class="w"> </span>inputs/
 </li>
 </ol>
 </section>
-</section>
-<section id="memory-and-performance-issues">
-<h2>Memory and Performance Issues<a class="headerlink" href="#memory-and-performance-issues" title="Link to this heading"></a></h2>
-<section id="memoryerror-or-system-becomes-unresponsive">
-<h3>“MemoryError” or system becomes unresponsive<a class="headerlink" href="#memoryerror-or-system-becomes-unresponsive" title="Link to this heading"></a></h3>
-<p><strong>Problem</strong>: Your dataset is too large for available RAM.</p>
-<p><strong>Immediate solutions</strong>:</p>
+<section id="why-does-my-analysis-fail-with-units-error">
+<h3><a class="toc-backref" href="#id9" role="doc-backlink">Why does my analysis fail with “units” error?</a><a class="headerlink" href="#why-does-my-analysis-fail-with-units-error" title="Link to this heading"></a></h3>
+<p><strong>Problem</strong>: Error mentioning units or unit conversion.</p>
+<p><strong>Common causes</strong>:</p>
 <ol class="arabic">
-<li><p><strong>Reduce spatial domain</strong>: Pre-process your data to a smaller region:</p>
+<li><p><strong>Missing units attribute in NetCDF file</strong>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">xarray</span> <span class="k">as</span> <span class="nn">xr</span>
+
+<span class="c1"># Check if variables have units</span>
+<span class="n">ds</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">open_dataset</span><span class="p">(</span><span class="s1">&#39;your_file.nc&#39;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">ds</span><span class="p">[</span><span class="s1">&#39;t&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">attrs</span><span class="p">)</span>  <span class="c1"># Should show &#39;units&#39;: &#39;K&#39;</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">ds</span><span class="p">[</span><span class="s1">&#39;pressure_level&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">attrs</span><span class="p">)</span>  <span class="c1"># Should show &#39;units&#39;: &#39;hPa&#39; or &#39;Pa&#39;</span>
+</pre></div>
+</div>
+<p><strong>Solution</strong>: Add units to your NetCDF file:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ds</span><span class="p">[</span><span class="s1">&#39;t&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s1">&#39;units&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;K&#39;</span>
+<span class="n">ds</span><span class="p">[</span><span class="s1">&#39;pressure_level&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s1">&#39;units&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;hPa&#39;</span>
+<span class="n">ds</span><span class="o">.</span><span class="n">to_netcdf</span><span class="p">(</span><span class="s1">&#39;your_file_fixed.nc&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Non-standard unit names</strong>: Use standard CF conventions:</p>
+<ul class="simple">
+<li><p>Temperature: <code class="docutils literal notranslate"><span class="pre">K</span></code> or <code class="docutils literal notranslate"><span class="pre">degC</span></code> (not <code class="docutils literal notranslate"><span class="pre">Kelvin</span></code> or <code class="docutils literal notranslate"><span class="pre">celsius</span></code>)</p></li>
+<li><p>Pressure: <code class="docutils literal notranslate"><span class="pre">Pa</span></code> or <code class="docutils literal notranslate"><span class="pre">hPa</span></code> (not <code class="docutils literal notranslate"><span class="pre">mb</span></code> or <code class="docutils literal notranslate"><span class="pre">millibars</span></code>)</p></li>
+<li><p>Winds: <code class="docutils literal notranslate"><span class="pre">m/s</span></code> or <code class="docutils literal notranslate"><span class="pre">m</span> <span class="pre">s-1</span></code> (not <code class="docutils literal notranslate"><span class="pre">m/sec</span></code>)</p></li>
+</ul>
+</li>
+<li><p><strong>Geopotential vs Geopotential Height</strong>:</p>
+<ul class="simple">
+<li><p>Geopotential: units should be <code class="docutils literal notranslate"><span class="pre">m**2</span> <span class="pre">s**-2</span></code> or <code class="docutils literal notranslate"><span class="pre">m2</span> <span class="pre">s-2</span></code></p></li>
+<li><p>Geopotential Height: units should be <code class="docutils literal notranslate"><span class="pre">m</span></code></p></li>
+</ul>
+<p>The toolkit handles both, but you must specify correctly in your namelist.</p>
+</li>
+</ol>
+</section>
+<section id="track-file-extends-beyond-the-data">
+<h3><a class="toc-backref" href="#id10" role="doc-backlink">Track file extends beyond the data</a><a class="headerlink" href="#track-file-extends-beyond-the-data" title="Link to this heading"></a></h3>
+<p><strong>Problem</strong>: the first track time is earlier than the first data time, or the last track time is later than the
+last data time.</p>
+<p><strong>Error message</strong> (example):</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>❌ Track final timestamp is later than data final timestamp!
+Track final timestamp (2020-01-10 23:00:00) is later than data final timestamp (2020-01-08 18:00:00).
+Please adjust the track file or re-download the data.
+</pre></div>
+</div>
+<p><strong>Solutions</strong>: provide data that cover the whole track (with a download route such as <code class="docutils literal notranslate"><span class="pre">--cdsapi</span></code> or <code class="docutils literal notranslate"><span class="pre">--ncar</span></code>,
+use a new output file name: an existing file is not extended), or shorten the track file yourself and keep a record of what you changed.</p>
+</section>
+<section id="track-file-covers-a-shorter-period-than-the-data">
+<h3><a class="toc-backref" href="#id11" role="doc-backlink">Track file covers a shorter period than the data</a><a class="headerlink" href="#track-file-covers-a-shorter-period-than-the-data" title="Link to this heading"></a></h3>
+<p><strong>Behavior</strong>: this is expected. Only the data times of the track period are used; the rest of the file is ignored.</p>
+</section>
+<section id="track-times-missing-from-the-data">
+<h3><a class="toc-backref" href="#id12" role="doc-backlink">Track times missing from the data</a><a class="headerlink" href="#track-times-missing-from-the-data" title="Link to this heading"></a></h3>
+<p><strong>Problem</strong>: some track times are not data times, and the data are <strong>not</strong> simply sampled less often than the track
+(for example a gap in the data, or a track at 01, 04, 07 UTC with data at 00, 03, 06 UTC).</p>
+<p><strong>Behavior</strong>: the run stops with an error that names the missing times and says whether they lie before, after or
+inside the data period. Missing data times are never filled and the track is never interpolated.</p>
+<p><strong>Solutions</strong>: provide data with these times, or adjust the track file yourself (and keep a record of what you
+changed).</p>
+</section>
+<section id="track-sampled-more-often-than-the-data-automatic-alignment">
+<span id="ts-track-alignment"></span><h3><a class="toc-backref" href="#id13" role="doc-backlink">Track sampled more often than the data (automatic alignment)</a><a class="headerlink" href="#track-sampled-more-often-than-the-data-automatic-alignment" title="Link to this heading"></a></h3>
+<p><strong>Problem</strong>: The track is sampled more often than the data, for example a 3-hourly track with 6-hourly ERA5
+data (a download route with <code class="docutils literal notranslate"><span class="pre">--time-resolution</span> <span class="pre">6</span></code>, the 6-hourly <code class="docutils literal notranslate"><span class="pre">--arco</span></code> product, or a local file).</p>
+<p><strong>Behavior</strong>: The toolkit keeps the track positions at the data times, with their original coordinates, and
+leaves the other positions out. It is a selection by exact time, not an interpolation, and the track file is
+not modified. The same rule applies to local files and to every download route. A warning is written once to
+the terminal and to the run log, with the counts of the run:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>⚠️  WARNING — Temporal resolution mismatch
+Original track interval:        3 h
+Meteorological data interval:   6 h
+Action: track timestamps aligned with meteorological data.
+
+Original positions: 55
+Selected positions: 27 (1979-12-29T06:00:00 to 1980-01-04T18:00:00)
+Excluded positions: 28 (first 1979-12-29T03:00:00, last 1980-01-04T21:00:00)
+
+No spatial interpolation was performed.
+Original track file was not modified.
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">lec_metadata.json</span></code> records the alignment under <code class="docutils literal notranslate"><span class="pre">track_time_alignment</span></code>: <code class="docutils literal notranslate"><span class="pre">adapted</span></code>, <code class="docutils literal notranslate"><span class="pre">rule</span></code>, the track, data
+and selected intervals, the counts of original, selected and excluded positions, the selected times, and
+<code class="docutils literal notranslate"><span class="pre">spatial_interpolation:</span> <span class="pre">false</span></code> and <code class="docutils literal notranslate"><span class="pre">trackfile_modified:</span> <span class="pre">false</span></code>. The moving framework’s track output
+(<code class="docutils literal notranslate"><span class="pre">&lt;name&gt;_track_trackfile</span></code>) holds only the positions used. With every download route the track is also checked against the requested hours <strong>before</strong>
+the download, so a track that the request cannot serve is refused before any transfer, with the message
+“request not made” and the reason.</p>
+<p><strong>Do not interpolate the track</strong> to work around this situation: the toolkit already uses the exact track
+positions at the data times. Interpolating would introduce positions that are not in the track.</p>
+<p><strong>When it is still an error</strong>: the alignment is made only when it is unambiguous. The run stops with an
+explanation when:</p>
+<ul class="simple">
+<li><p>the track or the data times are duplicated or not in increasing order;</p></li>
+<li><p>the track interval is irregular, or the data interval is irregular inside the track period (a gap);</p></li>
+<li><p>the data interval is not a whole multiple of the track interval (e.g. 4-hourly track, 6-hourly data);</p></li>
+<li><p>the data times do not fall on track times (aligning would need an interpolation);</p></li>
+<li><p>track times on the data grid are missing from the data (a gap or truncation, not a subsampled time);</p></li>
+<li><p>fewer than two positions would remain.</p></li>
+</ul>
+<p>When the data are sampled <strong>more</strong> often than the track (e.g. 6-hourly track, 3-hourly data), every track
+position is used, as before.</p>
+</section>
+</section>
+<section id="remote-acquisition">
+<span id="ts-remote-acquisition"></span><h2><a class="toc-backref" href="#id14" role="doc-backlink">3. Remote Acquisition</a><a class="headerlink" href="#remote-acquisition" title="Link to this heading"></a></h2>
+<p>The methods themselves (accounts, coverage, limits) are described in <a class="reference internal" href="remote_data_acquisition.html"><span class="doc">Remote Data Acquisition Methods</span></a>.</p>
+<section id="cds-api-authentication-fails-or-http-403">
+<h3><a class="toc-backref" href="#id15" role="doc-backlink">CDS API: authentication fails or HTTP 403</a><a class="headerlink" href="#cds-api-authentication-fails-or-http-403" title="Link to this heading"></a></h3>
+<p><strong>Checklist</strong>:</p>
+<ol class="arabic">
+<li><p><strong>The credentials file exists and is private</strong> — check without printing its content:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>-l<span class="w"> </span>~/.cdsapirc<span class="w">        </span><span class="c1"># should exist, mode -rw------- (600)</span>
+chmod<span class="w"> </span><span class="m">600</span><span class="w"> </span>~/.cdsapirc
+</pre></div>
+</div>
+</li>
+<li><p><strong>Its format is</strong> (open it in an editor; do not paste the key into terminals, issues or logs):</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>url: https://cds.climate.copernicus.eu/api
+key: &lt;your-personal-access-token&gt;
+</pre></div>
+</div>
+</li>
+<li><p><strong>The key is current</strong>: compare it with the one shown in your CDS profile after logging in.</p></li>
+<li><p><strong>The ERA5 licence is accepted</strong> in the CDS web interface; without it requests are refused with HTTP 403.</p></li>
+</ol>
+</section>
+<section id="cds-api-request-too-large-or-cost-limits-exceeded">
+<h3><a class="toc-backref" href="#id16" role="doc-backlink">CDS API: “Request too large” or cost limits exceeded</a><a class="headerlink" href="#cds-api-request-too-large-or-cost-limits-exceeded" title="Link to this heading"></a></h3>
+<p>The 37 levels are always requested, so reduce the hours or the area:</p>
+<ul class="simple">
+<li><p>use a larger <code class="docutils literal notranslate"><span class="pre">--time-resolution</span></code> (6 or 12 hours);</p></li>
+<li><p>shorten the track period or reduce its extent.</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>lorenzcycletoolkit.py<span class="w"> </span><span class="k">case</span>.nc<span class="w"> </span>-t<span class="w"> </span>-r<span class="w"> </span>--cdsapi<span class="w"> </span>--time-resolution<span class="w"> </span><span class="m">6</span><span class="w"> </span>--trackfile<span class="w"> </span>inputs/track_case
+</pre></div>
+</div>
+<p>A track sampled more often than the requested hours is aligned automatically (see <a class="reference internal" href="#ts-track-alignment"><span class="std std-ref">Track sampled more often than the data (automatic alignment)</span></a>).</p>
+</section>
+<section id="cds-api-download-hangs-or-is-very-slow">
+<h3><a class="toc-backref" href="#id17" role="doc-backlink">CDS API: download hangs or is very slow</a><a class="headerlink" href="#cds-api-download-hangs-or-is-very-slow" title="Link to this heading"></a></h3>
+<p>Most of the time is usually spent in the CDS queue, which varies from minutes to hours. Use <code class="docutils literal notranslate"><span class="pre">-v</span></code> to follow each
+day, check the CDS service status page, and reduce the volume as above. <strong>Stopping the client does not cancel the
+job</strong>: it may stay queued or running and use the account’s quota; check the account for pending requests before
+submitting again.</p>
+</section>
+<section id="download-stopped-before-starting-volume-or-request-limit">
+<h3><a class="toc-backref" href="#id18" role="doc-backlink">Download stopped before starting: volume or request limit</a><a class="headerlink" href="#download-stopped-before-starting-volume-or-request-limit" title="Link to this heading"></a></h3>
+<p><strong>Message</strong> (examples): “… above the limit of 20.00 GiB; nothing was requested. Use –max-gib N or more to accept
+it”, or, with <code class="docutils literal notranslate"><span class="pre">--destine</span></code>, “… about N HTTP requests …, above the limit of 10000; no chunk was read. Use
+–max-requests N or more”.</p>
+<p><strong>Cause</strong>: <code class="docutils literal notranslate"><span class="pre">--ncar</span></code>, <code class="docutils literal notranslate"><span class="pre">--wekeo</span></code>, <code class="docutils literal notranslate"><span class="pre">--arco</span></code> and <code class="docutils literal notranslate"><span class="pre">--destine</span></code> estimate the volume (and <code class="docutils literal notranslate"><span class="pre">--destine</span></code> the number of
+requests) before downloading, and the estimate passed the limit in force. Nothing was downloaded. For ARCO and
+DestinE the estimate is an upper bound (whole chunks, uncompressed); the volume received is usually smaller.</p>
+<p><strong>Solutions</strong>: run again with the <code class="docutils literal notranslate"><span class="pre">--max-gib</span></code> (or <code class="docutils literal notranslate"><span class="pre">--max-requests</span></code>) value given in the message, if you accept
+that volume, or reduce the request: a shorter track, a larger <code class="docutils literal notranslate"><span class="pre">--time-resolution</span></code>, or another route that cuts the
+area on the server (<code class="docutils literal notranslate"><span class="pre">--cdsapi</span></code>, <code class="docutils literal notranslate"><span class="pre">--wekeo</span></code>). With <code class="docutils literal notranslate"><span class="pre">--destine</span></code>, remember the monthly quota of 500,000 requests of
+the account. A message about free disk space means the destination directory cannot hold the file: free space or
+write elsewhere.</p>
+</section>
+<section id="optional-package-missing-wekeo-arco-destine">
+<h3><a class="toc-backref" href="#id19" role="doc-backlink">Optional package missing (<code class="docutils literal notranslate"><span class="pre">--wekeo</span></code>, <code class="docutils literal notranslate"><span class="pre">--arco</span></code>, <code class="docutils literal notranslate"><span class="pre">--destine</span></code>)</a><a class="headerlink" href="#optional-package-missing-wekeo-arco-destine" title="Link to this heading"></a></h3>
+<p><strong>Message</strong> (example): “–wekeo needs the optional hda package: …”, or “–arco needs zarr 3 and found zarr
+2.18.4 …”.</p>
+<p><strong>Solution</strong>: install the extra of the route in the active environment, for example <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">-e</span> <span class="pre">&quot;.[wekeo]&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;.[arco]&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;.[destine]&quot;</span></code> (see <a class="reference internal" href="installation.html"><span class="doc">Installation</span></a>). ARCO and DestinE need zarr 3 (and xarray 2026.9 or
+later): upgrade an environment that still has zarr 2.</p>
+</section>
+<section id="credential-not-found-or-refused-wekeo-arco-destine-get-a-subset">
+<h3><a class="toc-backref" href="#id20" role="doc-backlink">Credential not found or refused (<code class="docutils literal notranslate"><span class="pre">--wekeo</span></code>, <code class="docutils literal notranslate"><span class="pre">--arco</span></code>, <code class="docutils literal notranslate"><span class="pre">--destine</span></code>, Get a Subset)</a><a class="headerlink" href="#credential-not-found-or-refused-wekeo-arco-destine-get-a-subset" title="Link to this heading"></a></h3>
+<p>The message says which file or variable was looked for; the value is never printed. Check, without printing the key:</p>
+<ul class="simple">
+<li><p><strong>WEkEO:</strong> <code class="docutils literal notranslate"><span class="pre">~/.hdarc</span></code> with the lines <code class="docutils literal notranslate"><span class="pre">user:</span></code> and <code class="docutils literal notranslate"><span class="pre">password:</span></code>, or <code class="docutils literal notranslate"><span class="pre">HDA_USER</span></code> and <code class="docutils literal notranslate"><span class="pre">HDA_PASSWORD</span></code>.</p></li>
+<li><p><strong>ARCO:</strong> the CDS key of <code class="docutils literal notranslate"><span class="pre">--cdsapi</span></code> (<code class="docutils literal notranslate"><span class="pre">CDSAPI_KEY</span></code>, <code class="docutils literal notranslate"><span class="pre">CDSAPI_RC</span></code> or <code class="docutils literal notranslate"><span class="pre">~/.cdsapirc</span></code>). HTTP 401 or 403: check
+the key and that your CDS account accepted the ERA5 licence.</p></li>
+<li><p><strong>DestinE:</strong> <code class="docutils literal notranslate"><span class="pre">~/.netrc</span></code> with <code class="docutils literal notranslate"><span class="pre">machine</span> <span class="pre">data.earthdatahub.destine.eu</span></code> and <code class="docutils literal notranslate"><span class="pre">password</span> <span class="pre">&lt;key&gt;</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">DESTINE_EDH_TOKEN</span></code>. HTTP 401 or 403: check the key on the Earth Data Hub key page.</p></li>
+<li><p><strong>Get a Subset:</strong> <code class="docutils literal notranslate"><span class="pre">GDEX_API_TOKEN</span></code> or <code class="docutils literal notranslate"><span class="pre">~/.gdex_api_token</span></code>.</p></li>
+</ul>
+<p>Keep these files private (<code class="docutils literal notranslate"><span class="pre">chmod</span> <span class="pre">600</span></code>). See <a class="reference internal" href="remote_data_acquisition.html#rda-methods"><span class="std std-ref">2. The routes</span></a> for each route.</p>
+</section>
+<section id="destine-http-429-or-no-longer-updated">
+<h3><a class="toc-backref" href="#id21" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">--destine</span></code>: HTTP 429 or “no longer updated”</a><a class="headerlink" href="#destine-http-429-or-no-longer-updated" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>HTTP 429 (too many requests):</strong> the monthly request quota of the account may be exhausted. The run stopped
+without retrying. Check the usage on your Earth Data Hub account page; the quota renews on the 1st of the month.</p></li>
+<li><p><strong>“… requested time(s) are not in the store”:</strong> the track has dates after the end of the store. Nothing was
+read. The v3 store (default) is updated monthly; the v2 store (<code class="docutils literal notranslate"><span class="pre">--destine-store</span> <span class="pre">v2</span></code>) ends on 2026-07-06. Use the
+v3 store or another route for those dates.</p></li>
+</ul>
+</section>
+<section id="arco-time-resolution-is-not-a-multiple-of-6-h">
+<h3><a class="toc-backref" href="#id22" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">--arco</span></code>: “–time-resolution … is not a multiple of 6 h”</a><a class="headerlink" href="#arco-time-resolution-is-not-a-multiple-of-6-h" title="Link to this heading"></a></h3>
+<p>The ARCO product is 6-hourly. Use <code class="docutils literal notranslate"><span class="pre">--time-resolution</span> <span class="pre">6</span></code> (or 12, …); the default is 3. For 3-hourly or hourly
+data use another route. Nothing was read.</p>
+</section>
+<section id="wekeo-the-order-was-being-submitted-when-an-earlier-run-stopped">
+<h3><a class="toc-backref" href="#id23" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">--wekeo</span></code>: the order “was being submitted when an earlier run stopped”</a><a class="headerlink" href="#wekeo-the-order-was-being-submitted-when-an-earlier-run-stopped" title="Link to this heading"></a></h3>
+<p>An earlier run stopped while sending an order, before WEkEO’s answer was recorded, so the order may or may not
+exist on WEkEO. Nothing was requested. Check your WEkEO account; then remove <code class="docutils literal notranslate"><span class="pre">&lt;file&gt;.wekeo-orders.json</span></code> to submit
+again. An order “not ready after 3600 s” is different: it is recorded, and running the same command resumes it
+without a new order.</p>
+</section>
+<section id="ncar-the-date-is-not-available">
+<h3><a class="toc-backref" href="#id24" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">--ncar</span></code>: the date is not available</a><a class="headerlink" href="#ncar-the-date-is-not-available" title="Link to this heading"></a></h3>
+<p>GDEX publishes ERA5 months after the CDS. The last day of the track is requested first, so an unpublished date
+fails at once, before anything is downloaded, with a message suggesting <code class="docutils literal notranslate"><span class="pre">--cdsapi</span></code>. Use <code class="docutils literal notranslate"><span class="pre">--cdsapi</span></code>, <code class="docutils literal notranslate"><span class="pre">--wekeo</span></code>
+or <code class="docutils literal notranslate"><span class="pre">--arco</span></code> for recent cases.</p>
+</section>
+<section id="ncar-timeouts-http-503-or-504">
+<h3><a class="toc-backref" href="#id25" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">--ncar</span></code>: timeouts, HTTP 503 or 504</a><a class="headerlink" href="#ncar-timeouts-http-503-or-504" title="Link to this heading"></a></h3>
+<p>Each request is attempted a few times. If all attempts fail, run the same command again later: the pieces already
+verified (in <code class="docutils literal notranslate"><span class="pre">&lt;file&gt;.parts/</span></code>) and the kerchunk reference files already downloaded are reused, and only the missing
+ones are requested. With the experimental NCSS method such failures were the rule in the 2026-11 benchmark (0 of 16
+successes); prefer the default kerchunk method.</p>
+</section>
+<section id="ncar-the-existing-file-is-not-reused">
+<h3><a class="toc-backref" href="#id26" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">--ncar</span></code>: the existing file is not reused</a><a class="headerlink" href="#ncar-the-existing-file-is-not-reused" title="Link to this heading"></a></h3>
+<p>An existing file is never overwritten, and it is reused only if its provenance record matches it and it covers the
+whole request with the same variable names and numeric type. The message gives the reason. Use another file name
+for a new download, or run without <code class="docutils literal notranslate"><span class="pre">--ncar</span></code> to read the file as a plain local input.</p>
+</section>
+<section id="ncar-another-retrieval-is-writing-the-file">
+<h3><a class="toc-backref" href="#id27" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">--ncar</span></code>: “another retrieval is writing” the file</a><a class="headerlink" href="#ncar-another-retrieval-is-writing-the-file" title="Link to this heading"></a></h3>
+<p>A lock file <code class="docutils literal notranslate"><span class="pre">&lt;file&gt;.lock</span></code> prevents two downloads of the same file (for instance two runs started together).
+Wait for the first one, or use different file names. A killed download does not block the next one; on systems
+where the lock is left behind, the message says how to remove it.</p>
+</section>
+<section id="request-not-made-before-a-download">
+<h3><a class="toc-backref" href="#id28" role="doc-backlink">“request not made” before a download</a><a class="headerlink" href="#request-not-made-before-a-download" title="Link to this heading"></a></h3>
+<p>The track was checked against the hours of <code class="docutils literal notranslate"><span class="pre">--time-resolution</span></code> before downloading and the request could not serve
+it (for example track times that do not fall on the requested hours). Nothing was downloaded. Choose a
+<code class="docutils literal notranslate"><span class="pre">--time-resolution</span></code> whose hours fall on the track times; see <a class="reference internal" href="#ts-track-alignment"><span class="std std-ref">Track sampled more often than the data (automatic alignment)</span></a>.</p>
+</section>
+</section>
+<section id="performance-and-memory">
+<span id="ts-performance"></span><h2><a class="toc-backref" href="#id29" role="doc-backlink">4. Performance and Memory</a><a class="headerlink" href="#performance-and-memory" title="Link to this heading"></a></h2>
+<section id="memoryerror-or-system-becomes-unresponsive">
+<h3><a class="toc-backref" href="#id30" role="doc-backlink">“MemoryError” or system becomes unresponsive</a><a class="headerlink" href="#memoryerror-or-system-becomes-unresponsive" title="Link to this heading"></a></h3>
+<p><strong>Problem</strong>: the dataset is too large for the available memory.</p>
+<p><strong>Solutions</strong>: pre-process the data to what the analysis needs (see “Input Data Requirements” in <a class="reference internal" href="usage.html"><span class="doc">Usage</span></a>):</p>
+<ol class="arabic">
+<li><p><strong>Smaller domain</strong>:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">xarray</span> <span class="k">as</span> <span class="nn">xr</span>
 
 <span class="n">ds</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">open_dataset</span><span class="p">(</span><span class="s1">&#39;large_file.nc&#39;</span><span class="p">)</span>
-
-<span class="c1"># Subset to smaller region</span>
-<span class="n">ds_subset</span> <span class="o">=</span> <span class="n">ds</span><span class="o">.</span><span class="n">sel</span><span class="p">(</span>
-    <span class="n">latitude</span><span class="o">=</span><span class="nb">slice</span><span class="p">(</span><span class="o">-</span><span class="mi">50</span><span class="p">,</span> <span class="o">-</span><span class="mi">10</span><span class="p">),</span>
-    <span class="n">longitude</span><span class="o">=</span><span class="nb">slice</span><span class="p">(</span><span class="o">-</span><span class="mi">70</span><span class="p">,</span> <span class="o">-</span><span class="mi">30</span><span class="p">)</span>
-<span class="p">)</span>
-
+<span class="n">ds_subset</span> <span class="o">=</span> <span class="n">ds</span><span class="o">.</span><span class="n">sel</span><span class="p">(</span><span class="n">latitude</span><span class="o">=</span><span class="nb">slice</span><span class="p">(</span><span class="o">-</span><span class="mi">50</span><span class="p">,</span> <span class="o">-</span><span class="mi">10</span><span class="p">),</span> <span class="n">longitude</span><span class="o">=</span><span class="nb">slice</span><span class="p">(</span><span class="o">-</span><span class="mi">70</span><span class="p">,</span> <span class="o">-</span><span class="mi">30</span><span class="p">))</span>
 <span class="n">ds_subset</span><span class="o">.</span><span class="n">to_netcdf</span><span class="p">(</span><span class="s1">&#39;smaller_file.nc&#39;</span><span class="p">)</span>
 </pre></div>
 </div>
 </li>
-<li><p><strong>Reduce temporal coverage</strong>: Analyze shorter periods:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ds_subset</span> <span class="o">=</span> <span class="n">ds</span><span class="o">.</span><span class="n">sel</span><span class="p">(</span><span class="n">time</span><span class="o">=</span><span class="nb">slice</span><span class="p">(</span><span class="s1">&#39;2020-01-01&#39;</span><span class="p">,</span> <span class="s1">&#39;2020-01-07&#39;</span><span class="p">))</span>
-</pre></div>
-</div>
-</li>
-<li><p><strong>Reduce vertical levels</strong>: Keep only tropospheric levels:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ds_subset</span> <span class="o">=</span> <span class="n">ds</span><span class="o">.</span><span class="n">sel</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="nb">slice</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span> <span class="mi">100</span><span class="p">))</span>  <span class="c1"># 1000 to 100 hPa</span>
-</pre></div>
-</div>
-</li>
-<li><p><strong>Increase temporal resolution</strong>: Use 6-hour instead of 3-hour data:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ds_subset</span> <span class="o">=</span> <span class="n">ds</span><span class="o">.</span><span class="n">sel</span><span class="p">(</span><span class="n">time</span><span class="o">=</span><span class="n">ds</span><span class="o">.</span><span class="n">time</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">hour</span><span class="o">.</span><span class="n">isin</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">18</span><span class="p">]))</span>
-</pre></div>
-</div>
-</li>
-<li><p><strong>Remove unnecessary variables</strong>:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Keep only required variables</span>
-<span class="n">required_vars</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;t&#39;</span><span class="p">,</span> <span class="s1">&#39;u&#39;</span><span class="p">,</span> <span class="s1">&#39;v&#39;</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">,</span> <span class="s1">&#39;z&#39;</span><span class="p">,</span> <span class="s1">&#39;latitude&#39;</span><span class="p">,</span> <span class="s1">&#39;longitude&#39;</span><span class="p">,</span> <span class="s1">&#39;level&#39;</span><span class="p">,</span> <span class="s1">&#39;time&#39;</span><span class="p">]</span>
-<span class="n">ds_subset</span> <span class="o">=</span> <span class="n">ds</span><span class="p">[</span><span class="n">required_vars</span><span class="p">]</span>
-</pre></div>
-</div>
-</li>
+<li><p><strong>Shorter period</strong>: <code class="docutils literal notranslate"><span class="pre">ds.sel(time=slice('2020-01-01',</span> <span class="pre">'2020-01-07'))</span></code></p></li>
+<li><p><strong>Fewer times</strong>, e.g. 6-hourly instead of 3-hourly: <code class="docutils literal notranslate"><span class="pre">ds.sel(time=ds.time.dt.hour.isin([0,</span> <span class="pre">6,</span> <span class="pre">12,</span> <span class="pre">18]))</span></code></p></li>
+<li><p><strong>Only the five required variables</strong> and their coordinates.</p></li>
+<li><p><strong>Fewer levels</strong>, e.g. <code class="docutils literal notranslate"><span class="pre">ds.sel(level=slice(1000,</span> <span class="pre">100))</span></code>. This changes the integrated layer and therefore the
+results; see <a class="reference internal" href="remote_data_acquisition.html#rda-science"><span class="std std-ref">3. Differences in the data</span></a> before relying on reduced level sets.</p></li>
 </ol>
-<p><strong>See also</strong>: <a class="reference internal" href="usage.html"><span class="doc">Usage</span></a> section on “System Requirements and Performance”</p>
+<p><strong>See also</strong>: “System Requirements and Performance” in <a class="reference internal" href="usage.html"><span class="doc">Usage</span></a>.</p>
 </section>
 <section id="analysis-takes-too-long">
-<h3>Analysis takes too long<a class="headerlink" href="#analysis-takes-too-long" title="Link to this heading"></a></h3>
-<p><strong>Problem</strong>: Processing is slower than expected.</p>
-<p><strong>Optimization tips</strong>:</p>
+<h3><a class="toc-backref" href="#id31" role="doc-backlink">Analysis takes too long</a><a class="headerlink" href="#analysis-takes-too-long" title="Link to this heading"></a></h3>
 <ol class="arabic simple">
-<li><p><strong>Use appropriate temporal resolution</strong>: 6-hour data processes faster than 1-hour</p></li>
-<li><p><strong>Reduce domain size</strong>: Analyze only the region of interest</p></li>
-<li><p><strong>Disable plots for initial runs</strong>: Remove <code class="docutils literal notranslate"><span class="pre">-p</span></code> flag during testing</p></li>
-<li><p><strong>Use fixed framework instead of interactive</strong>: <code class="docutils literal notranslate"><span class="pre">-f</span></code> is much faster than <code class="docutils literal notranslate"><span class="pre">-c</span></code></p></li>
-<li><p><strong>Check your data preprocessing</strong>: Pre-subset data before running the toolkit</p></li>
+<li><p>Use 6-hourly instead of hourly data when the study allows it.</p></li>
+<li><p>Reduce the domain to the region of interest.</p></li>
+<li><p>Omit <code class="docutils literal notranslate"><span class="pre">-p</span></code> for initial runs.</p></li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">-f</span></code> or <code class="docutils literal notranslate"><span class="pre">-t</span></code> instead of <code class="docutils literal notranslate"><span class="pre">-c</span></code> when an interactive choice is not needed.</p></li>
+<li><p>Prefer an uncompressed, already subset NetCDF file: compressed files with large blocks can be read much more
+slowly (an example is given in “System Requirements and Performance” in <a class="reference internal" href="usage.html"><span class="doc">Usage</span></a>).</p></li>
 </ol>
 </section>
 </section>
-<section id="configuration-issues">
-<h2>Configuration Issues<a class="headerlink" href="#configuration-issues" title="Link to this heading"></a></h2>
-<section id="no-such-file-or-directory-inputs-namelist">
-<h3>“No such file or directory: ‘inputs/namelist’”<a class="headerlink" href="#no-such-file-or-directory-inputs-namelist" title="Link to this heading"></a></h3>
-<p><strong>Problem</strong>: You didn’t create the namelist file.</p>
-<p><strong>Solution</strong>: Copy one of the presets:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># For ERA5 data</span>
-cp<span class="w"> </span>inputs/namelist_ERA5-cdsapi<span class="w"> </span>inputs/namelist
-
-<span class="c1"># For NCEP Reanalysis 2</span>
-cp<span class="w"> </span>inputs/namelist_NCEP-R2<span class="w"> </span>inputs/namelist
-
-<span class="c1"># For NCEP Reanalysis 1</span>
-cp<span class="w"> </span>inputs/namelist_NCEP-R1<span class="w"> </span>inputs/namelist
-</pre></div>
-</div>
-<p><strong>See also</strong>: <a class="reference internal" href="configuration.html"><span class="doc">Configuration</span></a> for detailed instructions.</p>
+<section id="results-and-figures">
+<span id="ts-results-figures"></span><h2><a class="toc-backref" href="#id32" role="doc-backlink">5. Results and Figures</a><a class="headerlink" href="#results-and-figures" title="Link to this heading"></a></h2>
+<section id="the-run-ends-with-partial-output-and-exit-status-3">
+<h3><a class="toc-backref" href="#id33" role="doc-backlink">The run ends with “PARTIAL output” and exit status 3</a><a class="headerlink" href="#the-run-ends-with-partial-output-and-exit-status-3" title="Link to this heading"></a></h3>
+<p><strong>Problem</strong>: With <code class="docutils literal notranslate"><span class="pre">-p</span></code>, the log ends with “Analysis complete with PARTIAL output” and the command exits with status 3.</p>
+<p><strong>Meaning</strong>: The computation is complete and the CSV results are written, but at least one requested figure was not generated. <code class="docutils literal notranslate"><span class="pre">run_status.json</span></code> in the results directory lists, for each figure, its state and the cause (<code class="docutils literal notranslate"><span class="pre">reason</span></code> and <code class="docutils literal notranslate"><span class="pre">error</span></code>). The other figures were still attempted. Use <code class="docutils literal notranslate"><span class="pre">--allow-partial-plots</span></code> if a workflow must accept partial figures with exit status 0; the run is still reported as partial.</p>
 </section>
-<section id="no-such-file-or-directory-inputs-box-limits-fixed-framework">
-<h3>“No such file or directory: ‘inputs/box_limits’” (fixed framework)<a class="headerlink" href="#no-such-file-or-directory-inputs-box-limits-fixed-framework" title="Link to this heading"></a></h3>
-<p><strong>Problem</strong>: Using <code class="docutils literal notranslate"><span class="pre">-f</span></code> flag but haven’t created box_limits file.</p>
-<p><strong>Solution</strong>: Create the file with your domain bounds:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>&gt;<span class="w"> </span>inputs/box_limits<span class="w"> </span><span class="s">&lt;&lt; EOF</span>
-<span class="s">min_lon;-60</span>
-<span class="s">max_lon;-30</span>
-<span class="s">min_lat;-45</span>
-<span class="s">max_lat;-20</span>
-<span class="s">EOF</span>
-</pre></div>
-</div>
+<section id="maps-fail-when-working-offline">
+<h3><a class="toc-backref" href="#id34" role="doc-backlink">Maps fail when working offline</a><a class="headerlink" href="#maps-fail-when-working-offline" title="Link to this heading"></a></h3>
+<p><strong>Problem</strong>: <code class="docutils literal notranslate"><span class="pre">box_limits_map</span></code>, <code class="docutils literal notranslate"><span class="pre">domain_maps</span></code> or <code class="docutils literal notranslate"><span class="pre">track_map</span></code> fail with a <code class="docutils literal notranslate"><span class="pre">URLError</span></code> (for example “nodename nor servname provided”).</p>
+<p><strong>Cause</strong>: The maps use Natural Earth shapefiles (coastline, land, ocean and land borders at 110m, 50m or 10m depending on the map extent; countries, states and cities at 50m). Cartopy downloads a missing file the first time it is needed, which fails without network access.</p>
+<p><strong>Solution</strong>: Set <code class="docutils literal notranslate"><span class="pre">CARTOPY_DATA_DIR</span></code> to a directory holding the files listed in <code class="docutils literal notranslate"><span class="pre">tests/data/naturalearth_manifest.tsv</span></code> (layout <code class="docutils literal notranslate"><span class="pre">shapefiles/natural_earth/{physical,cultural}/</span></code>), or run once with network access so that Cartopy stores them. Use <code class="docutils literal notranslate"><span class="pre">--offline-maps</span></code> to forbid any download attempt: the maps are then drawn from local data only, and a missing file is reported as <code class="docutils literal notranslate"><span class="pre">NaturalEarthOfflineError</span></code>. The computation does not depend on the maps: without them the results are the same and the run is reported as partial.</p>
 </section>
-<section id="no-such-file-or-directory-inputs-track-moving-framework">
-<h3>“No such file or directory: ‘inputs/track’” (moving framework)<a class="headerlink" href="#no-such-file-or-directory-inputs-track-moving-framework" title="Link to this heading"></a></h3>
-<p><strong>Problem</strong>: Using <code class="docutils literal notranslate"><span class="pre">-t</span></code> flag but haven’t specified a track file.</p>
-<p><strong>Solution</strong>: Either:</p>
-<ol class="arabic">
-<li><p><strong>Create a track file</strong> at <code class="docutils literal notranslate"><span class="pre">inputs/track</span></code></p></li>
-<li><p><strong>Use the –trackfile flag</strong> to specify a different path:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>lorenzcycletoolkit.py<span class="w"> </span>data.nc<span class="w"> </span>-r<span class="w"> </span>-t<span class="w"> </span>--trackfile<span class="w"> </span>path/to/your/track.csv
-</pre></div>
-</div>
-</li>
+<section id="the-life-cycle-periods-and-the-lorenz-phase-space-are-unavailable">
+<h3><a class="toc-backref" href="#id35" role="doc-backlink">The life-cycle periods and the Lorenz Phase Space are unavailable</a><a class="headerlink" href="#the-life-cycle-periods-and-the-lorenz-phase-space-are-unavailable" title="Link to this heading"></a></h3>
+<p><strong>Problem</strong>: In the moving framework, <code class="docutils literal notranslate"><span class="pre">periods</span></code> is <code class="docutils literal notranslate"><span class="pre">unavailable</span></code> (“usable time steps &lt; minimum …”) and <code class="docutils literal notranslate"><span class="pre">lec_periods</span></code> and <code class="docutils literal notranslate"><span class="pre">lps</span></code> are unavailable because they depend on it.</p>
+<p><strong>Cause</strong>: The cyclophaser filter and smoothing windows are derived from the length of the series; cyclophaser 1.7.3 rejects series shorter than 8 time steps with the high-resolution or processed-vorticity options (3 with the low-resolution ones). Such series, like the 5 hourly steps of the ERA5 sample, are not passed to cyclophaser. The CSV results are not affected and the run is complete (exit status 0).</p>
+<p><strong>Note</strong>: Longer series are accepted by cyclophaser, but acceptance does not make the phases physically meaningful; <code class="docutils literal notranslate"><span class="pre">run_status.json</span></code> records this, and for fewer than 20 steps it also notes that cyclophaser replaces the whole band-pass filtered series with its low-pass series.</p>
+</section>
+<section id="the-periods-fail-with-cyclophasercompatibilityerror">
+<h3><a class="toc-backref" href="#id36" role="doc-backlink">The periods fail with CyclophaserCompatibilityError</a><a class="headerlink" href="#the-periods-fail-with-cyclophasercompatibilityerror" title="Link to this heading"></a></h3>
+<p><strong>Cause</strong>: The minimum lengths are known only for cyclophaser 1.7.3, the options of the toolkit and regular time steps of 1, 3 or 6 hours. With another version, other options or another time step the periods are reported as failed without calling cyclophaser, rather than applying limits that may be wrong. Use the tested cyclophaser version, or ask for the limits to be established for your configuration.</p>
+</section>
+</section>
+<section id="frequently-asked-questions">
+<span id="ts-faq"></span><h2><a class="toc-backref" href="#id37" role="doc-backlink">6. Frequently Asked Questions</a><a class="headerlink" href="#frequently-asked-questions" title="Link to this heading"></a></h2>
+<section id="which-acquisition-method-should-i-use">
+<h3><a class="toc-backref" href="#id38" role="doc-backlink">Which acquisition method should I use?</a><a class="headerlink" href="#which-acquisition-method-should-i-use" title="Link to this heading"></a></h3>
+<p>It depends on the purpose: recent dates, account, queue, transfer volume, levels and time step, and whether the
+study depends on magnitudes, boundary terms or vertical structure. See <a class="reference internal" href="remote_data_acquisition.html#rda-quick-choice"><span class="std std-ref">1. Quick choice</span></a> and
+<a class="reference internal" href="remote_data_acquisition.html#rda-conclusions"><span class="std std-ref">Choosing by purpose</span></a>.</p>
+</section>
+<section id="do-i-need-all-37-levels">
+<h3><a class="toc-backref" href="#id39" role="doc-backlink">Do I need all 37 levels?</a><a class="headerlink" href="#do-i-need-all-37-levels" title="Link to this heading"></a></h3>
+<p>Not necessarily. In ten cases measured with a fixed box, 13 levels changed the energy contents and main conversions
+little in the median (Ca −2 %, Az −3 %), but boundary terms and residuals by up to 54 % in single cases; see
+<a class="reference internal" href="remote_data_acquisition.html#rda-vertical"><span class="std std-ref">3.2 Vertical levels: what changes in the cycle</span></a>. For magnitudes, budgets or vertical structure use the same full level set throughout.</p>
+</section>
+<section id="will-files-from-different-routes-give-identical-results">
+<h3><a class="toc-backref" href="#id40" role="doc-backlink">Will files from different routes give identical results?</a><a class="headerlink" href="#will-files-from-different-routes-give-identical-results" title="Link to this heading"></a></h3>
+<p>Not always. CDS and WEkEO gave identical files for identical requests; ARCO and the NCAR methods differ from the CDS
+by rounding only (at most 0.043 % in the cycle in the 2026-11 comparison); DestinE stores values with reduced
+precision, and some boundary, generation and residual terms differed by 1 % to 2.7 %. With 37 levels, small
+temperature differences can also move tendency and residual terms beyond 10<sup>-4</sup> of each column. Use one route
+for all the cases of a study. See <a class="reference internal" href="remote_data_acquisition.html#rda-precision"><span class="std std-ref">3.1 Three groups of products</span></a>.</p>
+</section>
+<section id="is-the-track-ever-interpolated">
+<h3><a class="toc-backref" href="#id41" role="doc-backlink">Is the track ever interpolated?</a><a class="headerlink" href="#is-the-track-ever-interpolated" title="Link to this heading"></a></h3>
+<p>No. When the data are sampled less often than the track, the positions at the data times are used unchanged; in any
+other mismatch the run stops. See <a class="reference internal" href="#ts-track-alignment"><span class="std std-ref">Track sampled more often than the data (automatic alignment)</span></a>.</p>
+</section>
+<section id="do-variables-need-to-match-units-specified-in-namelist">
+<h3><a class="toc-backref" href="#id42" role="doc-backlink">Do variables need to match units specified in namelist?</a><a class="headerlink" href="#do-variables-need-to-match-units-specified-in-namelist" title="Link to this heading"></a></h3>
+<p><strong>Short answer</strong>: No, but the namelist must specify the <strong>actual units in your file</strong>.</p>
+<p><strong>How it works</strong>:</p>
+<ol class="arabic simple">
+<li><p>The namelist tells the toolkit what units are <strong>currently</strong> in your NetCDF file</p></li>
+<li><p>The toolkit reads the data with those units</p></li>
+<li><p>The toolkit <strong>automatically converts</strong> everything to SI units internally using MetPy</p></li>
 </ol>
-</section>
-</section>
-<section id="cds-api-issues">
-<h2>CDS API Issues<a class="headerlink" href="#cds-api-issues" title="Link to this heading"></a></h2>
-<section id="cds-api-authentication-fails">
-<h3>CDS API authentication fails<a class="headerlink" href="#cds-api-authentication-fails" title="Link to this heading"></a></h3>
-<p><strong>Error</strong>: Connection or authentication errors when using <code class="docutils literal notranslate"><span class="pre">--cdsapi</span></code>.</p>
-<p><strong>Solution checklist</strong>:</p>
-<ol class="arabic">
-<li><p><strong>Check credentials file exists</strong>:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>~/.cdsapirc
+<p><strong>Example</strong>:</p>
+<p>If your ERA5 file has temperature in Kelvin:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>;standard_name;Variable;Units
+Air Temperature;air_temperature;t;K
 </pre></div>
 </div>
-</li>
-<li><p><strong>Verify format</strong>:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>url: https://cds.climate.copernicus.eu/api
-key: YOUR-UID:YOUR-API-KEY
+<p>The toolkit will:</p>
+<ul class="simple">
+<li><p>Read temperature as Kelvin</p></li>
+<li><p>Keep it in Kelvin for calculations (Kelvin is already SI)</p></li>
+</ul>
+<p>If your file had temperature in Celsius (unusual):</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>;standard_name;Variable;Units
+Air Temperature;air_temperature;t;degC
 </pre></div>
 </div>
-</li>
-<li><p><strong>Verify credentials are correct</strong>: Log in to <a class="reference external" href="https://cds.climate.copernicus.eu/user">https://cds.climate.copernicus.eu/user</a> and check your UID and API key</p></li>
-<li><p><strong>Check permissions</strong>:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>chmod<span class="w"> </span><span class="m">600</span><span class="w"> </span>~/.cdsapirc
+<p>The toolkit would:</p>
+<ul class="simple">
+<li><p>Read temperature as Celsius</p></li>
+<li><p>Convert to Kelvin internally</p></li>
+<li><p>Perform all calculations in SI units</p></li>
+</ul>
+<p><strong>Important</strong>: The “Units” column in the namelist should match what’s <strong>actually in your file</strong>, not what you want. The toolkit handles conversions automatically.</p>
+</section>
+<section id="pressure-levels-must-be-in-pa-or-hpa">
+<h3><a class="toc-backref" href="#id43" role="doc-backlink">Pressure levels must be in Pa or hPa?</a><a class="headerlink" href="#pressure-levels-must-be-in-pa-or-hpa" title="Link to this heading"></a></h3>
+<p><strong>Answer</strong>: Either is fine! The toolkit automatically converts to Pascals (Pa) internally.</p>
+<p><strong>Example from the code</strong>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># The toolkit does this automatically:</span>
+<span class="n">levels_Pa</span> <span class="o">=</span> <span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="n">LevelIndexer</span><span class="p">]</span> <span class="o">*</span> <span class="n">units</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="n">LevelIndexer</span><span class="p">]</span><span class="o">.</span><span class="n">units</span><span class="p">)))</span><span class="o">.</span><span class="n">metpy</span><span class="o">.</span><span class="n">convert_units</span><span class="p">(</span><span class="s2">&quot;Pa&quot;</span><span class="p">)</span>
 </pre></div>
 </div>
-</li>
-<li><p><strong>Accept Terms and Conditions</strong>: You must accept the Copernicus terms at <a class="reference external" href="https://cds.climate.copernicus.eu/">https://cds.climate.copernicus.eu/</a> before API access works</p></li>
-</ol>
-</section>
-<section id="cds-api-download-is-very-slow">
-<h3>CDS API download is very slow<a class="headerlink" href="#cds-api-download-is-very-slow" title="Link to this heading"></a></h3>
-<p><strong>Problem</strong>: Downloads take hours or timeout.</p>
-<p><strong>Causes and solutions</strong>:</p>
-<ol class="arabic">
-<li><p><strong>CDS servers are busy</strong>: Try during off-peak hours (evenings/weekends in Europe)</p></li>
-<li><p><strong>Domain is too large</strong>: Reduce spatial coverage or temporal resolution</p></li>
-<li><p><strong>Requesting too many levels</strong>: Consider requesting only tropospheric levels</p></li>
-<li><p><strong>Use coarser temporal resolution</strong>:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Use 6-hour instead of 3-hour</span>
-python<span class="w"> </span>lorenzcycletoolkit.py<span class="w"> </span>file.nc<span class="w"> </span>-t<span class="w"> </span>-r<span class="w"> </span>--cdsapi<span class="w"> </span>--time-resolution<span class="w"> </span><span class="m">6</span>
-</pre></div>
-</div>
-</li>
-</ol>
+<p>Your file can have:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">pressure_level</span></code> in hPa: [1000, 925, 850, 700, 500, …]</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pressure_level</span></code> in Pa: [100000, 92500, 85000, 70000, 50000, …]</p></li>
+</ul>
+<p>Both will work correctly. Just make sure the units attribute in your NetCDF file is set correctly.</p>
 </section>
 </section>
-<section id="still-having-issues">
-<h2>Still Having Issues?<a class="headerlink" href="#still-having-issues" title="Link to this heading"></a></h2>
+<section id="reporting-a-problem">
+<span id="ts-reporting"></span><h2><a class="toc-backref" href="#id44" role="doc-backlink">7. Reporting a Problem</a><a class="headerlink" href="#reporting-a-problem" title="Link to this heading"></a></h2>
 <p>If your problem isn’t covered here:</p>
 <ol class="arabic">
-<li><p><strong>Enable verbose logging</strong> to see detailed information:</p>
+<li><p><strong>Enable verbose logging</strong>:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>lorenzcycletoolkit.py<span class="w"> </span>your_file.nc<span class="w"> </span>-r<span class="w"> </span>-f<span class="w"> </span>-v
 </pre></div>
 </div>
 </li>
-<li><p><strong>Check the log file</strong> in <code class="docutils literal notranslate"><span class="pre">LEC_Results/*/log.*</span></code> for detailed error messages</p></li>
-<li><p><strong>Review the documentation</strong>:</p>
-<ul class="simple">
-<li><p><a class="reference internal" href="configuration.html"><span class="doc">Configuration</span></a> - Setup requirements</p></li>
-<li><p><a class="reference internal" href="usage.html"><span class="doc">Usage</span></a> - Command-line options and data requirements</p></li>
-<li><p><a class="reference internal" href="examples_and_tutorials.html"><span class="doc">Examples and Tutorials</span></a> - Step-by-step examples</p></li>
-</ul>
-</li>
+<li><p><strong>Check the log file</strong> in <code class="docutils literal notranslate"><span class="pre">LEC_Results/*/log.*</span></code> and <code class="docutils literal notranslate"><span class="pre">run_status.json</span></code> in the same directory.</p></li>
+<li><p><strong>Review the documentation</strong>: <a class="reference internal" href="configuration.html"><span class="doc">Configuration</span></a>, <a class="reference internal" href="usage.html"><span class="doc">Usage</span></a>, <a class="reference internal" href="remote_data_acquisition.html"><span class="doc">Remote Data Acquisition Methods</span></a>,
+<a class="reference internal" href="examples_and_tutorials.html"><span class="doc">Examples and Tutorials</span></a>.</p></li>
 <li><p><strong>Seek support</strong>:</p>
 <ul class="simple">
 <li><p>GitHub Issues: <a class="reference external" href="https://github.com/daniloceano/LorenzCycleToolkit/issues">https://github.com/daniloceano/LorenzCycleToolkit/issues</a></p></li>
@@ -607,6 +763,8 @@ python<span class="w"> </span>lorenzcycletoolkit.py<span class="w"> </span>file.
 <li><p>Description of your input data (source, resolution, coverage)</p></li>
 <li><p>LorenzCycleToolkit version: check with <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">describe</span> <span class="pre">--tags</span></code></p></li>
 </ul>
+<p><strong>Never include credentials</strong> (<code class="docutils literal notranslate"><span class="pre">~/.cdsapirc</span></code> content, API keys or tokens) in a report, log excerpt or screenshot;
+remove them before sharing.</p>
 </section>
 </section>
 
@@ -614,14 +772,14 @@ python<span class="w"> </span>lorenzcycletoolkit.py<span class="w"> </span>file.
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="results.html" class="btn btn-neutral float-left" title="Results" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="file_naming_convention.html" class="btn btn-neutral float-right" title="File Naming Convention" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="math.html" class="btn btn-neutral float-left" title="Mathematics" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="contributing.html" class="btn btn-neutral float-right" title="Contributing" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, Danilo Couto de Souza.</p>
+    <p>&#169; Copyright 2024-2026, Danilo Couto de Souza.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

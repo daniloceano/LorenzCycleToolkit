@@ -4,9 +4,10 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contributing &mdash; LorenzCycleToolKit 2.0.0 documentation</title>
+  <title>Contributing &mdash; LorenzCycleToolKit 2.1.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=c3bed73a" />
 
   
   <!--[if lt IE 9]>
@@ -15,14 +16,14 @@
   
         <script src="_static/jquery.js?v=5d32c60e"></script>
         <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="_static/documentation_options.js?v=51b770b3"></script>
+        <script src="_static/documentation_options.js?v=20623aea"></script>
         <script src="_static/doctools.js?v=9a2dae69"></script>
         <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="Support and Issue Reporting" href="support.html" />
-    <link rel="prev" title="Mathematics" href="math.html" /> 
+    <link rel="prev" title="Troubleshooting and FAQ" href="troubleshooting.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -44,23 +45,31 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
-<ul class="current">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="overview.html">Overview</a></li>
 <li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="configuration.html">Configuration</a></li>
 <li class="toctree-l1"><a class="reference internal" href="usage.html">Usage</a></li>
-<li class="toctree-l1"><a class="reference internal" href="usage.html#advanced-options">Advanced Options</a></li>
-<li class="toctree-l1"><a class="reference internal" href="usage.html#automatic-era5-data-download">Automatic ERA5 Data Download</a></li>
-<li class="toctree-l1"><a class="reference internal" href="usage.html#flags">Flags</a></li>
-<li class="toctree-l1"><a class="reference internal" href="usage.html#common-issues-and-questions">Common Issues and Questions</a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples_and_tutorials.html">Examples and Tutorials</a></li>
-<li class="toctree-l1"><a class="reference internal" href="cdsapi_example.html">CDS API - Complete Example</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Data Acquisition</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="remote_data_acquisition.html">Remote Data Acquisition Methods</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Results and Scientific Background</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="results.html">Results</a></li>
-<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Troubleshooting and FAQ</a></li>
 <li class="toctree-l1"><a class="reference internal" href="file_naming_convention.html">File Naming Convention</a></li>
 <li class="toctree-l1"><a class="reference internal" href="math.html">Mathematics</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">Contributing</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Help and Project</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Troubleshooting and FAQ</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Contributing</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#branches-and-releases">Branches and releases</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="support.html">Support and Issue Reporting</a></li>
 <li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
 <li class="toctree-l1"><a class="reference internal" href="license.html">License</a></li>
@@ -95,16 +104,21 @@
 <p>We welcome contributions to improve LorenzCycleToolkit! Please follow these steps to contribute:</p>
 <ol class="arabic">
 <li><p><strong>Fork the repository</strong> and clone your fork.</p></li>
-<li><p><strong>Create a new branch</strong>:</p>
-<ul class="simple">
-<li><p>Use one of the following naming conventions:</p>
+<li><p><strong>Create a new branch</strong> from the latest <code class="docutils literal notranslate"><span class="pre">develop</span></code> branch of this repository (a <code class="docutils literal notranslate"><span class="pre">hotfix/</span></code> branch starts from <code class="docutils literal notranslate"><span class="pre">main</span></code>):</p>
 <ul>
+<li><p>Use one of the following naming conventions:</p>
+<ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">feature/your-feature-name</span></code> for new features</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">bugfix/your-bug-name</span></code> for bug fixes</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">hotfix/your-hotfix-name</span></code> for urgent fixes</p></li>
 </ul>
 </li>
-<li><p>Example: <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">checkout</span> <span class="pre">-b</span> <span class="pre">feature/new-visualization</span></code></p></li>
+<li><p>Example, with the remote <code class="docutils literal notranslate"><span class="pre">upstream</span></code> pointing to <code class="docutils literal notranslate"><span class="pre">daniloceano/LorenzCycleToolkit</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>fetch<span class="w"> </span>upstream
+git<span class="w"> </span>checkout<span class="w"> </span>-b<span class="w"> </span>feature/new-visualization<span class="w"> </span>upstream/develop
+</pre></div>
+</div>
+</li>
 </ul>
 </li>
 <li><p><strong>Make your changes</strong> following the project’s coding standards.</p></li>
@@ -128,28 +142,36 @@ flake8
 <div><p>git push origin feature/new-visualization</p>
 </div></blockquote>
 </li>
-<li><p><strong>Create a pull request</strong>: Submit your PR through GitHub, following our PR template and referencing any related issues.</p></li>
+<li><p><strong>Create a pull request</strong> against the <code class="docutils literal notranslate"><span class="pre">develop</span></code> branch (a <code class="docutils literal notranslate"><span class="pre">hotfix/</span></code> pull request targets <code class="docutils literal notranslate"><span class="pre">main</span></code>): Submit your PR through GitHub, following our PR template and referencing any related issues.</p></li>
 </ol>
 <p>Before submitting your pull request, please ensure:</p>
 <ul class="simple">
 <li><p>Your code passes all tests and follows the coding standards.</p></li>
 <li><p>You have added or updated documentation if necessary.</p></li>
+<li><p>Your branch contains the latest commits of its base branch.</p></li>
 </ul>
+<section id="branches-and-releases">
+<h2>Branches and releases<a class="headerlink" href="#branches-and-releases" title="Link to this heading"></a></h2>
+<p>Pull requests are merged into <code class="docutils literal notranslate"><span class="pre">develop</span></code>. The maintainers promote <code class="docutils literal notranslate"><span class="pre">develop</span></code> to <code class="docutils literal notranslate"><span class="pre">main</span></code> by a separate pull request when a
+set of changes is ready, and an urgent fix merged into <code class="docutils literal notranslate"><span class="pre">main</span></code> is then merged into <code class="docutils literal notranslate"><span class="pre">develop</span></code>. Tags are created on <code class="docutils literal notranslate"><span class="pre">main</span></code>,
+and publishing to PyPI, TestPyPI or GitHub Pages is a separate, manual step. The full policy is in
+<a class="reference external" href="https://github.com/daniloceano/LorenzCycleToolkit/blob/develop/docs/development_workflow.md">docs/development_workflow.md</a>.</p>
 <p>Thank you for contributing!</p>
+</section>
 </section>
 
 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="math.html" class="btn btn-neutral float-left" title="Mathematics" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="troubleshooting.html" class="btn btn-neutral float-left" title="Troubleshooting and FAQ" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="support.html" class="btn btn-neutral float-right" title="Support and Issue Reporting" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, Danilo Couto de Souza.</p>
+    <p>&#169; Copyright 2024-2026, Danilo Couto de Souza.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

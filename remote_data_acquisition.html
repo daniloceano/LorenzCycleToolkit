@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Remote Data Acquisition Methods &mdash; LorenzCycleToolKit 2.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=c3bed73a" />
+
+  
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="_static/jquery.js?v=5d32c60e"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="_static/documentation_options.js?v=20623aea"></script>
+        <script src="_static/doctools.js?v=9a2dae69"></script>
+        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Results" href="results.html" />
+    <link rel="prev" title="Examples and Tutorials" href="examples_and_tutorials.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            LorenzCycleToolKit
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="configuration.html">Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="usage.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples_and_tutorials.html">Examples and Tutorials</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Data Acquisition</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Remote Data Acquisition Methods</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#quick-choice">1. Quick choice</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#pros-and-cons-at-a-glance">Pros and cons at a glance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#the-seven-routes-at-a-glance">The seven routes at a glance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#dates-and-time-steps">Dates and time steps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#choosing-by-purpose">Choosing by purpose</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#the-routes">2. The routes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#common-to-all-routes">2.0 Common to all routes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#cds-api-cdsapi">2.1 CDS API (<code class="docutils literal notranslate"><span class="pre">--cdsapi</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#wekeo-wekeo">2.2 WEkEO (<code class="docutils literal notranslate"><span class="pre">--wekeo</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ncar-gdex-routes-ncar">NCAR GDEX routes (<code class="docutils literal notranslate"><span class="pre">--ncar</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ncar-gdex-kerchunk-ncar-default-method">2.3 NCAR GDEX kerchunk (<code class="docutils literal notranslate"><span class="pre">--ncar</span></code>, default method)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ncar-gdex-get-a-subset-ncar-ncar-method-subset">2.4 NCAR GDEX Get a Subset (<code class="docutils literal notranslate"><span class="pre">--ncar</span> <span class="pre">--ncar-method</span> <span class="pre">subset</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ncar-gdex-ncss-ncar-ncar-method-ncss">2.5 NCAR GDEX NCSS (<code class="docutils literal notranslate"><span class="pre">--ncar</span> <span class="pre">--ncar-method</span> <span class="pre">ncss</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#cds-arco-zarr-arco">2.6 CDS ARCO Zarr (<code class="docutils literal notranslate"><span class="pre">--arco</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#destine-earth-data-hub-destine">2.7 DestinE Earth Data Hub (<code class="docutils literal notranslate"><span class="pre">--destine</span></code>)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#differences-in-the-data">3. Differences in the data</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#three-groups-of-products">3.1 Three groups of products</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vertical-levels-what-changes-in-the-cycle">3.2 Vertical levels: what changes in the cycle</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#ten-case-measurement-2026-11-27">Ten-case measurement (2026-11-27)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#earlier-experiment-one-case-also-with-the-destine-grid-2026-11-02">Earlier experiment: one case, also with the DestinE grid (2026-11-02)</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#earlier-comparison-ncar-and-cds-with-37-levels">3.3 Earlier comparison: NCAR and CDS with 37 levels</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#about-the-measurements">4. About the measurements</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#what-the-numbers-can-and-cannot-tell-you">4.1 What the numbers can and cannot tell you</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#benchmark-of-2026-11-seven-routes">4.2 Benchmark of 2026-11 (seven routes)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#full-tests-with-the-main-command-2026-11-23-and-24">4.3 Full tests with the main command (2026-11-23 and 24)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#earlier-tests-of-the-ncar-methods-d-bench-2026-10-31">4.4 Earlier tests of the NCAR methods (D-Bench, 2026-10-31)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#known-limitations">5. Known limitations</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Results and Scientific Background</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="results.html">Results</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_naming_convention.html">File Naming Convention</a></li>
+<li class="toctree-l1"><a class="reference internal" href="math.html">Mathematics</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Help and Project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Troubleshooting and FAQ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="support.html">Support and Issue Reporting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">License</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">LorenzCycleToolKit</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Remote Data Acquisition Methods</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/remote_data_acquisition.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="remote-data-acquisition-methods">
+<span id="remote-data-acquisition"></span><h1>Remote Data Acquisition Methods<a class="headerlink" href="#remote-data-acquisition-methods" title="Link to this heading"></a></h1>
+<style>
+.wy-table-responsive table td, .wy-table-responsive table th { white-space: normal; }
+.rda-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin: 1em 0 1.5em; }
+.rda-card { border: 1px solid #d0d7de; border-radius: 6px; padding: 10px 14px; background: #fafbfc; }
+.rda-card > p:first-child { font-size: 1.05em; margin-bottom: 6px; border-bottom: 1px solid #e1e4e8; padding-bottom: 4px; }
+.rda-card ul { margin: 0 0 6px 0 !important; }
+.rda-card li { list-style: none !important; margin-left: 0 !important; padding-left: 1.4em; text-indent: -1.4em; }
+.rda-pros li::before { content: "\2714\FE0E\00a0\00a0"; color: #1a7f37; font-weight: bold; }
+.rda-cons li::before { content: "\2716\FE0E\00a0\00a0"; color: #cf222e; font-weight: bold; }
+.rda-card li > p { display: inline; margin: 0 !important; }
+.rda-card li { margin-bottom: 4px !important; line-height: 1.4; }
+.rda-card .rda-pros, .rda-card .rda-cons { margin-bottom: 4px; }
+.rda-card-status { font-size: 0.85em; color: #57606a; margin-bottom: 6px !important; }
+.rda-card-more { font-size: 0.85em; margin: 4px 0 0 0 !important; }
+</style><p>The toolkit always computes the energetics from <strong>one NetCDF file</strong> of pressure-level fields. You can prepare that
+file yourself (the main route: give its name as <code class="docutils literal notranslate"><span class="pre">infile</span></code>), or let the toolkit download it from one of <strong>seven
+ERA5 routes</strong> before the run. This page tells you, for each route, how to use it, what it needs (account, token,
+package), what time and volume to expect, how its data differ from those of the Copernicus Climate Data Store (CDS),
+and its limitations and best uses.</p>
+<p>All routes deliver the same reanalysis, ERA5. They differ in the pressure levels and time step of the product, in
+how the values are stored, and in how the data travel. This page shows those differences; it does <strong>not</strong> name one
+source as the correct one. The CDS is used as the reference of the comparisons only by convention.</p>
+<nav class="contents local" id="on-this-page">
+<p class="topic-title">On this page</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#quick-choice" id="id8">1. Quick choice</a></p>
+<ul>
+<li><p><a class="reference internal" href="#pros-and-cons-at-a-glance" id="id9">Pros and cons at a glance</a></p></li>
+<li><p><a class="reference internal" href="#the-seven-routes-at-a-glance" id="id10">The seven routes at a glance</a></p></li>
+<li><p><a class="reference internal" href="#dates-and-time-steps" id="id11">Dates and time steps</a></p></li>
+<li><p><a class="reference internal" href="#choosing-by-purpose" id="id12">Choosing by purpose</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#the-routes" id="id13">2. The routes</a></p>
+<ul>
+<li><p><a class="reference internal" href="#common-to-all-routes" id="id14">2.0 Common to all routes</a></p></li>
+<li><p><a class="reference internal" href="#cds-api-cdsapi" id="id15">2.1 CDS API (<code class="docutils literal notranslate"><span class="pre">--cdsapi</span></code>)</a></p></li>
+<li><p><a class="reference internal" href="#wekeo-wekeo" id="id16">2.2 WEkEO (<code class="docutils literal notranslate"><span class="pre">--wekeo</span></code>)</a></p></li>
+<li><p><a class="reference internal" href="#ncar-gdex-routes-ncar" id="id17">NCAR GDEX routes (<code class="docutils literal notranslate"><span class="pre">--ncar</span></code>)</a></p></li>
+<li><p><a class="reference internal" href="#ncar-gdex-kerchunk-ncar-default-method" id="id18">2.3 NCAR GDEX kerchunk (<code class="docutils literal notranslate"><span class="pre">--ncar</span></code>, default method)</a></p></li>
+<li><p><a class="reference internal" href="#ncar-gdex-get-a-subset-ncar-ncar-method-subset" id="id19">2.4 NCAR GDEX Get a Subset (<code class="docutils literal notranslate"><span class="pre">--ncar</span> <span class="pre">--ncar-method</span> <span class="pre">subset</span></code>)</a></p></li>
+<li><p><a class="reference internal" href="#ncar-gdex-ncss-ncar-ncar-method-ncss" id="id20">2.5 NCAR GDEX NCSS (<code class="docutils literal notranslate"><span class="pre">--ncar</span> <span class="pre">--ncar-method</span> <span class="pre">ncss</span></code>)</a></p></li>
+<li><p><a class="reference internal" href="#cds-arco-zarr-arco" id="id21">2.6 CDS ARCO Zarr (<code class="docutils literal notranslate"><span class="pre">--arco</span></code>)</a></p></li>
+<li><p><a class="reference internal" href="#destine-earth-data-hub-destine" id="id22">2.7 DestinE Earth Data Hub (<code class="docutils literal notranslate"><span class="pre">--destine</span></code>)</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#differences-in-the-data" id="id23">3. Differences in the data</a></p>
+<ul>
+<li><p><a class="reference internal" href="#three-groups-of-products" id="id24">3.1 Three groups of products</a></p></li>
+<li><p><a class="reference internal" href="#vertical-levels-what-changes-in-the-cycle" id="id25">3.2 Vertical levels: what changes in the cycle</a></p></li>
+<li><p><a class="reference internal" href="#earlier-comparison-ncar-and-cds-with-37-levels" id="id26">3.3 Earlier comparison: NCAR and CDS with 37 levels</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#about-the-measurements" id="id27">4. About the measurements</a></p>
+<ul>
+<li><p><a class="reference internal" href="#what-the-numbers-can-and-cannot-tell-you" id="id28">4.1 What the numbers can and cannot tell you</a></p></li>
+<li><p><a class="reference internal" href="#benchmark-of-2026-11-seven-routes" id="id29">4.2 Benchmark of 2026-11 (seven routes)</a></p></li>
+<li><p><a class="reference internal" href="#full-tests-with-the-main-command-2026-11-23-and-24" id="id30">4.3 Full tests with the main command (2026-11-23 and 24)</a></p></li>
+<li><p><a class="reference internal" href="#earlier-tests-of-the-ncar-methods-d-bench-2026-10-31" id="id31">4.4 Earlier tests of the NCAR methods (D-Bench, 2026-10-31)</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#known-limitations" id="id32">5. Known limitations</a></p></li>
+</ul>
+</nav>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>How to read the numbers.</strong> Every time and volume on this page is <strong>what we observed</strong> in a stated test, on
+stated dates, from one processing server in Brazil, for South Atlantic cyclone cases of 1979–1980. Queues,
+network and service load change from day to day. Read the numbers as observations, not as promises; see
+<a class="reference internal" href="#rda-comparison"><span class="std std-ref">4. About the measurements</span></a>.</p>
+</div>
+<section id="quick-choice">
+<span id="rda-quick-choice"></span><h2><a class="toc-backref" href="#id8" role="doc-backlink">1. Quick choice</a><a class="headerlink" href="#quick-choice" title="Link to this heading"></a></h2>
+<section id="pros-and-cons-at-a-glance">
+<span id="rda-pros-cons"></span><h3><a class="toc-backref" href="#id9" role="doc-backlink">Pros and cons at a glance</a><a class="headerlink" href="#pros-and-cons-at-a-glance" title="Link to this heading"></a></h3>
+<p>A short summary of each route. The details are further down: one section per route in <a class="reference internal" href="#rda-methods"><span class="std std-ref">2. The routes</span></a>, the
+data differences in <a class="reference internal" href="#rda-science"><span class="std std-ref">3. Differences in the data</span></a> and the numbers with their caveats in <a class="reference internal" href="#rda-comparison"><span class="std std-ref">4. About the measurements</span></a>.</p>
+<div class="rda-cards docutils container">
+<div class="rda-card docutils container">
+<p><a class="reference internal" href="#rda-cdsapi"><span class="std std-ref">CDS API</span></a> — <code class="docutils literal notranslate"><span class="pre">--cdsapi</span></code></p>
+<div class="rda-card-status docutils container">
+<p>Status: official</p>
+</div>
+<div class="rda-pros docutils container">
+<ul class="simple">
+<li><p>the source most ERA5 analyses cite; reference of the comparisons on this page</p></li>
+<li><p>37 levels, hourly; the most recent data (about 5 days behind real time)</p></li>
+<li><p>area cut on the server: small transfer (0.09 GB per case in the benchmark)</p></li>
+</ul>
+</div>
+<div class="rda-cons docutils container">
+<ul class="simple">
+<li><p>queue: a new request waited 2.7 h (median) in the benchmark</p></li>
+<li><p>needs a CDS account and API key</p></li>
+</ul>
+</div>
+<div class="rda-card-more docutils container">
+<p><a class="reference internal" href="#rda-cdsapi"><span class="std std-ref">Details →</span></a></p>
+</div>
+</div>
+<div class="rda-card docutils container">
+<p><a class="reference internal" href="#rda-wekeo"><span class="std std-ref">WEkEO</span></a> — <code class="docutils literal notranslate"><span class="pre">--wekeo</span></code></p>
+<div class="rda-card-status docutils container">
+<p>Status: integrated; tested on one case</p>
+</div>
+<div class="rda-pros docutils container">
+<ul class="simple">
+<li><p>delivered files identical to the CDS for identical requests</p></li>
+<li><p>its own queue, separate from the CDS one; 37 levels, hourly</p></li>
+<li><p>area cut on the server: small transfer (0.11 GB per case)</p></li>
+</ul>
+</div>
+<div class="rda-cons docutils container">
+<ul class="simple">
+<li><p>needs a WEkEO account and the extra <code class="docutils literal notranslate"><span class="pre">[wekeo]</span></code></p></li>
+<li><p>tested on one case only; its latest date was not checked</p></li>
+<li><p>an order can end in an unknown state (see <a class="reference internal" href="troubleshooting.html"><span class="doc">Troubleshooting and FAQ</span></a>)</p></li>
+</ul>
+</div>
+<div class="rda-card-more docutils container">
+<p><a class="reference internal" href="#rda-wekeo"><span class="std std-ref">Details →</span></a></p>
+</div>
+</div>
+<div class="rda-card docutils container">
+<p><a class="reference internal" href="#rda-kerchunk"><span class="std std-ref">kerchunk (NCAR)</span></a> — <code class="docutils literal notranslate"><span class="pre">--ncar</span></code></p>
+<div class="rda-card-status docutils container">
+<p>Status: official; default of <code class="docutils literal notranslate"><span class="pre">--ncar</span></code></p>
+</div>
+<div class="rda-pros docutils container">
+<ul class="simple">
+<li><p>no account, no token, no queue</p></li>
+<li><p>37 levels, hourly; differs from the CDS by rounding only</p></li>
+</ul>
+</div>
+<div class="rda-cons docutils container">
+<ul class="simple">
+<li><p>transfers much more than it keeps (7.5 GB per case in the benchmark)</p></li>
+<li><p>GDEX copy is months behind the CDS</p></li>
+<li><p>slower than the other routes without a queue (16 min per case)</p></li>
+</ul>
+</div>
+<div class="rda-card-more docutils container">
+<p><a class="reference internal" href="#rda-kerchunk"><span class="std std-ref">Details →</span></a></p>
+</div>
+</div>
+<div class="rda-card docutils container">
+<p><a class="reference internal" href="#rda-subset"><span class="std std-ref">Get a Subset (NCAR)</span></a> — <code class="docutils literal notranslate"><span class="pre">--ncar</span> <span class="pre">--ncar-method</span> <span class="pre">subset</span></code></p>
+<div class="rda-card-status docutils container">
+<p>Status: official</p>
+</div>
+<div class="rda-pros docutils container">
+<ul class="simple">
+<li><p>area cut on the server (1.1 GB per case)</p></li>
+<li><p>37 levels, hourly; differs from the CDS by rounding only</p></li>
+</ul>
+</div>
+<div class="rda-cons docutils container">
+<ul class="simple">
+<li><p>needs a UCAR/GDEX account and API token</p></li>
+<li><p>waiting for a free request slot took up to 6–8 h</p></li>
+<li><p>GDEX copy is months behind the CDS</p></li>
+</ul>
+</div>
+<div class="rda-card-more docutils container">
+<p><a class="reference internal" href="#rda-subset"><span class="std std-ref">Details →</span></a></p>
+</div>
+</div>
+<div class="rda-card docutils container">
+<p><a class="reference internal" href="#rda-ncss"><span class="std std-ref">NCSS (NCAR)</span></a> — <code class="docutils literal notranslate"><span class="pre">--ncar</span> <span class="pre">--ncar-method</span> <span class="pre">ncss</span></code></p>
+<div class="rda-card-status docutils container">
+<p>Status: experimental</p>
+</div>
+<div class="rda-pros docutils container">
+<ul class="simple">
+<li><p>no account</p></li>
+</ul>
+</div>
+<div class="rda-cons docutils container">
+<ul class="simple">
+<li><p>no success in the benchmark (0 of 16 requests)</p></li>
+<li><p>none of its uses is recommended now</p></li>
+</ul>
+</div>
+<div class="rda-card-more docutils container">
+<p><a class="reference internal" href="#rda-ncss"><span class="std std-ref">Details →</span></a></p>
+</div>
+</div>
+<div class="rda-card docutils container">
+<p><a class="reference internal" href="#rda-arco"><span class="std std-ref">ARCO (CDS Zarr)</span></a> — <code class="docutils literal notranslate"><span class="pre">--arco</span></code></p>
+<div class="rda-card-status docutils container">
+<p>Status: integrated; tested on one case</p>
+</div>
+<div class="rda-pros docutils container">
+<ul class="simple">
+<li><p>no queue; fast in the benchmark (6.8 min per case)</p></li>
+<li><p>recent data (about 5 days behind real time)</p></li>
+<li><p>differs from the CDS by rounding only on its levels</p></li>
+</ul>
+</div>
+<div class="rda-cons docutils container">
+<ul class="simple">
+<li><p>only <strong>13 levels</strong> and a <strong>6-hourly</strong> step</p></li>
+<li><p>reads whole stored chunks (2.5 GB per case)</p></li>
+<li><p>needs a CDS API key and the extra <code class="docutils literal notranslate"><span class="pre">[arco]</span></code>; tested on one case</p></li>
+</ul>
+</div>
+<div class="rda-card-more docutils container">
+<p><a class="reference internal" href="#rda-arco"><span class="std std-ref">Details →</span></a></p>
+</div>
+</div>
+<div class="rda-card docutils container">
+<p><a class="reference internal" href="#rda-destine"><span class="std std-ref">DestinE (Earth Data Hub)</span></a> — <code class="docutils literal notranslate"><span class="pre">--destine</span></code></p>
+<div class="rda-card-status docutils container">
+<p>Status: integrated; tested on one case</p>
+</div>
+<div class="rda-pros docutils container">
+<ul class="simple">
+<li><p>7.8 min per case in the benchmark</p></li>
+<li><p>hourly data on 19 levels</p></li>
+</ul>
+</div>
+<div class="rda-cons docutils container">
+<ul class="simple">
+<li><p><strong>reduced precision:</strong> 18 of 240 cycle terms differed from the CDS by 1 % to 2.7 %</p></li>
+<li><p>large chunks (60 days × 15° × 15°): a short case transfers many times the values it keeps</p></li>
+<li><p>one request per chunk (about 5,700 for the test case) against a monthly quota of 500,000 per account</p></li>
+<li><p>needs a DestinE account, API key and the extra <code class="docutils literal notranslate"><span class="pre">[destine]</span></code></p></li>
+</ul>
+</div>
+<div class="rda-card-more docutils container">
+<p><a class="reference internal" href="#rda-destine"><span class="std std-ref">Details →</span></a></p>
+</div>
+</div>
+</div>
+</section>
+<section id="the-seven-routes-at-a-glance">
+<span id="rda-methods-overview"></span><h3><a class="toc-backref" href="#id10" role="doc-backlink">The seven routes at a glance</a><a class="headerlink" href="#the-seven-routes-at-a-glance" title="Link to this heading"></a></h3>
+<p>All routes take the area and the hours from the track file (see <a class="reference internal" href="#rda-requirements"><span class="std std-ref">2.0 Common to all routes</span></a>) and write a file that the
+toolkit reads with the same namelist rules.</p>
+<table class="docutils align-default" id="id1">
+<caption><span class="caption-text">Access, product and status</span><a class="headerlink" href="#id1" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 17.0%" />
+<col style="width: 20.0%" />
+<col style="width: 25.0%" />
+<col style="width: 16.0%" />
+<col style="width: 22.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Route</p></th>
+<th class="head"><p>Option</p></th>
+<th class="head"><p>Account / token / package</p></th>
+<th class="head"><p>Levels / step</p></th>
+<th class="head"><p>Status</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="#rda-cdsapi"><span class="std std-ref">CDS API</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--cdsapi</span></code></p></td>
+<td><p>CDS account and API key; no extra package</p></td>
+<td><p>37 / 1 h</p></td>
+<td><p>official</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#rda-wekeo"><span class="std std-ref">WEkEO</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--wekeo</span></code></p></td>
+<td><p>WEkEO account; extra <code class="docutils literal notranslate"><span class="pre">[wekeo]</span></code></p></td>
+<td><p>37 / 1 h</p></td>
+<td><p>integrated; tested on one case</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#rda-kerchunk"><span class="std std-ref">kerchunk</span></a> (NCAR)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--ncar</span></code> (default method)</p></td>
+<td><p>none</p></td>
+<td><p>37 / 1 h</p></td>
+<td><p>official; default of <code class="docutils literal notranslate"><span class="pre">--ncar</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#rda-subset"><span class="std std-ref">Get a Subset</span></a> (NCAR)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--ncar</span> <span class="pre">--ncar-method</span> <span class="pre">subset</span></code></p></td>
+<td><p>UCAR/GDEX account and API token</p></td>
+<td><p>37 / 1 h</p></td>
+<td><p>official</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#rda-ncss"><span class="std std-ref">NCSS</span></a> (NCAR)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--ncar</span> <span class="pre">--ncar-method</span> <span class="pre">ncss</span></code></p></td>
+<td><p>none</p></td>
+<td><p>37 / 1 h</p></td>
+<td><p><strong>experimental</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#rda-arco"><span class="std std-ref">ARCO</span></a> (CDS Zarr)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--arco</span></code></p></td>
+<td><p>CDS API key; extra <code class="docutils literal notranslate"><span class="pre">[arco]</span></code></p></td>
+<td><p><strong>13</strong> / <strong>6 h</strong></p></td>
+<td><p>integrated; tested on one case</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#rda-destine"><span class="std std-ref">DestinE</span></a> (Earth Data Hub)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--destine</span></code></p></td>
+<td><p>DestinE account and API key; extra <code class="docutils literal notranslate"><span class="pre">[destine]</span></code></p></td>
+<td><p><strong>19</strong> / 1 h</p></td>
+<td><p>integrated; tested on one case</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default" id="id2">
+<caption><span class="caption-text">What we observed (details and caveats in <a class="reference internal" href="#rda-comparison"><span class="std std-ref">4. About the measurements</span></a>)</span><a class="headerlink" href="#id2" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 15.0%" />
+<col style="width: 24.0%" />
+<col style="width: 18.0%" />
+<col style="width: 21.0%" />
+<col style="width: 22.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Route</p></th>
+<th class="head"><p>Time per case, 2026-11 benchmark (median)</p></th>
+<th class="head"><p>Received per case, benchmark (median)</p></th>
+<th class="head"><p>One full test with the main command, 2026-11</p></th>
+<th class="head"><p>Difference from the CDS data</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>CDS API</p></td>
+<td><p>2.7 h for a new request (queue); 30 s when the same request was repeated</p></td>
+<td><p>0.09 GB</p></td>
+<td><p>not made</p></td>
+<td><p>reference by convention</p></td>
+</tr>
+<tr class="row-odd"><td><p>WEkEO</p></td>
+<td><p>1.2 min (possibly served from a cache)</p></td>
+<td><p>0.11 GB</p></td>
+<td><p>≈ 24 min (17 min of queue), 1.60 GiB</p></td>
+<td><p>identical for an identical request; rounding only otherwise</p></td>
+</tr>
+<tr class="row-even"><td><p>kerchunk</p></td>
+<td><p>16 min</p></td>
+<td><p>7.5 GB</p></td>
+<td><p>31 min of acquisition, 9.85 GiB</p></td>
+<td><p>rounding only (≤ 0.043 % in the cycle)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Get a Subset</p></td>
+<td><p>6.6 min, <strong>plus</strong> waits for a free request slot (up to 6–8 h)</p></td>
+<td><p>1.1 GB</p></td>
+<td><p>not made</p></td>
+<td><p>rounding only (≤ 0.043 % in the cycle)</p></td>
+</tr>
+<tr class="row-even"><td><p>NCSS</p></td>
+<td><p>no success (0 of 16)</p></td>
+<td><p>—</p></td>
+<td><p>not made</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p>ARCO</p></td>
+<td><p>6.8 min</p></td>
+<td><p>2.5 GB</p></td>
+<td><p>13 min 46 s, 4.60 GiB</p></td>
+<td><p>rounding only on the 13 levels; fewer levels</p></td>
+</tr>
+<tr class="row-even"><td><p>DestinE</p></td>
+<td><p>7.8 min</p></td>
+<td><p>3.1 GB</p></td>
+<td><p>17 min 46 s, 1,528 requests, 8.79 GiB</p></td>
+<td><p><strong>reduced precision:</strong> 18 of 240 terms of the cycle differed by 1 % to 2.7 %</p></td>
+</tr>
+</tbody>
+</table>
+<p><em>Benchmark</em> (2026-11-10 to 2026-11-18): ten cyclone cases of 1979–1980, area = track + 5°, 13 levels (1000–50 hPa),
+6-hourly, three repetitions per case; the median is per case. These requests are smaller than those of the main
+command. <em>Full test</em>: one case (<code class="docutils literal notranslate"><span class="pre">19790205</span></code>) with the main command, area = track + 15° (225 × 633 points), 34
+six-hourly times and all the levels of the product; one run per route.</p>
+</section>
+<section id="dates-and-time-steps">
+<span id="rda-temporal"></span><h3><a class="toc-backref" href="#id11" role="doc-backlink">Dates and time steps</a><a class="headerlink" href="#dates-and-time-steps" title="Link to this heading"></a></h3>
+<p>All products start in 1940. They differ in how recent their data are and in their time step:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 18.0%" />
+<col style="width: 42.0%" />
+<col style="width: 18.0%" />
+<col style="width: 22.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Route</p></th>
+<th class="head"><p>Latest data (when checked)</p></th>
+<th class="head"><p>Stored step</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">--time-resolution</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>CDS API, WEkEO</p></td>
+<td><p>CDS: about 5 days behind real time, updated daily (checked 2026-11-02); WEkEO serves the same CDS dataset
+(its latest date was not checked)</p></td>
+<td><p>1 h</p></td>
+<td><p>any whole number of hours (default 3)</p></td>
+</tr>
+<tr class="row-odd"><td><p>kerchunk, Get a Subset, NCSS</p></td>
+<td><p>GDEX copy, months behind the CDS: 2026-07-31 when checked on 2026-10-26; updated monthly</p></td>
+<td><p>1 h</p></td>
+<td><p>any whole number of hours</p></td>
+</tr>
+<tr class="row-even"><td><p>ARCO</p></td>
+<td><p>about 5 days behind real time: 2026-11-18 18 UTC when read on 2026-11-24</p></td>
+<td><p>6 h (00, 06, 12, 18 UTC)</p></td>
+<td><p>6, 12, 18 or 24 only; anything else is refused before any read</p></td>
+</tr>
+<tr class="row-odd"><td><p>DestinE</p></td>
+<td><p>v3 store (default): updated monthly, 2026-11-15 23 UTC when read on 2026-11-25; the older v2 store
+(<code class="docutils literal notranslate"><span class="pre">--destine-store</span> <span class="pre">v2</span></code>) is no longer updated since 2026-07-06. Later dates are refused before any read</p></td>
+<td><p>1 h</p></td>
+<td><p>any whole number of hours</p></td>
+</tr>
+</tbody>
+</table>
+<p>End dates move with each update: check the source before choosing a route for a recent case
+(<a class="reference external" href="https://cds.climate.copernicus.eu/datasets/reanalysis-era5-pressure-levels">CDS ERA5 pressure levels</a>,
+<a class="reference external" href="https://confluence.ecmwf.int/pages/viewpage.action?pageId=639215289">ECMWF ERA5 ARCO documentation</a>,
+<a class="reference external" href="https://gdex.k8s.ucar.edu/datasets/d633000/">NCAR GDEX d633000</a>,
+<a class="reference external" href="https://earthdatahub.destine.eu/collections/era5/datasets/era5-pressure-levels">DestinE ERA5 pressure levels</a>).</p>
+</section>
+<section id="choosing-by-purpose">
+<span id="rda-conclusions"></span><h3><a class="toc-backref" href="#id12" role="doc-backlink">Choosing by purpose</a><a class="headerlink" href="#choosing-by-purpose" title="Link to this heading"></a></h3>
+<p>These are criteria, not a ranking.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 38.0%" />
+<col style="width: 62.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>If …</p></th>
+<th class="head"><p>consider …</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>you have no account, or cannot keep a personal token</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--ncar</span></code> (kerchunk, the default method): no account; it transfers much more than it keeps.</p></td>
+</tr>
+<tr class="row-odd"><td><p>the case is recent (after the GDEX copy)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--cdsapi</span></code> or <code class="docutils literal notranslate"><span class="pre">--wekeo</span></code>; <code class="docutils literal notranslate"><span class="pre">--arco</span></code> if 13 levels and 6 h are acceptable; <code class="docutils literal notranslate"><span class="pre">--destine</span></code> up to its last
+monthly update.</p></td>
+</tr>
+<tr class="row-even"><td><p>you want the data that most ERA5 analyses cite, or must reproduce an earlier CDS run</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--cdsapi</span></code>; <code class="docutils literal notranslate"><span class="pre">--wekeo</span></code> delivered identical files for identical requests.</p></td>
+</tr>
+<tr class="row-odd"><td><p>the CDS queue is too long for you</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--wekeo</span></code> (its own queue), or the routes without a queue: <code class="docutils literal notranslate"><span class="pre">--ncar</span></code> (kerchunk) and <code class="docutils literal notranslate"><span class="pre">--arco</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p>transfer volume is limited</p></td>
+<td><p>routes that cut the area on the server: <code class="docutils literal notranslate"><span class="pre">--cdsapi</span></code>, <code class="docutils literal notranslate"><span class="pre">--wekeo</span></code>, Get a Subset. kerchunk, ARCO and DestinE
+read whole stored chunks.</p></td>
+</tr>
+<tr class="row-odd"><td><p>the analysis needs hourly or 3-hourly fields</p></td>
+<td><p>any route except <code class="docutils literal notranslate"><span class="pre">--arco</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p>you need the 37 levels (vertical structure, budgets, comparison with published magnitudes)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--cdsapi</span></code>, <code class="docutils literal notranslate"><span class="pre">--wekeo</span></code> or <code class="docutils literal notranslate"><span class="pre">--ncar</span></code>; not <code class="docutils literal notranslate"><span class="pre">--arco</span></code> (13 levels) or <code class="docutils literal notranslate"><span class="pre">--destine</span></code> (19 levels).</p></td>
+</tr>
+<tr class="row-odd"><td><p>the study depends on boundary, generation or residual terms</p></td>
+<td><p>avoid <code class="docutils literal notranslate"><span class="pre">--destine</span></code>: its reduced precision moved some of those terms by more than 1 % (see
+<a class="reference internal" href="#rda-destine-warning"><span class="std std-ref">the DestinE warning</span></a>).</p></td>
+</tr>
+<tr class="row-even"><td><p>results must be compared across cases or with another study</p></td>
+<td><p>one route, one level set and one numeric precision for all cases; report them.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="the-routes">
+<span id="rda-methods"></span><h2><a class="toc-backref" href="#id13" role="doc-backlink">2. The routes</a><a class="headerlink" href="#the-routes" title="Link to this heading"></a></h2>
+<section id="common-to-all-routes">
+<span id="rda-requirements"></span><h3><a class="toc-backref" href="#id14" role="doc-backlink">2.0 Common to all routes</a><a class="headerlink" href="#common-to-all-routes" title="Link to this heading"></a></h3>
+<p><strong>What the toolkit reads.</strong> One NetCDF file on a regular latitude–longitude grid with pressure levels and five
+fields:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 25.0%" />
+<col style="width: 45.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>ERA5 short name</p></th>
+<th class="head"><p>Units expected by the ERA5 namelist</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Air temperature</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">t</span></code></p></td>
+<td><p>K</p></td>
+</tr>
+<tr class="row-odd"><td><p>Geopotential</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">z</span></code></p></td>
+<td><p>m<sup>2</sup> s<sup>-2</sup> (geopotential height in m is accepted when the namelist says so)</p></td>
+</tr>
+<tr class="row-even"><td><p>Vertical velocity (omega)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">w</span></code></p></td>
+<td><p>Pa s<sup>-1</sup></p></td>
+</tr>
+<tr class="row-odd"><td><p>Zonal wind</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">u</span></code></p></td>
+<td><p>m s<sup>-1</sup></p></td>
+</tr>
+<tr class="row-even"><td><p>Meridional wind</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v</span></code></p></td>
+<td><p>m s<sup>-1</sup></p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Namelist.</strong> <code class="docutils literal notranslate"><span class="pre">--cdsapi</span></code>, <code class="docutils literal notranslate"><span class="pre">--wekeo</span></code>, <code class="docutils literal notranslate"><span class="pre">--arco</span></code> and <code class="docutils literal notranslate"><span class="pre">--destine</span></code> write the file with the names of the preset
+<code class="docutils literal notranslate"><span class="pre">inputs/namelist_ERA5-cdsapi</span></code> and use that preset both to prepare the data and to compute the cycle; you do not
+need to create <code class="docutils literal notranslate"><span class="pre">inputs/namelist</span></code>. <code class="docutils literal notranslate"><span class="pre">--ncar</span></code> writes its file with the names of <code class="docutils literal notranslate"><span class="pre">inputs/namelist</span></code> (or
+<code class="docutils literal notranslate"><span class="pre">inputs/namelist.default</span></code>, identical to the ERA5 preset) and reads it again. See <a class="reference internal" href="configuration.html"><span class="doc">Configuration</span></a>.</p>
+<p><strong>What a request contains.</strong> Every route derives the same request from the track:</p>
+<ul class="simple">
+<li><p>the extent of the track with a <strong>15° buffer</strong>, rounded outwards to whole degrees, on the 0.25° ERA5 grid;</p></li>
+<li><p>the hours of the track on the grid of <code class="docutils literal notranslate"><span class="pre">--time-resolution</span></code> (default 3 h): from the first track time, every step,
+up to the last step that does not pass the last track time;</p></li>
+<li><p>the levels of the product: 37 (1000–1 hPa) for the CDS, WEkEO and the NCAR methods, 13 for ARCO, 19 for DestinE.</p></li>
+</ul>
+<p>The track defines the area and hours also in fixed mode (<code class="docutils literal notranslate"><span class="pre">-f</span></code>). In float32, the values a case needs weigh</p>
+<div class="math notranslate nohighlight">
+\[V = 5 \times n_\mathrm{levels} \times n_\mathrm{lat} \times n_\mathrm{lon} \times n_\mathrm{times} \times 4\ \mathrm{bytes}.\]</div>
+<p>The ten cyclone cases of the tests need 0.5 to 6.7 GiB with 37 levels. Routes that read stored chunks (kerchunk,
+ARCO, DestinE) transfer several times V; see each section.</p>
+<p><strong>Time step of the data and of the track.</strong> The data may be sampled less often than the track (for example
+<code class="docutils literal notranslate"><span class="pre">--time-resolution</span> <span class="pre">6</span></code> or the 6-hourly ARCO product with a 3-hourly track). In track mode the toolkit then keeps the
+track positions at the data times, unchanged, and warns once; nothing is interpolated. Every route checks this
+<strong>before</strong> the download. See <a class="reference internal" href="troubleshooting.html#ts-track-alignment"><span class="std std-ref">Track sampled more often than the data (automatic alignment)</span></a>.</p>
+<p id="rda-levels"><strong>Nominal and effective levels.</strong> Levels above 10 hPa are discarded before any computation, and only levels
+complete inside the box at every time are integrated. The <strong>effective</strong> levels are therefore 32 (1000–10 hPa) for
+the 37-level routes, 17 (1000–10 hPa) for DestinE and 13 (1000–50 hPa) for ARCO. Each run records the levels it
+used in <code class="docutils literal notranslate"><span class="pre">lec_metadata.json</span></code> (<code class="docutils literal notranslate"><span class="pre">vertical.levels_used_Pa</span></code>; see <a class="reference internal" href="results.html"><span class="doc">Results</span></a>). Their effect is discussed in
+<a class="reference internal" href="#rda-vertical"><span class="std std-ref">3.2 Vertical levels: what changes in the cycle</span></a>.</p>
+<p><strong>Limits checked before any download.</strong> Except for <code class="docutils literal notranslate"><span class="pre">--cdsapi</span></code>, every route estimates the volume first and stops,
+<strong>without downloading anything</strong>, when the estimate passes <code class="docutils literal notranslate"><span class="pre">--max-gib</span></code> (default <strong>20 GiB</strong>) or the free disk. The
+message gives the estimate, the limit in force and the <code class="docutils literal notranslate"><span class="pre">--max-gib</span></code> needed. The bytes received, failed attempts
+included, are counted against the same limit during the transfer. <code class="docutils literal notranslate"><span class="pre">--destine</span></code> also limits the number of HTTP
+requests (<code class="docutils literal notranslate"><span class="pre">--max-requests</span></code>, default 10 000). With <code class="docutils literal notranslate"><span class="pre">--cdsapi</span></code>, the size is limited by the CDS itself (per-account
+cost limits).</p>
+<p><strong>An existing file is reused.</strong> If the file named on the command line already exists, it is read as it is and
+nothing is downloaded. <code class="docutils literal notranslate"><span class="pre">--ncar</span></code> reuses it only after checking it against its provenance record, and the guarded
+CDS mode refuses it. Use a new file name for a new download.</p>
+<p><strong>Input files are kept.</strong> No input file is deleted unless <code class="docutils literal notranslate"><span class="pre">--delete-downloaded-input</span></code> is given; then only a file
+that this run downloaded, unchanged, after a successful run. See <a class="reference internal" href="usage.html"><span class="doc">Usage</span></a>.</p>
+<p><strong>Provenance.</strong> <code class="docutils literal notranslate"><span class="pre">lec_metadata.json</span></code> records the SHA-256 of the input file. <code class="docutils literal notranslate"><span class="pre">--ncar</span></code>, <code class="docutils literal notranslate"><span class="pre">--wekeo</span></code>, <code class="docutils literal notranslate"><span class="pre">--arco</span></code>
+and <code class="docutils literal notranslate"><span class="pre">--destine</span></code> also write <code class="docutils literal notranslate"><span class="pre">&lt;file&gt;.provenance.json</span></code> next to the file: the route, the request, the bytes received,
+the software versions and the SHA-256 of the file.</p>
+<p><strong>Credentials.</strong> Keep keys and tokens in the files or environment variables that each route reads, with
+permissions for the owner only (<code class="docutils literal notranslate"><span class="pre">chmod</span> <span class="pre">600</span></code>). The toolkit never writes them to logs or provenance records.
+<strong>Never print them, paste them in issues, logs or notebooks, or commit them.</strong></p>
+<p><strong>Optional packages.</strong> WEkEO, ARCO and DestinE need extra packages, installed with the extras of the toolkit (see
+<a class="reference internal" href="installation.html"><span class="doc">Installation</span></a>). Without them, the route stops at once with the installation command.</p>
+</section>
+<section id="cds-api-cdsapi">
+<span id="rda-cdsapi"></span><h3><a class="toc-backref" href="#id15" role="doc-backlink">2.1 CDS API (<code class="docutils literal notranslate"><span class="pre">--cdsapi</span></code>)</a><a class="headerlink" href="#cds-api-cdsapi" title="Link to this heading"></a></h3>
+<p><strong>Status:</strong> official.</p>
+<p><strong>How it works.</strong> One job per day of the track, with the five fields together. The Climate Data Store queues the
+job, cuts the area and the hours, converts GRIB to NetCDF and makes the file available; the toolkit waits for each
+job, downloads it and merges the days; the final file appears only when complete (it is written under a temporary
+name and renamed).</p>
+<p><strong>Credential, step by step.</strong></p>
+<ol class="arabic">
+<li><p>Register at the <a class="reference external" href="https://cds.climate.copernicus.eu">Climate Data Store</a>.</p></li>
+<li><p>Accept the ERA5 licence (CC-BY-4.0) in the CDS web interface; without it the request is refused (HTTP 403).</p></li>
+<li><p>Copy your personal API key from your CDS profile into <code class="docutils literal notranslate"><span class="pre">~/.cdsapirc</span></code> and make the file private
+(<code class="docutils literal notranslate"><span class="pre">chmod</span> <span class="pre">600</span> <span class="pre">~/.cdsapirc</span></code>):</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>url: https://cds.climate.copernicus.eu/api
+key: &lt;your-personal-access-token&gt;
+</pre></div>
+</div>
+</li>
+</ol>
+<p><strong>Usage.</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>lorenzcycletoolkit.py<span class="w"> </span><span class="k">case</span>.nc<span class="w"> </span>-t<span class="w"> </span>-r<span class="w"> </span>-p<span class="w"> </span>--cdsapi<span class="w"> </span>--trackfile<span class="w"> </span>inputs/track_case
+python<span class="w"> </span>lorenzcycletoolkit.py<span class="w"> </span><span class="k">case</span>.nc<span class="w"> </span>-t<span class="w"> </span>-r<span class="w"> </span>-p<span class="w"> </span>--cdsapi<span class="w"> </span>--time-resolution<span class="w"> </span><span class="m">6</span><span class="w"> </span>--trackfile<span class="w"> </span>inputs/track_case
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">case.nc</span></code> is written by the download. The log shows one line per day with the hours requested and the size
+received; <code class="docutils literal notranslate"><span class="pre">-v</span></code> adds details. A complete example is Tutorial 3 in <a class="reference internal" href="examples_and_tutorials.html"><span class="doc">Examples and Tutorials</span></a>.</p>
+<p><strong>What we observed</strong> (2026-11 benchmark, 13 levels, 5° area). The time is almost all queue. New requests took a
+median of 2.7 h per case (6.5 min to 4.4 h; 10 of 10 completed). The same requests repeated one or two days later were
+ready in about 30 s, probably served from results the CDS had kept (not confirmed); that is the best case, not the
+time of a new request. About 0.09 GB per case was received.</p>
+<p><strong>Limitations.</strong></p>
+<ul class="simple">
+<li><p>Queue waits from minutes to hours; per-account cost limits: <code class="docutils literal notranslate"><span class="pre">--time-resolution</span> <span class="pre">1</span></code> over large areas or long
+periods may exceed them; use 3, 6 or 12 hours.</p></li>
+<li><p>The 37 levels are always requested.</p></li>
+<li><p><strong>Stopping the client does not cancel a job:</strong> it may stay queued or running and use the account’s quota. Check
+the account for pending requests before submitting again.</p></li>
+</ul>
+<p><strong>Best uses.</strong> Recent cases; analyses that must match the copy of ERA5 most studies cite; small and medium requests
+when a queue of hours is acceptable.</p>
+<p><strong>Guarded mode for controlled runs.</strong> <code class="docutils literal notranslate"><span class="pre">--cds-max-seconds</span></code> and related options add a global deadline, a private
+ledger written before each submission and one submission at a time per account. A job that ended (completed, or
+whose download failed) does not block the next submission; a job in an unknown state does, until you check the
+account and resolve the ledger. See <a class="reference internal" href="usage.html"><span class="doc">Usage</span></a>.</p>
+</section>
+<section id="wekeo-wekeo">
+<span id="rda-wekeo"></span><h3><a class="toc-backref" href="#id16" role="doc-backlink">2.2 WEkEO (<code class="docutils literal notranslate"><span class="pre">--wekeo</span></code>)</a><a class="headerlink" href="#wekeo-wekeo" title="Link to this heading"></a></h3>
+<p><strong>Status:</strong> integrated (since 2026-11-23); tested on one real case.</p>
+<p><strong>How it works.</strong> The same request as <code class="docutils literal notranslate"><span class="pre">--cdsapi</span></code> (area, 37 levels, hours, variables) is sent to the WEkEO
+Harmonised Data Access (HDA) service, dataset <code class="docutils literal notranslate"><span class="pre">EO:ECMWF:DAT:REANALYSIS_ERA5_PRESSURE_LEVELS</span></code>, as <strong>one order per
+month</strong>. WEkEO queues the order and delivers NetCDF; the toolkit keeps the hours of the track and writes the same
+file contents as <code class="docutils literal notranslate"><span class="pre">--cdsapi</span></code> (names, units, dimension order, longitude convention). Each downloaded part is read
+in full; an incomplete file is deleted and the same order is downloaded again, with no new order.</p>
+<p><strong>Credential and package, step by step.</strong></p>
+<ol class="arabic">
+<li><p>Create a free account at <a class="reference external" href="https://www.wekeo.eu/register">WEkEO</a>.</p></li>
+<li><p>Install the optional package: <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">-e</span> <span class="pre">&quot;.[wekeo]&quot;</span></code> (the <code class="docutils literal notranslate"><span class="pre">hda</span></code> client, version 2.40 or later).</p></li>
+<li><p>Put the account in <code class="docutils literal notranslate"><span class="pre">~/.hdarc</span></code> (owner-only), or in the environment variables <code class="docutils literal notranslate"><span class="pre">HDA_USER</span></code> and <code class="docutils literal notranslate"><span class="pre">HDA_PASSWORD</span></code>:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>user: &lt;your-wekeo-username&gt;
+password: &lt;your-wekeo-password&gt;
+</pre></div>
+</div>
+</li>
+</ol>
+<p><strong>Usage.</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>lorenzcycletoolkit.py<span class="w"> </span><span class="k">case</span>.nc<span class="w"> </span>-t<span class="w"> </span>-r<span class="w"> </span>--wekeo<span class="w"> </span>--trackfile<span class="w"> </span>inputs/track_case<span class="w"> </span>--time-resolution<span class="w"> </span><span class="m">6</span>
+</pre></div>
+</div>
+<p><strong>Orders are recorded before they are sent.</strong> <code class="docutils literal notranslate"><span class="pre">&lt;file&gt;.wekeo-orders.json</span></code> gets an entry before each order and the
+order id as soon as WEkEO answers. If a run stops, the same command resumes the recorded orders without sending them
+again. If a run stopped while an order was being sent (no id recorded), its remote state is unknown and the route
+refuses to continue until you check your WEkEO account and remove that file. The file is deleted at the end of a
+successful download, and the order ids go to the provenance record. An order not ready after 1 h stops the run; the
+next run resumes it.</p>
+<p><strong>What we observed.</strong></p>
+<ul class="simple">
+<li><p><em>Benchmark</em> (13 levels, 5° area): median 1.2 min per case (0.4 to 7.3 min), 0.11 GB, 30 of 30. The requests were
+identical in the three repetitions, so WEkEO may have delivered results it had kept: read 1 min as the delivery of
+a ready result, not as the time of a new order.</p></li>
+<li><p><em>Full test</em> (2026-11-23, one case, 37 levels, 15° area): one order; <strong>17 min in the queue</strong>, 4.5 min of transfer,
+2 min of assembly, about <strong>24 min</strong> in all; <strong>1.60 GiB</strong> received (the estimate, an upper bound, was 3.54 GiB).</p></li>
+</ul>
+<p><strong>Limitations.</strong></p>
+<ul class="simple">
+<li><p>WEkEO documents a limit of 500 downloadable items per hour and no monthly quota.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">hda</span></code> client cannot cancel an order; an interrupted order stays on WEkEO (its id is recorded and resumed).</p></li>
+<li><p>Two runs writing the same file at the same time are not prevented.</p></li>
+<li><p>The volume estimate is an uncompressed upper bound; the real volume is usually smaller.</p></li>
+</ul>
+<p><strong>Best uses.</strong> An alternative to the CDS queue with the same request and the same file contents; recent cases;
+37 levels.</p>
+</section>
+<section id="ncar-gdex-routes-ncar">
+<span id="rda-ncar"></span><h3><a class="toc-backref" href="#id17" role="doc-backlink">NCAR GDEX routes (<code class="docutils literal notranslate"><span class="pre">--ncar</span></code>)</a><a class="headerlink" href="#ncar-gdex-routes-ncar" title="Link to this heading"></a></h3>
+<p>The three NCAR methods read the GDEX copy of ERA5 (dataset <a class="reference external" href="https://doi.org/10.5065/BH6N-5N20">d633000</a>, 37
+levels, hourly). The method is chosen with <code class="docutils literal notranslate"><span class="pre">--ncar-method</span> <span class="pre">{kerchunk,subset,ncss}</span></code> (default <code class="docutils literal notranslate"><span class="pre">kerchunk</span></code>). They
+deliver the same values, published <strong>months after</strong> the CDS (see <a class="reference internal" href="#rda-temporal"><span class="std std-ref">Dates and time steps</span></a>); the last day of the track is
+requested first, so an unpublished date fails at once.</p>
+<p>Common to the three methods:</p>
+<ul class="simple">
+<li><p><strong>What is written:</strong> <code class="docutils literal notranslate"><span class="pre">case.nc</span></code>, written only after every response and the file itself have been checked, and
+<code class="docutils literal notranslate"><span class="pre">case.nc.provenance.json</span></code> (URL, size and SHA-256 of every response, SHA-256 and numeric type of the file, how
+the request was derived from the track, software versions and timings).</p></li>
+<li><p><strong>Checks:</strong> every response is checked (HTTP status, size, NetCDF signature, variable, times, levels, latitudes
+and longitudes, no missing or non-finite values).</p></li>
+<li><p><strong>Running again:</strong> an existing <code class="docutils literal notranslate"><span class="pre">case.nc</span></code> is never overwritten; it is reused only if it matches its provenance
+record, has the same variable names and numeric type and covers the whole request. An interrupted retrieval keeps
+its verified pieces in <code class="docutils literal notranslate"><span class="pre">case.nc.parts/</span></code> and downloads only what is missing. A lock <code class="docutils literal notranslate"><span class="pre">&lt;file&gt;.lock</span></code> stops a second
+download of the same file.</p></li>
+<li><p><strong>Precision:</strong> the values are kept as delivered, float32, in compressed NetCDF-4. In a two-day test (2026-10-27),
+float32 and float64 copies of the same values gave results that differed by at most 2.7 × 10<sup>-7</sup> of the
+largest value of each output column.</p></li>
+<li><p><strong>Standalone retrieval:</strong> <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">src.utils.ncar_gdex</span> <span class="pre">case.nc</span> <span class="pre">--trackfile</span> <span class="pre">...</span> <span class="pre">--method</span> <span class="pre">kerchunk</span></code> downloads
+the file without computing the cycle. Add <code class="docutils literal notranslate"><span class="pre">--dry-run</span></code> to see the requests and their size first. It also accepts
+<code class="docutils literal notranslate"><span class="pre">--workers</span></code>, <code class="docutils literal notranslate"><span class="pre">--max-gib</span></code>, <code class="docutils literal notranslate"><span class="pre">--float64</span></code>, <code class="docutils literal notranslate"><span class="pre">--no-compress</span></code> and <code class="docutils literal notranslate"><span class="pre">--keep-parts</span></code> (see its <code class="docutils literal notranslate"><span class="pre">--help</span></code>).</p></li>
+<li><p><strong>Citation:</strong> ECMWF (2019), ERA5 Reanalysis (0.25 Degree Latitude-Longitude Grid), Research Data Archive at the
+National Center for Atmospheric Research, Computational and Information Systems Laboratory,
+<a class="reference external" href="https://doi.org/10.5065/BH6N-5N20">https://doi.org/10.5065/BH6N-5N20</a>, together with the Copernicus terms of use of ERA5 (CC-BY-4.0).</p></li>
+</ul>
+</section>
+<section id="ncar-gdex-kerchunk-ncar-default-method">
+<span id="rda-kerchunk"></span><h3><a class="toc-backref" href="#id18" role="doc-backlink">2.3 NCAR GDEX kerchunk (<code class="docutils literal notranslate"><span class="pre">--ncar</span></code>, default method)</a><a class="headerlink" href="#ncar-gdex-kerchunk-ncar-default-method" title="Link to this heading"></a></h3>
+<p><strong>Status:</strong> official; the default method of <code class="docutils literal notranslate"><span class="pre">--ncar</span></code> since 2026-11-19.</p>
+<p><strong>How it works.</strong> GDEX publishes kerchunk reference files (JSON) that map every chunk of its NetCDF-4 files to a
+byte range. A chunk is one field, one hour, all 37 levels and the <strong>whole globe</strong> (721 × 1440 points). The toolkit
+reads only the chunks of the hours it needs, with HTTPS range requests, and cuts the area locally.</p>
+<p><strong>Credential.</strong> None. The reference files (one per field and decade, 14 to 28 MB each) are kept in
+<code class="docutils literal notranslate"><span class="pre">inputs/kerchunk_refs</span></code> (or <code class="docutils literal notranslate"><span class="pre">--kerchunk-refs</span> <span class="pre">DIR</span></code>) and downloaded once, only for the fields and decades of the
+request, when missing. With kerchunk the volume check needs these files, so missing ones are downloaded before it.
+If the download of the references gives up, the ones already downloaded stay in that directory and running the same
+command again is enough.</p>
+<p><strong>Usage.</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>lorenzcycletoolkit.py<span class="w"> </span><span class="k">case</span>.nc<span class="w"> </span>-t<span class="w"> </span>-r<span class="w"> </span>--ncar<span class="w"> </span>--trackfile<span class="w"> </span>inputs/track_case<span class="w"> </span>--time-resolution<span class="w"> </span><span class="m">6</span>
+python<span class="w"> </span>lorenzcycletoolkit.py<span class="w"> </span><span class="k">case</span>.nc<span class="w"> </span>-t<span class="w"> </span>-r<span class="w"> </span>--ncar<span class="w"> </span>--trackfile<span class="w"> </span>inputs/track_case<span class="w"> </span>--max-gib<span class="w"> </span><span class="m">30</span>
+</pre></div>
+</div>
+<p><strong>What we observed.</strong></p>
+<ul class="simple">
+<li><p><em>Benchmark</em> (13 levels, 5° area): median 16 min per case (6.9 to 33 min), 7.5 GB received, 30 of 30, including the
+cases that cross Greenwich.</p></li>
+<li><p><em>Full test</em> (2026-11-23, one case, 37 levels, 15° area, 34 times): 31 min of acquisition (28 min of transfer),
+<strong>9.85 GiB</strong> received in 170 requests, no retry; the file was bit-identical to the benchmark data on the common
+region. In another test the same day, the download of one reference file failed four times on the server’s
+connection; running again reused the files already downloaded.</p></li>
+</ul>
+<p><strong>Limitations.</strong> The whole globe is transferred for every field and hour, so the volume grows with the number of
+times and does <strong>not</strong> shrink with the area: the 8-day test case at 6 h needed about 10 GiB, so a longer track or a
+3-hour step can pass the 20 GiB default (raise it with <code class="docutils literal notranslate"><span class="pre">--max-gib</span></code>). The connection to the GDEX file server was intermittent in one test.</p>
+<p><strong>Best uses.</strong> No account or token; no queue; historical cases (before the GDEX end date); runs that must resume
+chunk by chunk.</p>
+</section>
+<section id="ncar-gdex-get-a-subset-ncar-ncar-method-subset">
+<span id="rda-subset"></span><h3><a class="toc-backref" href="#id19" role="doc-backlink">2.4 NCAR GDEX Get a Subset (<code class="docutils literal notranslate"><span class="pre">--ncar</span> <span class="pre">--ncar-method</span> <span class="pre">subset</span></code>)</a><a class="headerlink" href="#ncar-gdex-get-a-subset-ncar-ncar-method-subset" title="Link to this heading"></a></h3>
+<p><strong>Status:</strong> official.</p>
+<p><strong>How it works.</strong> An asynchronous request through the GDEX API: the toolkit submits the dataset, dates, fields and
+area, waits until the request is <code class="docutils literal notranslate"><span class="pre">Completed</span></code>, lists its output files and downloads them. The server cuts the area;
+every hour of the date range is delivered (one NetCDF-4 file per field and day) and the track hours are picked
+locally.</p>
+<p><strong>Credential, step by step.</strong></p>
+<ol class="arabic simple">
+<li><p>Create a UCAR/GDEX account and obtain its personal API token from the GDEX service.</p></li>
+<li><p>Put the token in the environment variable <code class="docutils literal notranslate"><span class="pre">GDEX_API_TOKEN</span></code> or in the file <code class="docutils literal notranslate"><span class="pre">~/.gdex_api_token</span></code> (owner-only).
+The token is sent with every API call: keep it out of logs, shell history and shared files.</p></li>
+</ol>
+<p><strong>Usage.</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>lorenzcycletoolkit.py<span class="w"> </span><span class="k">case</span>.nc<span class="w"> </span>-t<span class="w"> </span>-r<span class="w"> </span>--ncar<span class="w"> </span>--ncar-method<span class="w"> </span>subset<span class="w"> </span>--trackfile<span class="w"> </span>inputs/track_case
+</pre></div>
+</div>
+<p><strong>What we observed</strong> (benchmark, 13 levels, 5° area): median <strong>6.6 min</strong> per request (2.6 to 12.6 min), 1.1 GB
+received. That time does <strong>not</strong> include the wait for a free request slot: GDEX allows few open requests per account
+and clears purged ones in batches, so the 20 waits of the benchmark added 46 h in all, the longest 6 to 8 h. 13 of
+the 20 cases that ran completed. Most failures (two cases, “file larger than the limit”) came from the toolkit’s own
+size check, which counted the chunked transfer framing; this was corrected on 2026-11-19 and the corrected size check
+was confirmed on one file, but a full case was not retrieved again with this method after the correction.</p>
+<p><strong>Limitations.</strong></p>
+<ul class="simple">
+<li><p>At most 8 open requests per account; the toolkit submits nothing while 7 are listed (requests “Set for Purge” are
+not counted). A request is purged after 7 days, and a purge takes hours.</p></li>
+<li><p><strong>Identical requests are deduplicated:</strong> while a request is listed, in any state, submitting it again returns the
+old one. Never “force” a new request by changing its scientific parameters.</p></li>
+<li><p>A submission may take more than two minutes to be answered.</p></li>
+<li><p>Disk holds every hour of the date range before the merge.</p></li>
+</ul>
+<p><strong>Best uses.</strong> Server-side cut with compressed files (about 1.2–1.3 × V in earlier tests); when a GDEX account is
+available and waits of hours for a slot are acceptable.</p>
+</section>
+<section id="ncar-gdex-ncss-ncar-ncar-method-ncss">
+<span id="rda-ncss"></span><h3><a class="toc-backref" href="#id20" role="doc-backlink">2.5 NCAR GDEX NCSS (<code class="docutils literal notranslate"><span class="pre">--ncar</span> <span class="pre">--ncar-method</span> <span class="pre">ncss</span></code>)</a><a class="headerlink" href="#ncar-gdex-ncss-ncar-ncar-method-ncss" title="Link to this heading"></a></h3>
+<p><strong>Status:</strong> <strong>experimental.</strong> It was the default of <code class="docutils literal notranslate"><span class="pre">--ncar</span></code> until 2026-11-19.</p>
+<p><strong>How it works.</strong> Synchronous HTTP requests to the THREDDS NetCDF Subset Service of GDEX, one per field and day (two
+when the area crosses Greenwich). The server cuts the area and answers on the same connection. Each request is tried
+up to 4 times (waits of 10, 30 and 90 s); an attempt fails after 300 s without data.</p>
+<p><strong>Credential.</strong> None.</p>
+<p><strong>What we observed.</strong> <strong>No success in the 2026-11 benchmark</strong> (0 of 12 in the first campaign, 0 of 16 in the second):
+timeouts, HTTP 504 and incomplete responses from the GDEX server. In earlier tests (2026-10-30 and 2026-10-31) four
+cases completed and two failed.</p>
+<p><strong>Limitations.</strong> One long synchronous response per request; the service failed repeatedly in 2026-11.</p>
+<p><strong>Best uses.</strong> None recommended now; kept for comparison and in case the service becomes reliable again.</p>
+</section>
+<section id="cds-arco-zarr-arco">
+<span id="rda-arco"></span><h3><a class="toc-backref" href="#id21" role="doc-backlink">2.6 CDS ARCO Zarr (<code class="docutils literal notranslate"><span class="pre">--arco</span></code>)</a><a class="headerlink" href="#cds-arco-zarr-arco" title="Link to this heading"></a></h3>
+<p><strong>Status:</strong> integrated (since 2026-11-24); tested on one real case.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><code class="docutils literal notranslate"><span class="pre">--arco</span></code> delivers <strong>13 pressure levels</strong> (1000, 925, 850, 700, 600, 500, 400, 300, 250, 200, 150, 100 and
+50 hPa; nothing interpolated or completed) <strong>every 6 hours</strong>. Terms of the cycle can differ from the 37-level
+routes: in ten cases measured with a fixed box, the median changes were small (Ca −2 %, Az −3 %), but boundary
+terms and residuals changed by up to 54 % in single cases (see <a class="reference internal" href="#rda-vertical"><span class="std std-ref">3.2 Vertical levels: what changes in the cycle</span></a>). The program repeats this
+warning at the start of the run and in the provenance record.</p>
+</div>
+<p><strong>How it works.</strong> The toolkit reads ECMWF’s <em>Analysis Ready, Cloud Optimised</em> (ARCO) ERA5 store, a Zarr archive read
+over HTTPS, without a queue. Each stored chunk holds one time and one level for <strong>721 latitudes × 1024
+longitudes</strong>, so a regional case reads whole latitude bands. The toolkit cuts the area and the hours and writes the
+same file contents as <code class="docutils literal notranslate"><span class="pre">--cdsapi</span></code>.</p>
+<p><strong>Credential and package, step by step.</strong></p>
+<ol class="arabic simple">
+<li><p>Use the CDS account and API key of <code class="docutils literal notranslate"><span class="pre">--cdsapi</span></code> (see <a class="reference internal" href="#rda-cdsapi"><span class="std std-ref">2.1 CDS API (--cdsapi)</span></a>); the key is sent as a bearer token. In
+our tests no other licence was asked.</p></li>
+<li><p>Install the optional packages: <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">-e</span> <span class="pre">&quot;.[arco]&quot;</span></code> (zarr 3, numcodecs, fsspec, aiohttp; the store is in
+Zarr format 2, which zarr 3 reads).</p></li>
+<li><p>The key is read from <code class="docutils literal notranslate"><span class="pre">CDSAPI_KEY</span></code>, or from the file named by <code class="docutils literal notranslate"><span class="pre">CDSAPI_RC</span></code>, or from <code class="docutils literal notranslate"><span class="pre">~/.cdsapirc</span></code>.</p></li>
+</ol>
+<p><strong>Usage.</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>lorenzcycletoolkit.py<span class="w"> </span><span class="k">case</span>.nc<span class="w"> </span>-t<span class="w"> </span>-r<span class="w"> </span>--arco<span class="w"> </span>--trackfile<span class="w"> </span>inputs/track_case<span class="w"> </span>--time-resolution<span class="w"> </span><span class="m">6</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">--time-resolution</span></code> must be a multiple of 6 (6, 12, …); anything else, including the default 3, is refused
+before any read.</p>
+<p><strong>What we observed.</strong></p>
+<ul class="simple">
+<li><p><em>Benchmark</em> (13 levels, 5° area): median 6.8 min per case (2.6 to 20 min), 2.5 GB received, 30 of 30.</p></li>
+<li><p><em>Full test</em> (2026-11-24, one case, 15° area, 34 times): 4,420 chunks; <strong>4.60 GiB</strong> received (the upper bound
+checked before reading was 12.16 GiB), 3.9 × the values kept; <strong>13 min 46 s</strong> in all, after a correction of the
+client (the first run took 50 min). No retry.</p></li>
+</ul>
+<p><strong>Limitations.</strong></p>
+<ul class="simple">
+<li><p>13 levels and a 6-hourly step (see the warning above).</p></li>
+<li><p>The transfer is several times the values kept (whole chunks): 3.9 to about 10 × in our tests, depending on the
+area.</p></li>
+<li><p>The ECMWF guide declares no usage limits, and warns that formats may change.</p></li>
+<li><p>The bytes counted are those of the response bodies; HTTP and TLS overheads are not counted.</p></li>
+</ul>
+<p><strong>Best uses.</strong> No queue; recent cases (updated daily); 6-hourly analyses where 13 levels are acceptable, such as the
+time evolution of the conversions.</p>
+</section>
+<section id="destine-earth-data-hub-destine">
+<span id="rda-destine"></span><h3><a class="toc-backref" href="#id22" role="doc-backlink">2.7 DestinE Earth Data Hub (<code class="docutils literal notranslate"><span class="pre">--destine</span></code>)</a><a class="headerlink" href="#destine-earth-data-hub-destine" title="Link to this heading"></a></h3>
+<p><strong>Status:</strong> integrated (since 2026-11-24); tested on one real case.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><code class="docutils literal notranslate"><span class="pre">--destine</span></code> delivers the product’s own <strong>19 pressure levels</strong> (1000 to 1 hPa, not interpolated; 17 are used,
+down to 10 hPa) and <strong>values stored with reduced precision</strong> (10 bits of mantissa). In the 2026-11 comparison, 18 of
+240 terms of the cycle differed from the CDS by 1 % to 2.7 % (see <a class="reference internal" href="#rda-destine-warning"><span class="std std-ref">the DestinE warning</span></a>).
+The program repeats these warnings at the start of the run, in the file and in the provenance record.</p>
+</div>
+<p><strong>How it works.</strong> The toolkit reads the ERA5 Zarr store of the Destination Earth (DestinE) Earth Data Hub over
+HTTPS, without a queue. Every chunk read is <strong>one HTTP request</strong> against the account’s monthly quota. Two stores can
+be chosen with <code class="docutils literal notranslate"><span class="pre">--destine-store</span></code>:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 14.0%" />
+<col style="width: 43.0%" />
+<col style="width: 43.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">v3</span></code> (default)</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">v2</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Store</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">era5-pressure-levels-v0.zarr</span></code> (Zarr format 3)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">reanalysis-era5-pressure-levels-v0.zarr</span></code> (Zarr format 2), used in the 2026-11 benchmark</p></td>
+</tr>
+<tr class="row-odd"><td><p>Updates</p></td>
+<td><p>monthly</p></td>
+<td><p>none since 2026-07-06; may be withdrawn without notice</p></td>
+</tr>
+<tr class="row-even"><td><p>Chunk</p></td>
+<td><p>1440 hours (60 days) × 1 level × 60 × 60 points (15° × 15°)</p></td>
+<td><p>120 hours × 1 level × 256 × 256 points (64° × 64°)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Values</p></td>
+<td><p>10 bits of mantissa (its metadata declare 13 bits, but in our test its values were those of the v2 store)</p></td>
+<td><p>10 bits</p></td>
+</tr>
+</tbody>
+</table>
+<p>In the full test (2026-11-25, one case), the files of the two stores held <strong>identical values, bit for bit</strong>: the same
+data in other chunks. For a short case the v2 store needs fewer requests and bytes (its chunks are shorter in time);
+the v3 store is the one that is kept up to date.</p>
+<p><strong>Credential and package, step by step.</strong></p>
+<ol class="arabic">
+<li><p>Create a DestinE platform account and generate a personal API key on the
+<a class="reference external" href="https://earthdatahub.destine.eu/quota-api-keys">Earth Data Hub key page</a>.</p></li>
+<li><p>Install the optional packages: <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">-e</span> <span class="pre">&quot;.[destine]&quot;</span></code> (the same as <code class="docutils literal notranslate"><span class="pre">[arco]</span></code>: zarr 3, numcodecs,
+fsspec, aiohttp).</p></li>
+<li><p>Put the key in <code class="docutils literal notranslate"><span class="pre">~/.netrc</span></code> (owner-only), as the Earth Data Hub recommends, or in the environment variable
+<code class="docutils literal notranslate"><span class="pre">DESTINE_EDH_TOKEN</span></code> (a variable of the toolkit):</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>machine data.earthdatahub.destine.eu
+  password &lt;your-api-key&gt;
+</pre></div>
+</div>
+</li>
+</ol>
+<p><strong>Usage.</strong> Before reading any chunk, the run shows how many requests and how many bytes it may need, and stops if
+they pass the limits:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>lorenzcycletoolkit.py<span class="w"> </span><span class="k">case</span>.nc<span class="w"> </span>-t<span class="w"> </span>-r<span class="w"> </span>--destine<span class="w"> </span>--trackfile<span class="w"> </span>inputs/track_case<span class="w"> </span>--time-resolution<span class="w"> </span><span class="m">6</span><span class="w"> </span>--max-gib<span class="w"> </span><span class="m">112</span>
+python<span class="w"> </span>lorenzcycletoolkit.py<span class="w"> </span><span class="k">case</span>.nc<span class="w"> </span>-t<span class="w"> </span>-r<span class="w"> </span>--destine<span class="w"> </span>--destine-store<span class="w"> </span>v2<span class="w"> </span>--trackfile<span class="w"> </span>inputs/track_case<span class="w"> </span>--max-requests<span class="w"> </span><span class="m">2000</span><span class="w"> </span>--max-gib<span class="w"> </span><span class="m">46</span>
+</pre></div>
+</div>
+<p>With the v3 store, the default <code class="docutils literal notranslate"><span class="pre">--max-gib</span></code> (20 GiB) is usually too small, because the limit is checked on whole
+uncompressed chunks of 60 days: the refusal says the value needed. For the 8-day test case below the v3 store needs
+about 5,700 requests and an upper bound of 112 GiB; the v2 store needed 1,528 requests and 46 GiB.</p>
+<p><strong>What we observed.</strong></p>
+<ul class="simple">
+<li><p><em>Benchmark</em> (13 levels, 5° area): median 7.8 min per case (2.6 to 19 min), 3.1 GB received, 27 of 30 (two network
+failures and one passing data defect in the first repetition).</p></li>
+<li><p><em>Full test, v2 store</em> (2026-11-24, one case, 19 levels, 15° area, 34 times): <strong>1,528 requests</strong> (0.3 % of the
+monthly quota), all HTTP 200, no retry; <strong>8.79 GiB</strong> received (the upper bound checked before reading was
+45.23 GiB), 5.4 × the values kept; <strong>17 min 46 s</strong> in all.</p></li>
+<li><p><em>Full test, v3 store</em> (2026-11-25, the same case): <strong>5,707 requests</strong> (1.1 % of the monthly quota), all HTTP 200,
+no retry; <strong>24.67 GiB</strong> received (upper bound 111.82 GiB), 14 × the values kept; <strong>51 min 36 s</strong> in all. Values
+and cycle identical, bit for bit, to those of the v2 store.</p></li>
+</ul>
+<p><strong>Limitations.</strong></p>
+<ul class="simple">
+<li><p><strong>Store dates:</strong> the v3 store ends at its last monthly update; the v2 store has no data after 2026-07-06 and may
+be withdrawn without notice. Later dates are refused before any read.</p></li>
+<li><p><strong>Quota:</strong> 500,000 requests per month per account, renewed on the 1st; beyond it the service answers HTTP 429 and
+the run stops. The toolkit limits each run (<code class="docutils literal notranslate"><span class="pre">--max-requests</span></code>), not the month: check the usage on your account
+page.</p></li>
+<li><p><strong>Reduced precision</strong> and <strong>19 levels</strong> (see the warning above).</p></li>
+<li><p>Large chunks: the transfer is many times the values kept, and the limit is checked on an upper bound. For the
+8-day test case that bound was 45 GiB with the v2 store, so <code class="docutils literal notranslate"><span class="pre">--max-gib</span> <span class="pre">46</span></code> was needed although 8.79 GiB
+arrived; with the v3 store it is about 112 GiB.</p></li>
+</ul>
+<p><strong>Best uses.</strong> Hourly fields without a queue, up to the last monthly update, when the transfer of whole chunks is
+acceptable; comparison with the other products.</p>
+</section>
+</section>
+<section id="differences-in-the-data">
+<span id="rda-science"></span><h2><a class="toc-backref" href="#id23" role="doc-backlink">3. Differences in the data</a><a class="headerlink" href="#differences-in-the-data" title="Link to this heading"></a></h2>
+<section id="three-groups-of-products">
+<span id="rda-precision"></span><h3><a class="toc-backref" href="#id24" role="doc-backlink">3.1 Three groups of products</a><a class="headerlink" href="#three-groups-of-products" title="Link to this heading"></a></h3>
+<p>In the 2026-11 benchmark, the same ten cases were downloaded by six routes (NCSS had no success) and the toolkit was
+run on every file with the same code and configuration (fixed box, 13 levels, 1000–50 hPa). Each route was compared
+with the CDS. The files formed <strong>three groups</strong>, identical within each group:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 24.0%" />
+<col style="width: 38.0%" />
+<col style="width: 38.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Group</p></th>
+<th class="head"><p>Input fields against the CDS</p></th>
+<th class="head"><p>Lorenz energy cycle against the CDS</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>CDS, WEkEO</strong></p></td>
+<td><p>identical</p></td>
+<td><p>identical (240 of 240 terms)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>ARCO, kerchunk, Get a Subset</strong></p></td>
+<td><p>rounding only: at most 2.4 × 10<sup>-4</sup> K in temperature and 0.0625 m<sup>2</sup> s<sup>-2</sup> in
+geopotential; winds and omega identical</p></td>
+<td><p>small differences, at most 0.043 % of the scale of a term; no sign change</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>DestinE</strong></p></td>
+<td><p>steps of reduced precision: up to 0.125 K in temperature and 64 m<sup>2</sup> s<sup>-2</sup> in geopotential (at
+the top); small differences in winds and omega; mean bias negligible</p></td>
+<td><p><strong>18 of 240</strong> terms differ by 1.04 % to 2.67 % (see below); the others are small; no sign change</p></td>
+</tr>
+</tbody>
+</table>
+<p>“Small” and “relevant” refer to thresholds fixed before the comparison (1 % of the scale of each term for the cycle);
+a relevant difference does not by itself change a meteorological conclusion. The comparison shows the differences;
+it does not establish which group reproduces the original ERA5 GRIB most faithfully.</p>
+<p><strong>WEkEO equals the CDS only for identical requests.</strong> In the full test of <code class="docutils literal notranslate"><span class="pre">--wekeo</span></code> (15° area, 37 levels), its
+winds and omega were identical to the CDS benchmark data, but temperature and geopotential differed by rounding (at
+most 1.2 × 10<sup>-4</sup> K and 0.003 m<sup>2</sup> s<sup>-2</sup>), and the cycle by at most 0.007 %. A likely
+explanation, not verified, is that the service packs the values again for each requested area.</p>
+<div class="admonition warning" id="rda-destine-warning">
+<p class="admonition-title">Warning</p>
+<p><strong>DestinE: reduced precision.</strong> Over the ten cases, the 18 terms that differed from the CDS by more than 1 % were
+<strong>boundary terms</strong> (BΦE six times, BΦZ four times, BAe once), <strong>generation terms</strong> (Gz and Ge, twice each) and
+<strong>residuals</strong> (RGz three times). The energy contents, conversions and tendencies changed by less than 1 %. The
+affected terms depend on the geopotential at the walls of the box or close the budget by difference. In the full
+test of <code class="docutils literal notranslate"><span class="pre">--destine</span></code> (one case), only BΦE passed 1 % (1.21 %; 1.24 % in the benchmark for the same case). These
+results are for the v2 store; the v3 store gave the same values. The cause of the steps was confirmed on
+2026-11-25: the values are rounded to 10 bits of mantissa (bit rounding declared in the v2 store metadata; in the
+files of both stores the last 13 bits of every value are zero).</p>
+</div>
+<p><strong>Full tests with the main command against the CDS</strong> (one case, 34 times, computed on the benchmark grid):</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 80.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Route</p></th>
+<th class="head"><p>Largest difference in the cycle</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>WEkEO</p></td>
+<td><p>0.007 % (RGz); no sign change</p></td>
+</tr>
+<tr class="row-odd"><td><p>ARCO</p></td>
+<td><p>0.007 % (RGz); identical to the ARCO and kerchunk benchmark data</p></td>
+</tr>
+<tr class="row-even"><td><p>DestinE</p></td>
+<td><p>BΦE 1.21 %; all the others below 1 %; energy contents and conversions ≤ 0.03 %; identical to the DestinE
+benchmark data</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="vertical-levels-what-changes-in-the-cycle">
+<span id="rda-vertical"></span><h3><a class="toc-backref" href="#id25" role="doc-backlink">3.2 Vertical levels: what changes in the cycle</a><a class="headerlink" href="#vertical-levels-what-changes-in-the-cycle" title="Link to this heading"></a></h3>
+<p>The comparisons in 3.1 use the same 13 levels for every route. In normal use each route delivers its own level
+set, and that is a separate effect on the results.</p>
+<p><strong>Levels of each route.</strong> The toolkit does not interpolate: it uses the levels of the file, discarding those above
+10 hPa and keeping only levels complete inside the box (see <a class="reference internal" href="#rda-levels"><span class="std std-ref">nominal and effective levels</span></a>).</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 40.0%" />
+<col style="width: 30.0%" />
+<col style="width: 30.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Route</p></th>
+<th class="head"><p>Levels in the product</p></th>
+<th class="head"><p>Levels used by the toolkit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--cdsapi</span></code>, <code class="docutils literal notranslate"><span class="pre">--wekeo</span></code>, <code class="docutils literal notranslate"><span class="pre">--ncar</span></code> (all methods)</p></td>
+<td><p>37 (1000–1 hPa)</p></td>
+<td><p>32 (1000–10 hPa)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--destine</span></code></p></td>
+<td><p>19</p></td>
+<td><p>17 (1000–10 hPa)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--arco</span></code></p></td>
+<td><p>13</p></td>
+<td><p>13 (1000–50 hPa)</p></td>
+</tr>
+</tbody>
+</table>
+<p>Each run records the levels it used in <code class="docutils literal notranslate"><span class="pre">lec_metadata.json</span></code> (<code class="docutils literal notranslate"><span class="pre">vertical.levels_used_Pa</span></code>).</p>
+<section id="ten-case-measurement-2026-11-27">
+<h4>Ten-case measurement (2026-11-27)<a class="headerlink" href="#ten-case-measurement-2026-11-27" title="Link to this heading"></a></h4>
+<p><strong>Question.</strong> How much does the Lorenz energy cycle change when the toolkit uses the 13 levels of the ARCO grid
+instead of the 32 levels it uses with the 37-level products?</p>
+<p><strong>Method.</strong> Ten cyclone cases of 1979–1980 over the South Atlantic, fixed box, with residuals. One 37-level file
+per case; the level sets are subsets of the same file, so the values on common levels are identical and only the
+vertical grid changes. For each term, the difference of the time means was divided by the scale of the term (the
+larger of its mean and its temporal standard deviation with 32 levels); the percentages below are medians over
+the ten cases unless stated otherwise. Criteria were fixed before the computation.</p>
+<p><strong>What we observed (32 → 13 levels).</strong></p>
+<ul class="simple">
+<li><p><strong>Energy contents and main conversions change little.</strong> Median changes: Az −3.1 %, Ca −2.0 %, Kz −1.6 %,
+Ae −1.5 % (lower with 13 levels in 9 or 10 of the 10 cases); Ke, Ce, Cz and Ck change by less than 1 % (Ck
+slightly larger in 6 of 10 cases). Their time series keep a correlation of at least 0.988 with the 32-level
+ones, and none of them changes the sign of its time mean.</p></li>
+<li><p><strong>Two different causes.</strong> Removing the levels between 50 and 10 hPa lowers Kz (10 of 10 cases) and Ke: the
+kinetic energy of that layer leaves the column. Coarser spacing in the same 1000–50 hPa layer explains most of
+the change in Az, Ca and the generation terms.</p></li>
+<li><p><strong>Boundary terms and residuals are the most sensitive.</strong> Their medians stay between about 1 % and 6 %, but in
+single cases they changed much more: up to 37 % (BKz), 47 % (BΦZ), 30 % (BΦE) and 54 % (RKz). The median hides
+these cases.</p></li>
+<li><p><strong>Sign reversals are rare.</strong> The overturning conversion (C_overturning) and the residual RGe reversed the sign of
+their time mean in one case each.</p></li>
+<li><p>The term M has a magnitude close to zero (about 10<sup>-5</sup>); its relative changes (median 15 %) are dominated
+by noise and say little about the cycle.</p></li>
+</ul>
+<p><strong>Limits.</strong> Ten cases, one region, two years, fixed box only, and one comparison (32 against 13 levels). The
+17 levels of DestinE were not part of this measurement. The results do not extend automatically to other regions,
+seasons, the track mode or other cyclone types. They are not a recommendation of a level set or of a route.</p>
+<p><strong>Using this in practice.</strong></p>
+<ul class="simple">
+<li><p>If your conclusions rest on energy contents and the main conversions, the 13-level product gave close values in
+these cases; check whether the differences above matter for your question.</p></li>
+<li><p>If they rest on boundary terms, residuals or the kinetic energy of the upper levels, the level set can matter;
+a product with more levels, or a sensitivity check on a few of your cases, reduces the risk.</p></li>
+<li><p>Do not mix level sets within one study, and report the levels used.</p></li>
+</ul>
+</section>
+<section id="earlier-experiment-one-case-also-with-the-destine-grid-2026-11-02">
+<h4>Earlier experiment: one case, also with the DestinE grid (2026-11-02)<a class="headerlink" href="#earlier-experiment-one-case-also-with-the-destine-grid-2026-11-02" title="Link to this heading"></a></h4>
+<p><strong>The experiment</strong> (2026-11-02). One cyclone case (29 December 1979 – 4 January 1980, 27 six-hourly times) was
+computed several times from the <strong>same</strong> 37-level CDS file, keeping different subsets of its levels. The values on
+the kept levels are bit-identical, so only the vertical grid changes:</p>
+<ul class="simple">
+<li><p>number and spacing of levels in the same layer: 32 → 17 levels over 1000–10 hPa (the DestinE grid), and 29 → 13
+levels over 1000–50 hPa (the ARCO grid);</p></li>
+<li><p>top of the column: 32 levels up to 10 hPa → 29 levels up to 50 hPa.</p></li>
+</ul>
+<p><strong>Why levels matter.</strong> The energy terms are vertical integrals, and Ca and Ce depend on the static stability, a
+vertical derivative of temperature. Near the surface the 37-level products have a level every 25 hPa, the 13- and
+19-level grids every 75 hPa.</p>
+<table class="docutils align-default" id="id3">
+<caption><span class="caption-text">Change in the column values, time mean over 27 times (reference grid first)</span><a class="headerlink" href="#id3" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 23.0%" />
+<col style="width: 23.0%" />
+<col style="width: 24.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Change of levels (used by LECTK)</p></th>
+<th class="head"><p>Ca</p></th>
+<th class="head"><p>Ce</p></th>
+<th class="head"><p>Ck</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>32 → 17, 1000–10 hPa</p></td>
+<td><p>7.69 → 7.29 W m<sup>-2</sup> (−5.1 %); up to 19.5 % at one time; r = 0.995</p></td>
+<td><p>9.01 → 8.84 W m<sup>-2</sup> (−1.9 %); up to 5.7 %; r = 0.9996</p></td>
+<td><p>−10.02 → −10.04 W m<sup>-2</sup> (−0.2 %); up to 12.9 %; r = 0.9993</p></td>
+</tr>
+<tr class="row-odd"><td><p>29 → 13, 1000–50 hPa</p></td>
+<td><p>−5.1 %; up to 19.2 %; r = 0.995</p></td>
+<td><p>−1.8 %; up to 5.9 %; r = 0.9996</p></td>
+<td><p>−0.2 %; up to 12.9 %; r = 0.9993</p></td>
+</tr>
+<tr class="row-even"><td><p>32 → 29 (top 10 → 50 hPa)</p></td>
+<td><p>&lt; 0.01 %</p></td>
+<td><p>+0.03 %</p></td>
+<td><p>&lt; 0.01 %</p></td>
+</tr>
+</tbody>
+</table>
+<p><em>r</em> is the correlation of the time series with the reference.</p>
+<figure class="align-default" id="id4">
+<a class="reference internal image-reference" href="_images/era5_levels_conversions.png"><img alt="Time series of Ca, Ce and Ck with 32, 17 and 13 levels, and their differences." src="_images/era5_levels_conversions.png" style="width: 100%;" /></a>
+<figcaption>
+<p><span class="caption-text">Column values of Ca, Ce and Ck over the cyclone’s life (left) and differences between level sets (right), one
+case, 2026-11-02. Left: 32 levels to 10 hPa (reference), 17 levels to 10 hPa (DestinE grid) and 13 levels to
+50 hPa (ARCO grid). Right: 17 − 32 and 13 − 29 levels (spacing in the same layer) and 29 − 32 levels (top at 50
+instead of 10 hPa).</span><a class="headerlink" href="#id4" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id5">
+<a class="reference internal image-reference" href="_images/era5_levels_profiles.png"><img alt="Time-mean contribution of each pressure level to Ca, Ce and Ck with 32, 17 and 13 levels." src="_images/era5_levels_profiles.png" style="width: 100%;" /></a>
+<figcaption>
+<p><span class="caption-text">Time-mean contribution of each level to the column value (W m<sup>-2</sup> per 100 hPa; markers are the levels
+used), same case. The integral of each profile equals the time mean of the column value of the same run.</span><a class="headerlink" href="#id5" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>What the figures show:</p>
+<ul class="simple">
+<li><p><strong>Magnitudes:</strong> Ca is the most affected (time mean about 5 % lower, up to about 20 % at single times); Ce changes
+by about 2 %; the column value of Ck barely moves, although its layer contributions change by up to
+±0.11 W m<sup>-2</sup> and cancel.</p></li>
+<li><p><strong>Near-surface layer:</strong> almost all of the change in mean Ca (−0.396 of −0.399 W m<sup>-2</sup>) comes from
+1000–925 hPa, where the static stability at the lowest level is computed differently with 25- or 75-hPa spacing.
+Part of the domain may lie below the ground at 1000 hPa, where ERA5 values are extrapolated; this layer deserves a
+check before interpreting it physically.</p></li>
+<li><p><strong>Evolution:</strong> the time evolution, the signs and the timing of the strongest values of Ca, Ce and Ck are the same
+with 32, 17 and 13 levels.</p></li>
+</ul>
+<p><strong>Interpretation.</strong> In this case, fewer vertical levels did not substantively change the physical interpretation of
+the energetic evolution of the cyclone. A reduced level set is therefore not necessarily inadequate, but it is not
+numerically equivalent to the 37-level products. This is one case, in one season and one region. In the full test of
+<code class="docutils literal notranslate"><span class="pre">--destine</span></code>, using its levels up to 10 hPa instead of 50 hPa changed the mean Ck by 12.5 % in that case
+(preliminary; an effect of the upper levels, not of 19 against 37 levels).</p>
+<p>This case is one of the ten above. Computed in a fixed box, its Ca changed by −0.3 % from 32 to 13 levels, against
+−5.1 % in this earlier experiment, which followed the cyclone (track mode, 29 → 13 levels); the configurations
+differ and the two numbers are not directly comparable.</p>
+</section>
+</section>
+<section id="earlier-comparison-ncar-and-cds-with-37-levels">
+<span id="rda-ncar-cds-37"></span><h3><a class="toc-backref" href="#id26" role="doc-backlink">3.3 Earlier comparison: NCAR and CDS with 37 levels</a><a class="headerlink" href="#earlier-comparison-ncar-and-cds-with-37-levels" title="Link to this heading"></a></h3>
+<p>In the earlier acquisition tests (D-Bench, 2026-10), the toolkit was run on NCAR and CDS files of nine cases with
+<strong>37 levels</strong>, and every output column was compared with a strict numerical criterion (10<sup>-4</sup> of the typical
+size of the column). All terms were within it in four cases; in five, at least one term exceeded it, mostly the zonal
+available potential energy (Az), its tendency and the residuals. The largest departure was about 0.07 % of the column
+scale. In one case diagnosed, small temperature differences, amplified through the static stability, explained it;
+with 13 levels the same kind of differences stayed within the criterion. Per-case results are in
+<a class="reference internal" href="remote_data_acquisition_case_details.html"><span class="doc">Acquisition tests: case details</span></a>.</p>
+<p><strong>In practice:</strong> files from different routes are not interchangeable at the 10<sup>-4</sup> level, especially for
+tendency and residual terms. Use one route for all the cases of a study.</p>
+</section>
+</section>
+<section id="about-the-measurements">
+<span id="rda-comparison"></span><h2><a class="toc-backref" href="#id27" role="doc-backlink">4. About the measurements</a><a class="headerlink" href="#about-the-measurements" title="Link to this heading"></a></h2>
+<section id="what-the-numbers-can-and-cannot-tell-you">
+<span id="rda-test-interpretation"></span><h3><a class="toc-backref" href="#id28" role="doc-backlink">4.1 What the numbers can and cannot tell you</a><a class="headerlink" href="#what-the-numbers-can-and-cannot-tell-you" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>Few measurements.</strong> The benchmark ran each route on ten cases, three times. The full tests with the main command
+ran <strong>once per route, on one case</strong>.</p></li>
+<li><p><strong>Different dates.</strong> ARCO, WEkEO and DestinE were measured on 2026-11-10 to 12; the CDS, kerchunk, Get a Subset
+and NCSS on 2026-11-14 to 18; the full tests on 2026-11-23 and 24. Service load changes; comparisons between
+routes are indicative.</p></li>
+<li><p><strong>Caches.</strong> Identical requests repeated in the benchmark may have been served from results kept by the services.
+WEkEO: about 1 min per case in the benchmark, against 24 min (17 min of queue) for a new order in the full test.
+CDS: 30 s for a repeated request against a median of 2.7 h for a new one.</p></li>
+<li><p><strong>Request size.</strong> The benchmark requests (5° area, 13 levels) are smaller than those of the main command (15°
+area, all levels of the product); expect larger volumes, and longer times for the routes that transfer what they
+receive.</p></li>
+<li><p><strong>One place.</strong> One server and one network in Brazil.</p></li>
+</ul>
+</section>
+<section id="benchmark-of-2026-11-seven-routes">
+<span id="rda-performance"></span><h3><a class="toc-backref" href="#id29" role="doc-backlink">4.2 Benchmark of 2026-11 (seven routes)</a><a class="headerlink" href="#benchmark-of-2026-11-seven-routes" title="Link to this heading"></a></h3>
+<p>Time per case is the whole request, queue and checks included; for Get a Subset it excludes the wait for a free
+request slot.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 18.0%" />
+<col style="width: 14.0%" />
+<col style="width: 16.0%" />
+<col style="width: 16.0%" />
+<col style="width: 16.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Route</p></th>
+<th class="head"><p>Dates</p></th>
+<th class="head"><p>Successes</p></th>
+<th class="head"><p>Median per case</p></th>
+<th class="head"><p>Range</p></th>
+<th class="head"><p>Received per case (median)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>CDS ARCO Zarr</p></td>
+<td><p>2026-11-10 to 12</p></td>
+<td><p>30 / 30</p></td>
+<td><p>6.8 min</p></td>
+<td><p>2.6–20 min</p></td>
+<td><p>2.5 GB</p></td>
+</tr>
+<tr class="row-odd"><td><p>WEkEO</p></td>
+<td><p>2026-11-10 to 12</p></td>
+<td><p>30 / 30</p></td>
+<td><p>1.2 min</p></td>
+<td><p>0.4–7.3 min</p></td>
+<td><p>0.11 GB</p></td>
+</tr>
+<tr class="row-even"><td><p>DestinE</p></td>
+<td><p>2026-11-10 to 12</p></td>
+<td><p>27 / 30</p></td>
+<td><p>7.8 min</p></td>
+<td><p>2.6–19 min</p></td>
+<td><p>3.1 GB</p></td>
+</tr>
+<tr class="row-odd"><td><p>NCAR kerchunk</p></td>
+<td><p>2026-11-14 to 18</p></td>
+<td><p>30 / 30</p></td>
+<td><p>16 min</p></td>
+<td><p>6.9–33 min</p></td>
+<td><p>7.5 GB</p></td>
+</tr>
+<tr class="row-even"><td><p>CDS API, new requests</p></td>
+<td><p>2026-11-16 to 17</p></td>
+<td><p>10 / 10</p></td>
+<td><p>2.7 h</p></td>
+<td><p>6.5 min–4.4 h</p></td>
+<td><p>0.09 GB</p></td>
+</tr>
+<tr class="row-odd"><td><p>CDS API, repeated requests</p></td>
+<td><p>2026-11-18</p></td>
+<td><p>10 / 10</p></td>
+<td><p>30 s</p></td>
+<td><p>15–73 s</p></td>
+<td><p>0.09 GB</p></td>
+</tr>
+<tr class="row-even"><td><p>NCAR Get a Subset</p></td>
+<td><p>2026-11-14 to 18</p></td>
+<td><p>13 / 20 run</p></td>
+<td><p>6.6 min</p></td>
+<td><p>2.6–12.6 min</p></td>
+<td><p>1.1 GB</p></td>
+</tr>
+<tr class="row-odd"><td><p>NCAR NCSS</p></td>
+<td><p>2026-11-14 to 18</p></td>
+<td><p>0 / 16</p></td>
+<td><p>—</p></td>
+<td><p>—</p></td>
+<td><p>—</p></td>
+</tr>
+</tbody>
+</table>
+<p id="rda-reliability"><strong>Failures.</strong> kerchunk: none in 30 runs. CDS: one empty download blocked the guarded mode for the rest of a
+repetition (this no longer blocks; see <a class="reference internal" href="#rda-cdsapi"><span class="std std-ref">2.1 CDS API (--cdsapi)</span></a>). Get a Subset: seven failures in three cases, most from the
+toolkit’s size check (corrected). NCSS: timeouts, HTTP 504 and incomplete responses in every attempt. DestinE: two
+network failures and one passing data defect in the first repetition.</p>
+</section>
+<section id="full-tests-with-the-main-command-2026-11-23-and-24">
+<h3><a class="toc-backref" href="#id30" role="doc-backlink">4.3 Full tests with the main command (2026-11-23 and 24)</a><a class="headerlink" href="#full-tests-with-the-main-command-2026-11-23-and-24" title="Link to this heading"></a></h3>
+<p>One case (<code class="docutils literal notranslate"><span class="pre">19790205</span></code>), area = track + 15° (225 × 633 points), 34 six-hourly times, one run per route.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 16.0%" />
+<col style="width: 22.0%" />
+<col style="width: 22.0%" />
+<col style="width: 20.0%" />
+<col style="width: 20.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Route</p></th>
+<th class="head"><p>Levels</p></th>
+<th class="head"><p>Acquisition</p></th>
+<th class="head"><p>Received</p></th>
+<th class="head"><p>Estimate checked before</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>kerchunk</p></td>
+<td><p>37</p></td>
+<td><p>31 min</p></td>
+<td><p>9.85 GiB, 170 requests</p></td>
+<td><p>9.86 GiB (dry run)</p></td>
+</tr>
+<tr class="row-odd"><td><p>WEkEO</p></td>
+<td><p>37</p></td>
+<td><p>≈ 24 min (17 min queue)</p></td>
+<td><p>1.60 GiB, 1 order</p></td>
+<td><p>3.54 GiB (upper bound)</p></td>
+</tr>
+<tr class="row-even"><td><p>ARCO</p></td>
+<td><p>13</p></td>
+<td><p>13 min 13 s</p></td>
+<td><p>4.60 GiB, 4,431 reads</p></td>
+<td><p>12.16 GiB (upper bound)</p></td>
+</tr>
+<tr class="row-odd"><td><p>DestinE</p></td>
+<td><p>19</p></td>
+<td><p>16 min 50 s</p></td>
+<td><p>8.79 GiB, 1,528 requests</p></td>
+<td><p>45.23 GiB (upper bound)</p></td>
+</tr>
+</tbody>
+</table>
+<p>The CDS API, Get a Subset and NCSS were not run with the main command in these tests.</p>
+</section>
+<section id="earlier-tests-of-the-ncar-methods-d-bench-2026-10-31">
+<span id="rda-dbench-history"></span><h3><a class="toc-backref" href="#id31" role="doc-backlink">4.4 Earlier tests of the NCAR methods (D-Bench, 2026-10-31)</a><a class="headerlink" href="#earlier-tests-of-the-ncar-methods-d-bench-2026-10-31" title="Link to this heading"></a></h3>
+<p>Before the routes were integrated, the three NCAR methods were timed on ten cases with <strong>37 levels</strong> and separate
+test clients (not the toolkit’s), one run per case and method, on one day. Kept as history; the clients have changed
+since.</p>
+<figure class="align-default" id="id6">
+<a class="reference internal image-reference" href="_images/stageB_time.png"><img alt="Minutes to a validated NetCDF file for each case (ordered by data size) and NCAR method, D-Bench 2026-10-31." src="_images/stageB_time.png" style="width: 100%;" /></a>
+<figcaption>
+<p><span class="caption-text">D-Bench, 2026-10-31 (history): time to a validated NetCDF file, one run per case and NCAR method, with the test
+clients of that date. Cases are ordered by size. × marks a failed run, – a case not run, “inc” a Get a Subset case
+not submitted.</span><a class="headerlink" href="#id6" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id7">
+<a class="reference internal image-reference" href="_images/stageB_transfer.png"><img alt="Bytes received divided by the float32 content V for each case and NCAR method, D-Bench 2026-10-31." src="_images/stageB_transfer.png" style="width: 100%;" /></a>
+<figcaption>
+<p><span class="caption-text">D-Bench, 2026-10-31 (history): bytes received (failed attempts included) divided by the values needed, for each
+case.</span><a class="headerlink" href="#id7" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>In those tests Get a Subset took a median of 16 min (6–38 min, 9 cases), kerchunk 41 min (14–74 min, 10 cases) and
+NCSS 25 min (11–93 min, 4 cases). The run table is <code class="docutils literal notranslate"><span class="pre">_static/remote_data_acquisition/stageB_runs.csv</span></code>; the cases are
+described in <a class="reference internal" href="remote_data_acquisition_case_details.html"><span class="doc">Acquisition tests: case details</span></a>.</p>
+<p><strong>Details and provenance.</strong> The protocols, sealed requests and per-case results of all these tests are kept in the
+permanent records of the project (<code class="docutils literal notranslate"><span class="pre">docs/evolution/</span></code>).</p>
+</section>
+</section>
+<section id="known-limitations">
+<span id="rda-limitations"></span><h2><a class="toc-backref" href="#id32" role="doc-backlink">5. Known limitations</a><a class="headerlink" href="#known-limitations" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>ARCO has 13 levels.</strong> Their effect on the cycle was measured on ten cases of one region (1979–1980, fixed
+box) by subsampling 37-level files: small in the median for energy contents and main conversions, up to 54 %
+for boundary terms and residuals in single cases (see <a class="reference internal" href="#rda-vertical"><span class="std std-ref">3.2 Vertical levels: what changes in the cycle</span></a>). The 17 levels of DestinE were
+measured on one case only.</p></li>
+<li><p><strong>DestinE: reduced precision and large chunks.</strong> Values rounded to 10 bits of mantissa in both stores (see
+<a class="reference internal" href="#rda-destine-warning"><span class="std std-ref">the DestinE warning</span></a>); the v3 store, the default, was tested on one case, where it gave
+the values of the v2 store. Data added to the v3 store after 2026-07 were not checked. Its chunks of 60 days make
+short cases transfer much more than they keep.</p></li>
+<li><p><strong>NCSS is unreliable:</strong> 0 of 16 in the 2026-11 benchmark; it stays experimental.</p></li>
+<li><p><strong>GDEX publishes months after the CDS:</strong> recent cases need the CDS, WEkEO or ARCO.</p></li>
+<li><p><strong>Get a Subset depends on free request slots:</strong> waits of hours are possible.</p></li>
+<li><p><strong>No route cancels remote work</strong> when the client is stopped: CDS jobs and WEkEO orders stay on the account.</p></li>
+<li><p><strong>Each route was tested with the main command on one case.</strong> Times and volumes for other areas and periods are
+not established.</p></li>
+<li><p><strong>Greenwich:</strong> with the CDS and WEkEO routes, a track given in 0–360° that crosses 0° gives a west edge larger
+than the east edge; give such tracks in −180–180°.</p></li>
+<li><p><strong>Concurrency:</strong> two runs writing the same file at the same time are prevented only for <code class="docutils literal notranslate"><span class="pre">--ncar</span></code>.</p></li>
+<li><p><strong>Byte counts</strong> include the response bodies, not the HTTP, TLS and TCP/IP overheads; the network traffic is
+slightly larger.</p></li>
+<li><p><strong>Products change:</strong> the ARCO and Earth Data Hub services warn that formats may change; check this page against
+the date of your run.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="examples_and_tutorials.html" class="btn btn-neutral float-left" title="Examples and Tutorials" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="results.html" class="btn btn-neutral float-right" title="Results" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024-2026, Danilo Couto de Souza.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

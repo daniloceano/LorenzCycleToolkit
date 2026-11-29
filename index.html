@@ -4,9 +4,10 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LorenzCycleToolkit &mdash; LorenzCycleToolKit 2.0.0 documentation</title>
+  <title>LorenzCycleToolkit &mdash; LorenzCycleToolKit 2.1.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=c3bed73a" />
 
   
   <!--[if lt IE 9]>
@@ -15,7 +16,7 @@
   
         <script src="_static/jquery.js?v=5d32c60e"></script>
         <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="_static/documentation_options.js?v=51b770b3"></script>
+        <script src="_static/documentation_options.js?v=20623aea"></script>
         <script src="_static/doctools.js?v=9a2dae69"></script>
         <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
         <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
@@ -44,22 +45,27 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="overview.html">Overview</a></li>
 <li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="configuration.html">Configuration</a></li>
 <li class="toctree-l1"><a class="reference internal" href="usage.html">Usage</a></li>
-<li class="toctree-l1"><a class="reference internal" href="usage.html#advanced-options">Advanced Options</a></li>
-<li class="toctree-l1"><a class="reference internal" href="usage.html#automatic-era5-data-download">Automatic ERA5 Data Download</a></li>
-<li class="toctree-l1"><a class="reference internal" href="usage.html#flags">Flags</a></li>
-<li class="toctree-l1"><a class="reference internal" href="usage.html#common-issues-and-questions">Common Issues and Questions</a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples_and_tutorials.html">Examples and Tutorials</a></li>
-<li class="toctree-l1"><a class="reference internal" href="cdsapi_example.html">CDS API - Complete Example</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Data Acquisition</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="remote_data_acquisition.html">Remote Data Acquisition Methods</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Results and Scientific Background</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="results.html">Results</a></li>
-<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Troubleshooting and FAQ</a></li>
 <li class="toctree-l1"><a class="reference internal" href="file_naming_convention.html">File Naming Convention</a></li>
 <li class="toctree-l1"><a class="reference internal" href="math.html">Mathematics</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Help and Project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Troubleshooting and FAQ</a></li>
 <li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing</a></li>
 <li class="toctree-l1"><a class="reference internal" href="support.html">Support and Issue Reporting</a></li>
 <li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
@@ -94,7 +100,7 @@
 <h1>LorenzCycleToolkit<a class="headerlink" href="#lorenzcycletoolkit" title="Link to this heading"></a></h1>
 <p>Welcome to the LorenzCycleToolkit documentation! This toolkit is designed to calculate the Lorenz Energy Cycle (LEC) for specific atmospheric regions.</p>
 <div class="toctree-wrapper compound">
-<p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="overview.html">Overview</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="overview.html#what-is-the-lorenz-energy-cycle">What is the Lorenz Energy Cycle?</a></li>
@@ -105,6 +111,7 @@
 <li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="installation.html#prerequisites">Prerequisites</a></li>
 <li class="toctree-l2"><a class="reference internal" href="installation.html#installation-methods">Installation Methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#optional-packages-for-the-download-routes">Optional Packages for the Download Routes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="installation.html#troubleshooting">Troubleshooting</a></li>
 <li class="toctree-l2"><a class="reference internal" href="installation.html#next-steps">Next Steps</a></li>
 </ul>
@@ -113,7 +120,7 @@
 <li class="toctree-l2"><a class="reference internal" href="configuration.html#namelist-file">Namelist File</a></li>
 <li class="toctree-l2"><a class="reference internal" href="configuration.html#box-limits-file-optional">Box Limits File (Optional)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="configuration.html#track-file-optional">Track File (Optional)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="configuration.html#namelist-for-era5-data-cds-api">Namelist for ERA5 Data (CDS API)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="configuration.html#namelist-for-era5-data-cds-api-wekeo-arco-and-destine">Namelist for ERA5 Data (CDS API, WEkEO, ARCO and DestinE)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="configuration.html#next-steps">Next Steps</a></li>
 </ul>
 </li>
@@ -124,20 +131,12 @@
 <li class="toctree-l2"><a class="reference internal" href="usage.html#fixed-framework">Fixed Framework</a></li>
 <li class="toctree-l2"><a class="reference internal" href="usage.html#moving-framework">Moving Framework</a></li>
 <li class="toctree-l2"><a class="reference internal" href="usage.html#interactive-domain-selection">Interactive Domain Selection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#advanced-options">Advanced Options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#automatic-era5-data-download">Automatic ERA5 Data Download</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#flags">Flags</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#problems">Problems</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="usage.html#advanced-options">Advanced Options</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="usage.html#custom-output-names">Custom Output Names</a></li>
-<li class="toctree-l2"><a class="reference internal" href="usage.html#using-pre-computed-vorticity">Using Pre-computed Vorticity</a></li>
-<li class="toctree-l2"><a class="reference internal" href="usage.html#working-with-mpas-a-data">Working with MPAS-A Data</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="usage.html#automatic-era5-data-download">Automatic ERA5 Data Download</a></li>
-<li class="toctree-l1"><a class="reference internal" href="usage.html#flags">Flags</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="usage.html#experimental-options">Experimental options</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="usage.html#common-issues-and-questions">Common Issues and Questions</a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples_and_tutorials.html">Examples and Tutorials</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="examples_and_tutorials.html#tutorial-1-basic-fixed-framework-analysis">Tutorial 1: Basic Fixed Framework Analysis</a></li>
 <li class="toctree-l2"><a class="reference internal" href="examples_and_tutorials.html#tutorial-2-moving-framework-with-track-file">Tutorial 2: Moving Framework with Track File</a></li>
@@ -147,29 +146,33 @@
 <li class="toctree-l2"><a class="reference internal" href="examples_and_tutorials.html#next-steps">Next Steps</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="cdsapi_example.html">CDS API - Complete Example</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="cdsapi_example.html#step-by-step-example">Step-by-Step Example</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cdsapi_example.html#what-happens-behind-the-scenes">What Happens Behind the Scenes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cdsapi_example.html#expected-output">Expected Output</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cdsapi_example.html#common-use-cases">Common Use Cases</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cdsapi_example.html#troubleshooting">Troubleshooting</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cdsapi_example.html#advanced-custom-temporal-resolution">Advanced: Custom Temporal Resolution</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cdsapi_example.html#notes-and-limitations">Notes and Limitations</a></li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Data Acquisition</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="remote_data_acquisition.html">Remote Data Acquisition Methods</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="remote_data_acquisition.html#quick-choice">1. Quick choice</a></li>
+<li class="toctree-l2"><a class="reference internal" href="remote_data_acquisition.html#the-routes">2. The routes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="remote_data_acquisition.html#differences-in-the-data">3. Differences in the data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="remote_data_acquisition.html#about-the-measurements">4. About the measurements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="remote_data_acquisition.html#known-limitations">5. Known limitations</a></li>
 </ul>
 </li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Results and Scientific Background</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="results.html">Results</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="results.html#main-results-file">Main Results File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="results.html#per-level-files-quantities-and-units">Per-Level Files: Quantities and Units</a></li>
+<li class="toctree-l2"><a class="reference internal" href="results.html#vertical-level-figures">Vertical-Level Figures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="results.html#figures-produced-by-earlier-versions">Figures Produced by Earlier Versions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="results.html#log-file">Log File</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Troubleshooting and FAQ</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html#track-file-issues">Track File Issues</a></li>
-<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html#units-and-variable-specifications">Units and Variable Specifications</a></li>
-<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html#data-format-and-loading-issues">Data Format and Loading Issues</a></li>
-<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html#memory-and-performance-issues">Memory and Performance Issues</a></li>
-<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html#configuration-issues">Configuration Issues</a></li>
-<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html#cds-api-issues">CDS API Issues</a></li>
-<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html#still-having-issues">Still Having Issues?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="results.html#run-status-file">Run Status File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="results.html#scientific-metadata-file">Scientific Metadata File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="results.html#domain-selection-file">Domain Selection File</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="file_naming_convention.html">File Naming Convention</a><ul>
@@ -182,7 +185,25 @@
 <li class="toctree-l2"><a class="reference internal" href="math.html#mass-continuity-diagnostic">Mass-continuity diagnostic</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing</a></li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Help and Project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Troubleshooting and FAQ</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html#installation-and-configuration">1. Installation and Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html#input-data-and-tracks">2. Input Data and Tracks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html#remote-acquisition">3. Remote Acquisition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html#performance-and-memory">4. Performance and Memory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html#results-and-figures">5. Results and Figures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html#frequently-asked-questions">6. Frequently Asked Questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html#reporting-a-problem">7. Reporting a Problem</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="contributing.html#branches-and-releases">Branches and releases</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="support.html">Support and Issue Reporting</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="support.html#getting-support">Getting Support</a></li>
 <li class="toctree-l2"><a class="reference internal" href="support.html#reporting-issues">Reporting Issues</a></li>
@@ -208,7 +229,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, Danilo Couto de Souza.</p>
+    <p>&#169; Copyright 2024-2026, Danilo Couto de Souza.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
