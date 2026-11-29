@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "lorenzcycletoolkit"
-version = "2.0.0"
+version = "2.1.0"
 description = "A toolkit for calculating the Lorenz Energy Cycle in atmospheric systems"
 readme = "README.md"
 authors = [
@@ -49,7 +49,7 @@ arco = ["zarr>=3.4.2,<4", "numcodecs>=0.17.1", "fsspec>=2026.9.0", "aiohttp>=3.9
 destine = ["zarr>=3.4.2,<4", "numcodecs>=0.17.1", "fsspec>=2026.9.0", "aiohttp>=3.9"]
 
 [project.urls]
-Documentation = "https://lorenzcycletoolkit.readthedocs.io/"
+Documentation = "https://daniloceano.github.io/LorenzCycleToolkit/"
 Source = "https://github.com/daniloceano/LorenzCycleToolkit"
 Tracker = "https://github.com/daniloceano/LorenzCycleToolkit/issues"
 

@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-11-29
+
+**Upgrading from 2.0.0 to 2.1.0.** Most commands work as before, but check scripts that call the toolkit for these changes, each described in the entries below:
+the command can now exit with status 2 (invalid arguments, or results that would be overwritten) and status 3 (results complete but a requested figure missing);
+a run refuses to write into a results directory that already has files unless you pass `--overwrite`;
+`-o/--outname` now names the results directory and every file in it, not only the main CSV;
+one vertical control volume is used for all time steps, so results of `--track` and `--choose` change when some pressure level is incomplete at some time step;
+the package now needs `xarray>=2026.9.0`, `dask>=2026.8.0` and `cyclophaser==1.7.3`, and the extras `[arco]` and `[destine]` need zarr 3;
+the input NetCDF file is no longer deleted after a run.
+
 ### Stage 5 of the modernisation project: final cleanup (2026-11)
 
 #### Fixed
@@ -613,7 +623,7 @@ onwards; see the notes below for which terms are affected.
 
 - `docs/source/math.rst` updated for the equations above, with the source of
   each adopted form recorded alongside it.
-## [1.1.11] - 2025-02-26
+## [1.1.11] - 2026-02-26
 
 ### Changed
 
