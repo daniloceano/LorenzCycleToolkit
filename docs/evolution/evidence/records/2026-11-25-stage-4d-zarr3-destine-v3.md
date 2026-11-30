@@ -33,9 +33,9 @@ atualizado. Escolhas aprovadas na Etapa 0 (25/11/2026, "Sim, as 4 recomendaçõe
 
 ## 2. Versões
 
-| Pacote | Mac, CI e Swell antes (`lorenz`) | Depois (`requirements.txt`, Swell `lorenz-4d`) | Motivo |
+| Pacote | Mac, CI e [servidor remoto] antes (`lorenz`) | Depois (`requirements.txt`, [servidor remoto] `lorenz-4d`) | Motivo |
 |---|---|---|---|
-| Python | 3.12.12 (Mac, Swell); 3.12.16 (CI) | igual | — |
+| Python | 3.12.12 (Mac, [servidor remoto]); 3.12.16 (CI) | igual | — |
 | zarr / numcodecs | — | 3.4.2 / 0.17.1 | D-043 |
 | xarray | 2024.2.0 | 2026.9.0 | primeiro que lê com zarr 3 nas versões disponíveis |
 | fsspec | 2024.6.1 | 2026.9.0 | acesso HTTP |
@@ -45,14 +45,14 @@ atualizado. Escolhas aprovadas na Etapa 0 (25/11/2026, "Sim, as 4 recomendaçõe
 | donfig, google-crc32c, msgspec | — | 0.8.1.post1, 1.9.0, 0.22.0 | dependências do zarr 3 |
 | numpy, pandas, scipy, netCDF4, h5py, h5netcdf, MetPy, Cartopy, matplotlib | 2.0.0, 2.2.2, 1.14.0, 1.7.1.post1, 3.11.0, 1.3.0, 1.6.2, 0.23.0, 3.9.1 | **iguais** | identidade bit a bit |
 
-Ambiente `lorenz-4d` na Swell: clone de `lorenz` + `pip install -r requirements.txt` da branch; `pip check` sem
+Ambiente `lorenz-4d` no [servidor remoto]: clone de `lorenz` + `pip install -r requirements.txt` da branch; `pip check` sem
 problemas; diferença de `pip freeze` = exatamente as linhas acima. `lorenz` não foi alterado.
 
 `pyproject.toml`: extras `[arco]` e `[destine]` = `zarr>=3.4.2,<4`, `numcodecs>=0.17.1`, `fsspec>=2026.9.0`,
 `aiohttp>=3.9`; limites inferiores de xarray (2026.9.0) e dask (2026.8.0) = versões testadas. Os workflows de CI não
 mudaram: instalam `requirements.txt`, que agora inclui o zarr.
 
-## 3. Sondagem do store v3 (Swell, 25/11/2026, token da 2b via `DESTINE_EDH_TOKEN`)
+## 3. Sondagem do store v3 ([servidor remoto], 25/11/2026, token da 2b via `DESTINE_EDH_TOKEN`)
 
 6 requisições, ≈ 94 KB, todas HTTP 200: `zarr.json` raiz do v3 (49 KB), `.zmetadata` do v2 (42 KB), coordenadas
 `isobaricInhPa`, `latitude`, `longitude` do v3 e um HEAD de `valid_time`.
@@ -96,11 +96,11 @@ arredondados para 10 bits e o codec de 13 bits não os altera. Os textos foram c
   (teste do grafo); store com sharding recusado antes de ler blocos; opção v2 e store desconhecido; no máximo 4
   leituras simultâneas (ARCO e DestinE); chaves de metadados dos dois formatos; recusa de zarr 2; ajuda da linha de
   comando (`tests/test_cli_help.py`).
-- Swell, `lorenz-4d`, árvore de trabalho: testes Zarr e de ajuda 100 passaram. Suíte completa: ver §5.1.
+- [servidor remoto], `lorenz-4d`, árvore de trabalho: testes Zarr e de ajuda 100 passaram. Suíte completa: ver §5.1.
 
 ### 5.1 Suíte completa
 
-Swell, 25/11/2026, `CARTOPY_DATA_DIR` = cache Natural Earth da Swell (sem ele, os testes de mapas dão erro de
+[servidor remoto], 25/11/2026, `CARTOPY_DATA_DIR` = cache Natural Earth do [servidor remoto] (sem ele, os testes de mapas dão erro de
 ambiente, como nas suítes da 4b·3):
 
 | Código / ambiente | Resultado |
@@ -209,11 +209,11 @@ As 2 leituras e 36 bytes a mais são metadados lidos pelo zarr 3 ao abrir o stor
 O aviso de precisão do v3, a ajuda de `--destine`/`--destine-store`, as docs (§2.7, §3.1, limitações), o CHANGELOG, a
 D-043 e este registro diziam que o v3 guarda 13 bits e é 8 × mais preciso. Corrigidos para o que foi medido (10 bits nos
 dois stores, mesmos valores). O aviso de precisão passou a ser o mesmo para v3 e v2 (`PRECISION_WARNING`, o texto da
-4b·3). Testes afetados (DestinE, ajuda, ARCO, empacotamento): 104 passaram na Swell.
+4b·3). Testes afetados (DestinE, ajuda, ARCO, empacotamento): 104 passaram no [servidor remoto].
 
 ## 8. Pendências para a retenção
 
-Nada foi apagado na Swell. Pasta da etapa `/p1-swell/danilocs/lectk_stage4d_zarr3_20261125` (4,6 GB):
+Nada foi apagado no [servidor remoto]. Pasta da etapa `[área de dados do servidor]/lectk_stage4d_zarr3_20261125` (4,6 GB):
 
 - `real_destine_v3/` (arquivo v3 1,84 GB, proveniência, LEC), `real_arco/` (arquivo 1,26 GB, proveniência, LEC),
   `cmp/` (grade comum v3, LEC, `cmp_v3.out`), `regress_f923d80/` (78 rodadas, 105 MB), `code_f923d80/`, `dev/`,
@@ -249,7 +249,9 @@ depois do merge.
   - O build do Sphinx (`-n -W`, mesmo ambiente isolado) a partir de um `git archive` de `436279b` terminou sem avisos.
   - A página `remote_data_acquisition` diz "10 bits of mantissa". "13 bits" só aparece onde se explica que é o valor
     declarado nos metadados do v3.
-  - Em `docs/source` não há caminho da Swell nem credencial.
-- **Pendências da etapa 4:** retenção dos dados na Swell (D-028; ver §8) e resumo de transferência. Fica registrado
+  - Em `docs/source` não há caminho do [servidor remoto] nem credencial.
+- **Pendências da etapa 4:** retenção dos dados no [servidor remoto] (D-028; ver §8) e resumo de transferência. Fica registrado
   também o `FutureWarning` de `drop` → `drop_vars` em `src/utils/preprocessing.py` (linhas 428 e 430) visto na
   regressão (§6); ele não afeta o resultado.
+
+> Nota de 30/11/2026: caminhos e nome do servidor substituídos por rótulos em 30/11/2026; histórico no Git.

@@ -58,7 +58,7 @@ testes novos. Nenhum teste existente mudou de resultado, e o LEC não foi altera
 
 ## 2. Tarefa B — 34 × 35 horários (só leitura)
 
-**Autorização:** o responsável autorizou, em 23/11/2026, a leitura na Swell (D-034) do track e do código do harness.
+**Autorização:** o responsável autorizou, em 23/11/2026, a leitura no [servidor remoto] (D-034) do track e do código do harness.
 Foram lidos: o track `track_19790205.txt` (copiado para fora do repositório; sha256 conferido), e `bench2b.py` e
 `boxes/boxes.json` (selado) da 2b. Nada foi alterado, copiado além do track, nem baixado.
 
@@ -115,3 +115,5 @@ cabeça do PR. A D-038, marcada "a aprovar com o diff", foi aprovada com a autor
 
 ARCO, DestinE, robustez do kerchunk, reescrita da documentação (4c). Aprovação, merge, CI e releitura entram por nota
 posterior.
+
+> Nota de 30/11/2026: nome do servidor substituído por rótulo em 30/11/2026; histórico no Git.

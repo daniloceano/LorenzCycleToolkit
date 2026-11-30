@@ -5,7 +5,7 @@ dado de outra rota muda, e o cálculo do LEC também não muda. `main`, tags e r
 
 **Base:** `develop` em `1a714dd` (conferido antes da branch); `main` em `48fe8e2`.
 
-**Estado:** implementação, testes offline e teste real na Swell concluídos (§5). O teste real **não demonstrou
+**Estado:** implementação, testes offline e teste real no [servidor remoto] concluídos (§5). O teste real **não demonstrou
 identidade bit a bit** com a rota CDS da 2b: `u`, `v` e `w` são idênticos; `t` e `z` diferem por arredondamento; o LEC
 difere em no máximo 0,007 %.
 
@@ -18,7 +18,7 @@ WEkEO.
 
 ## 1. Etapa 0 (4b·0): investigação
 
-### 1.1 Harness da 2b na Swell (só leitura, D-034)
+### 1.1 Harness da 2b no [servidor remoto] (só leitura, D-034)
 
 O responsável foi avisado no início da leitura. Nenhuma credencial foi aberta, copiada ou citada; só se verificou que
 `~/.hdarc` existe.
@@ -143,7 +143,7 @@ Os testes novos são todos offline, com a `hda` e o `cdsapi` simulados:
   nenhuma chamada; pedido com falha; prazo da fila; resposta que não é NetCDF;
 - **linha de comando:** combinações inválidas saem com código 2.
 
-## 5. Teste real na Swell (23/11/2026)
+## 5. Teste real no [servidor remoto] (23/11/2026)
 
 **Autorização:** o responsável aprovou o diff (commit `cb54b69` na branch `feat/stage-4b1-wekeo`) e a comparação na
 região comum. O teto de 1 GiB foi revisto após consulta: o limite superior calculado era de 3,54 GiB, e o responsável
@@ -151,7 +151,7 @@ avaliou o risco como baixo e liberou mais volume. O teste rodou com `--max-gib 4
 
 **Montagem:**
 
-- pasta nova `/p1-swell/danilocs/lectk_stage4b1_wekeo_20261123/`, fora do repositório (≈ 3 GB);
+- pasta nova `[área de dados do servidor]/lectk_stage4b1_wekeo_20261123/`, fora do repositório (≈ 3 GB);
 - código: `git archive` de `cb54b69`;
 - `venv` com `--system-site-packages` sobre o ambiente `lorenz` e `hda` 2.40;
 - track `9da9d809…` (o selado da 2b) e caixa e namelist copiados da pasta da 4a.1.
@@ -269,3 +269,5 @@ namelist do LEC (§7) foi corrigido e os 34 × 35 horários (§5.4) foram explic
 
 ARCO e DestinE, robustez do kerchunk, conferência dos 34 × 35 horários e reescrita da documentação (4c). Merge, CI e
 releitura entram depois, por nota.
+
+> Nota de 30/11/2026: caminhos e nome do servidor substituídos por rótulos em 30/11/2026; histórico no Git.

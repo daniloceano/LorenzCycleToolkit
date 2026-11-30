@@ -1,6 +1,6 @@
 # Visão geral e limites
 
-**Corte: 26/11/2026** (antes, 07/11/2026). O objetivo atual do Projeto Evolução é incluir novas fontes de download de ERA5 no LECTK e documentar cada uma, com validação científica externa, entregando tudo numa única nova versão oficial ao fim (decisões do responsável de 07/11).
+**Corte: 30/11/2026** (antes, 26/11 e 07/11/2026). **O projeto de modernização foi encerrado formalmente em 30/11/2026** (D-058). O objetivo atual do Projeto Evolução é incluir novas fontes de download de ERA5 no LECTK e documentar cada uma, com validação científica externa, entregando tudo numa única nova versão oficial ao fim (decisões do responsável de 07/11).
 
 O LorenzCycleToolkit (LECTK) realiza diagnósticos energéticos do ciclo de Lorenz. O Projeto Evolução organiza melhorias científicas, computacionais e de obtenção de dados sob decisões explícitas, mantendo o arquivo local `infile` como fluxo principal (D-001) e a CDS API como integração opcional (D-002).
 
@@ -24,7 +24,13 @@ Decisões assentadas: preservar equações e convenções por padrão (D-003); d
 | 25/11/2026 | Encerramento da etapa 4 | Retenção validada (PR #90) |
 | 26/11/2026 | Atualização de estado (Frente S) | D-045 a D-047; [registro](evidence/records/2026-11-26-frente-s-state-update.md) |
 | 27/11/2026 | Etapa 3 (níveis verticais) | Medição simples em 10 casos; 32 → 13 níveis muda os termos em 0,2–5,7 % na mediana; [registro](evidence/records/2026-11-27-stage-3-vertical-levels-results.md). Nota de 27/11/2026: a faixa exclui o termo M (mediana de 14,9 %, classe d); encerrada com retenção validada ([registro](evidence/records/2026-11-27-stage-3-retention.md)) |
+| 28/11/2026 | Etapa 5 (arrumação) | PR #95; [registro](evidence/records/2026-11-28-stage-5-cleanup.md) |
+| 29/11/2026 | Etapa 6: versão 2.1.0 | D-052 a D-055; recomendação de 3.0.0 não seguida; [registro](evidence/records/2026-11-29-stage-6-release-2.1.0.md) |
+| 30/11/2026 | Marco B (retenção) | D-056 e D-057; 152,89 GB apagados, 0 falhas; [registro](evidence/records/2026-11-30-stage-6-marco-b-retention.md) |
+| 30/11/2026 | **Encerramento do projeto de modernização** (corte desta atualização) | D-058; [registro](evidence/records/2026-11-30-modernization-project-closure.md) |
 
-**Estado em 27/11/2026:** 1, 2a, 2a.1, 2b, 3 e 4 concluídas; 5 (arrumação) não aberta; 6 (versão única) exige autorização específica.
+**Estado em 30/11/2026:** etapas 1 a 6 concluídas e projeto encerrado; backlog G–J e itens novos não abertos; revisão dos retidos pela D-057; "operacionalizar o LEC" fora do projeto (D-045). Nada foi aberto pelo encerramento.
+
+*Estado anterior, mantido como histórico:* **Estado em 27/11/2026:** 1, 2a, 2a.1, 2b, 3 e 4 concluídas; 5 (arrumação) não aberta; 6 (versão única) exige autorização específica.
 
 **Quatro conceitos distintos:** aprovação de uma formulação, reprodução de referência numérica, CI verde e validação física independente. Os três primeiros não provam o quarto. O código posterior ao PyPI 2.0.0 pode continuar registrando o mesmo texto de versão; citar o commit exato nos resultados.

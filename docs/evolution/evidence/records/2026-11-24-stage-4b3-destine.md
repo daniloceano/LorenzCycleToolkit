@@ -6,7 +6,7 @@ dado de outra rota muda, e o cálculo do LEC também não muda. `main`, tags e r
 **Base:** `develop` em `eca3864` (merge do encerramento da 4b·2, PR #83, conferido antes da branch
 `feat/stage-4b3-destine`); `main` em `48fe8e2`.
 
-**Estado:** implementação, testes offline e teste real concluídos na Swell (§4, §5). Os dois critérios foram atendidos:
+**Estado:** implementação, testes offline e teste real concluídos no [servidor remoto] (§4, §5). Os dois critérios foram atendidos:
 dados idênticos à DestinE da 2b e, contra o CDS, só BΦE acima de 1 % (1,21 %), como na 2b para este caso.
 
 ## Resumo em linguagem simples
@@ -21,15 +21,15 @@ não proíbe.
 
 ## 1. Etapa 0
 
-### 1.1 Harness da 2b na Swell (só leitura, avisado ao responsável em 24/11, D-034)
+### 1.1 Harness da 2b no [servidor remoto] (só leitura, avisado ao responsável em 24/11, D-034)
 
-**Encontrado** em `/p1-swell/danilocs/lectk_bench2b_20261109/harness/bench2b.py` (o registro da 4b·2 disse "não
+**Encontrado** em `[área de dados do servidor]/lectk_bench2b_20261109/harness/bench2b.py` (o registro da 4b·2 disse "não
 encontrado", porque procurou em outras pastas). Credenciais não lidas nem copiadas.
 
 | Item | Harness da 2b (`route_zarr`, `_zarr_open`, `_zarr_select`) |
 |---|---|
 | Store | `https://data.earthdatahub.destine.eu/era5/reanalysis-era5-pressure-levels-v0.zarr` (Zarr v2, metadados consolidados) |
-| Autenticação | HTTP *basic*, usuário `edh` e o token como senha (`aiohttp.BasicAuth`); token em `~/.config/lectk_bench/destine_token` |
+| Autenticação | HTTP *basic*, usuário `edh` e o token como senha (`aiohttp.BasicAuth`); token em `[pasta de credenciais de benchmark]/destine_token` |
 | Bibliotecas | zarr 2.18.4, numcodecs 0.15.1, fsspec 2024.6.1, aiohttp 3.14.5, xarray 2024.2.0, dask 2024.7.0 |
 | Paralelismo | 4 (`gather_batch_size` e `num_workers`) |
 | Recorte | `sel` por horários, níveis e fatias de latitude/longitude; longitude 0..360 dividida em dois arcos quando cruza Greenwich |
@@ -135,7 +135,7 @@ Novos: `src/utils/destine_edh.py`, `tests/test_destine_edh.py`, este registro. A
 
 ## 4. Testes
 
-Na **Swell** (D-034), pasta `/p1-swell/danilocs/lectk_stage4b3_destine_20261124/`: `base/` (export de `eca3864`) e `work/`
+No **[servidor remoto]** (D-034), pasta `[área de dados do servidor]/lectk_stage4b3_destine_20261124/`: `base/` (export de `eca3864`) e `work/`
 (árvore de trabalho da branch, copiada por `tar`/`scp`); ambiente `lorenz` (Python 3.12.12, numpy 2.0.0, xarray 2024.2.0,
 sem zarr, como a CI) e um `venv` sobre ele com zarr 2.18.4, numcodecs 0.15.1, aiohttp 3.14.5 e fsspec 2024.6.1. Suíte
 completa, sem rede:
@@ -156,9 +156,9 @@ mudou de resultado.
 1. A primeira rodada foi tentada **neste Mac** (contra a D-034, sem consulta) e o travou: o teste "o grafo não cresce"
    montava um store sintético de 400 dias com a grade inteira em memória (~99 GB). O teste foi reescrito: o store longo é
    alongado **só nos metadados** (`resize` do zarr), e os stores dos demais testes foram reduzidos a 13 horas e à caixa;
-   o arquivo inteiro roda com no máximo 0,7 GB. Depois disso, todo o trabalho de teste passou para a Swell, por
+   o arquivo inteiro roda com no máximo 0,7 GB. Depois disso, todo o trabalho de teste passou para o [servidor remoto], por
    orientação do responsável.
-2. Na primeira rodada da Swell, `test_packaging::test_every_imported_distribution_is_declared` falhou por causa de
+2. Na primeira rodada do [servidor remoto], `test_packaging::test_every_imported_distribution_is_declared` falhou por causa de
    32 arquivos `._*.py` (atributos estendidos do macOS) criados pelo `tar` da cópia, não pelo código; apagados das cópias,
    as duas suítes "depois" foram refeitas (números acima).
 
@@ -176,13 +176,13 @@ zarr 3; autenticação *basic* e *trace* só no *mapper*; contador HTTP; arquivo
 `--max-requests`, `--delete-downloaded-input`, opções aceitas, texto do `--help`); o token não aparece em log nem na
 proveniência.
 
-## 5. Teste real na Swell (24/11/2026)
+## 5. Teste real no [servidor remoto] (24/11/2026)
 
 **Autorizações do responsável (24/11):** diff aprovado e commit `cc9729f` antes do teste; credencial: **o token da 2b**
-(`~/.config/lectk_bench/destine_token`), passado ao processo por `DESTINE_EDH_TOKEN` dentro do comando, sem ser lido,
+(`[pasta de credenciais de benchmark]/destine_token`), passado ao processo por `DESTINE_EDH_TOKEN` dentro do comando, sem ser lido,
 copiado ou impresso; limites **`--max-requests 2000`** e **`--max-gib 46`**, aprovados sobre a estimativa da §1.3.
 
-**Ambiente (pasta nova, fora do repositório):** `/p1-swell/danilocs/lectk_stage4b3_destine_20261124/` (2,8 GB). **Código:
+**Ambiente (pasta nova, fora do repositório):** `[área de dados do servidor]/lectk_stage4b3_destine_20261124/` (2,8 GB). **Código:
 clone git da branch no commit `cc9729f2ae76aa4f0da2976906c765d7d844675a`**, sem alterações locais (`git status` vazio);
 a proveniência grava esse SHA em `lectk_commit` (D-040 atendida sem comparação de hashes). `venv-zarr` sobre o ambiente
 `lorenz` (Python 3.12.12, numpy 2.0.0, xarray 2024.2.0) mais zarr 2.18.4, numcodecs 0.15.1, aiohttp 3.14.5 e fsspec
@@ -205,7 +205,7 @@ namelist, sha256 iguais). Nenhuma pasta existente foi alterada (2b, fase 2, 4b·
 | Níveis | 19 confirmados no store (1000 → 1 hPa), avisos (a) e (b) no log, no atributo do arquivo e na proveniência |
 | Arquivo | 1 840 155 398 B; sha256 `ee5e846388d892573e34bfaf9faa92b8681a706268f7c1529c46e5b1ca258add`; 34 horários (1979-03-18 12 UTC a 03-26 18 UTC) × 19 níveis × 225 × 633; N−24 W−82 S−80 E76 |
 | CSV do LEC (34 × 26) | sha256 `7ba757d2a4def7b830e492205a6f88ade932959e40082d09da2df5138da8b18c` |
-| Token | não aparece em nenhum arquivo de `run/` e `logs_real/` (busca feita na Swell sem imprimir o valor) |
+| Token | não aparece em nenhum arquivo de `run/` e `logs_real/` (busca feita no [servidor remoto] sem imprimir o valor) |
 
 O uso desta execução na cota de novembro: 1 528 das 500 000 requisições (0,3 %).
 
@@ -252,7 +252,7 @@ níveis, que não foi medido aqui (a LZV mediu outro caso por subamostragem).
 
 ### 5.4 Onde estão os resultados
 
-Pasta `/p1-swell/danilocs/lectk_stage4b3_destine_20261124/`: `code/` (clone em `cc9729f`), `run/` e `logs_real/` (teste
+Pasta `[área de dados do servidor]/lectk_stage4b3_destine_20261124/`: `code/` (clone em `cc9729f`), `run/` e `logs_real/` (teste
 real), `cmp/` (grade comum, LEC da comparação, `lec_by_term_destine_new_vs_cds34.csv`, saídas), `cmp_data.py`,
 `cmp_lec.py`, `run_main.sh`; `base/`, `base_z/`, `work/`, `work_z/` e `logs/` (suítes da §4). O destino da pasta fica
 para o fim da etapa 4 (D-028).
@@ -277,7 +277,7 @@ PR #84 integrado em `develop` pelo responsável em 24/11/2026 (23:42 UTC); merge
 passaram (`build` do GitHub Actions, duas vezes, e `ci/circleci: build_test`). `main` ficou em `48fe8e2`, sem tag nem
 release; nenhuma tag contém `cc9729f`.
 
-### 7.2 Identidade do código testado na Swell
+### 7.2 Identidade do código testado no [servidor remoto]
 
 **O que foi comparado.** O teste real (§5) rodou num clone git da branch no commit `cc9729f`, sem alterações locais
 (§5, `git status` vazio), e `lectk_commit` da proveniência registra esse SHA. Na releitura (24/11/2026), comparou-se esse
@@ -288,12 +288,14 @@ commit com o merge pelo Git:
   registro), todos do commit `07bc624`; nenhum código, teste, dependência ou página do Read the Docs muda;
 - o sha256 de `src/utils/destine_edh.py` no merge é `601f57eb…`, o mesmo do commit testado.
 
-**Limite da afirmação.** A identidade vale para os arquivos rastreados; o ambiente da Swell (`lorenz` mais `venv-zarr`,
-versões na §5) não é parte da comparação. Não houve nova leitura na Swell para este encerramento.
+**Limite da afirmação.** A identidade vale para os arquivos rastreados; o ambiente do [servidor remoto] (`lorenz` mais `venv-zarr`,
+versões na §5) não é parte da comparação. Não houve nova leitura no [servidor remoto] para este encerramento.
 
 ### 7.3 Pendências para a 4c
 
 - Reescrever o §2.6 de `remote_data_acquisition.rst` (hoje com uma nota de atualização; o formato de bloco ali é o do v3).
 - Decidir se o LECTK passa a ler os stores Zarr v3 da EDH (exige zarr 3 e outro xarray).
-- Retenção da pasta da Swell (2,8 GB) no fim da etapa 4 (D-028).
+- Retenção da pasta do [servidor remoto] (2,8 GB) no fim da etapa 4 (D-028).
 
+
+> Nota de 30/11/2026: caminhos e nome do servidor substituídos por rótulos em 30/11/2026; histórico no Git.

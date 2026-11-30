@@ -6,6 +6,8 @@
 
 **Atualização de 26/11/2026 (Frente S):** corte de estado em 26/11. Etapas 1, 2a, 2a.1, 2b e 4 concluídas; 3 e 5 não abertas; 6 bloqueada. Ver [panorama](overview.md), [fila](queue.md) e [registro](evidence/records/2026-11-26-frente-s-state-update.md).
 
+**Atualização de 30/11/2026 (encerramento):** o projeto de modernização foi **encerrado formalmente** (D-058): etapas 1–6 da fila de 07/11 concluídas, versão 2.1.0 publicada, Marco B executado. A fila fica como histórico e nada novo foi aberto. Ver [registro de encerramento](evidence/records/2026-11-30-modernization-project-closure.md), [panorama](overview.md) e [fila](queue.md). No mesmo registro, caminhos pessoais e o nome do servidor foram substituídos por rótulos.
+
 ## Navegação
 
 - [Panorama](overview.md)

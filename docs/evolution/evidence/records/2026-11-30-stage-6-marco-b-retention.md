@@ -39,9 +39,9 @@ referências CDS, a memória das campanhas e o caso de regressão 19790205 ficam
   ([registro de 25/11](2026-11-25-stage-4-retention.md), §8) fica **encerrada sem ação**.
 - **Local da D-Bench**, que faltava no [registro de 01/11](2026-11-01-dbench-retention-cleanup.md) (correção por
   nota; aquele registro não foi alterado):
-  - área principal em `/p1-swell/danilocs/dbench_private`, com o diagnóstico pós-encerramento e a auditoria ao lado;
-  - cópia de preservação na área de usuário em `/home`, que é **outro dispositivo do mesmo servidor**.
-- **Dispositivos:** `/home` e `/p1-swell` são sistemas de arquivos distintos. Havia ≈ 1,1 TB livres em `/home`.
+  - área principal em `[área de dados do servidor]/dbench_private`, com o diagnóstico pós-encerramento e a auditoria ao lado;
+  - cópia de preservação na área de usuário em `[área de preservação no segundo disco]`, que é **outro dispositivo do mesmo servidor**.
+- **Dispositivos:** `[área de preservação no segundo disco]` e `[volume de dados do servidor]` são sistemas de arquivos distintos. Havia ≈ 1,1 TB livres em `[área de preservação no segundo disco]`.
 
 ## 2. Decisões aprovadas ("pacote recomendado", 30/11/2026; D-056)
 
@@ -49,7 +49,7 @@ referências CDS, a memória das campanhas e o caso de regressão 19790205 ficam
 |---|---|
 | D-Bench | **Nas duas cópias**, descartar os NetCDF NCAR montados (Get a Subset, kerchunk e NCSS da Etapa B; minibench da Etapa A) e as partes brutas Get a Subset C2 e C4. Ficam as referências CDS, protocolos, registros, código congelado, resultados negativos, diagnóstico pós-encerramento e auditoria |
 | D-Bench, 35 itens INVESTIGAR por cópia (0,95 GiB) | Passam a **ARQUIVAR** como resultados negativos: 15 partes brutas do diagnóstico Get a Subset de 30/10, o NetCDF montado desse diagnóstico, 9 partes NCSS de 19800318 nunca montadas e 10 arquivos pequenos de metadados |
-| DestinE v2 (12 arquivos, 4,85 GB) | Ganha **segunda cópia em `/home`**. As originais ficam, inclusive os 9 `common_destine_*` que o manifesto marcou como CONDICIONAL |
+| DestinE v2 (12 arquivos, 4,85 GB) | Ganha **segunda cópia em `[área de preservação no segundo disco]`**. As originais ficam, inclusive os 9 `common_destine_*` que o manifesto marcou como CONDICIONAL |
 | Etapa 4 | Reduzida ao **caso 19790205 em todas as rotas** (15 entradas) e às 5 referências kerchunk lidas pela regressão da 4a1. Saem 43 entradas de outros casos e as 10 referências kerchunk da 2b; 5 delas eram idênticas, por sha256, às da 4a1 |
 | LZV | Descartar o espelho ARCO A1 (1 788 objetos): recuperável da fonte pública e com sha256 por objeto no inventário v2 selado |
 | Etapa 3 | Tudo fica (15,2 MB) |
@@ -71,7 +71,7 @@ As fases correram em sequência e só seguiam se a anterior terminasse sem falha
 
 | Fase | Itens | Bytes | Falhas |
 |---|---:|---:|---:|
-| Cópia da DestinE v2 para a área de preservação em `/home` | 12 | 4 851 108 451 | 0 |
+| Cópia da DestinE v2 para a área de preservação em `[área de preservação no segundo disco]` | 12 | 4 851 108 451 | 0 |
 | LZV: espelho ARCO A1 | 1 788 | 2 711 925 619 | 0 |
 | Etapa 4: entradas e referências | 53 | 7 716 090 769 | 0 |
 | Links pendurados da etapa 4 (entradas da fase 2) | 43 | — | 0 |
@@ -117,8 +117,8 @@ As fases correram em sequência e só seguiam se a anterior terminasse sem falha
 
 **Por dispositivo** (`df`, espaço usado):
 
-- **`/home`:** −66 382 127 104 B (**61,82 GiB líquidos**, já descontada a nova cópia). O uso caiu de 16 % para 11 %.
-- **`/p1-swell`:** −76,05 GiB pela soma do `du` das pastas (81 661 031 313 B) e −81 089 081 344 B pelo `df`. A
+- **`[área de preservação no segundo disco]`:** −66 382 127 104 B (**61,82 GiB líquidos**, já descontada a nova cópia). O uso caiu de 16 % para 11 %.
+- **`[volume de dados do servidor]`:** −76,05 GiB pela soma do `du` das pastas (81 661 031 313 B) e −81 089 081 344 B pelo `df`. A
   diferença vem da atividade de outros usuários no sistema de arquivos compartilhado.
 
 ## 6. Consequências aceitas na aprovação
@@ -137,11 +137,11 @@ As fases correram em sequência e só seguiam se a anterior terminasse sem falha
 
 | Conjunto | O que fica | Onde |
 |---|---|---|
-| D-Bench | 9 NetCDF CDS de referência; protocolos, registros e ledgers; código congelado; resultados negativos (piloto NCAR da tentativa b, recovery1, diagnóstico de tamanho NCSS e os 35 antigos INVESTIGAR); diagnóstico pós-encerramento e auditoria. ≈ 13,0 GB por cópia | duas cópias, em `/p1-swell` e em `/home` |
-| Etapa 4 | Caso 19790205 em todas as rotas (15 entradas), 5 referências kerchunk da 4a1, harness, scripts, R-DIAG, R-EXTRATO e R-EVIDENCIA | `/p1-swell` |
-| DestinE v2 | Os 12 arquivos | duas cópias: originais em `/p1-swell`; cópia somente leitura com `SHA256SUMS` em `/home` |
-| LZV | Toda a memória e os NetCDF A1, A3 e NCAR | `/p1-swell` |
-| Etapa 3 | Tudo (15,2 MB) | `/p1-swell` |
+| D-Bench | 9 NetCDF CDS de referência; protocolos, registros e ledgers; código congelado; resultados negativos (piloto NCAR da tentativa b, recovery1, diagnóstico de tamanho NCSS e os 35 antigos INVESTIGAR); diagnóstico pós-encerramento e auditoria. ≈ 13,0 GB por cópia | duas cópias, em `[volume de dados do servidor]` e em `[área de preservação no segundo disco]` |
+| Etapa 4 | Caso 19790205 em todas as rotas (15 entradas), 5 referências kerchunk da 4a1, harness, scripts, R-DIAG, R-EXTRATO e R-EVIDENCIA | `[volume de dados do servidor]` |
+| DestinE v2 | Os 12 arquivos | duas cópias: originais em `[volume de dados do servidor]`; cópia somente leitura com `SHA256SUMS` em `[área de preservação no segundo disco]` |
+| LZV | Toda a memória e os NetCDF A1, A3 e NCAR | `[volume de dados do servidor]` |
+| Etapa 3 | Tudo (15,2 MB) | `[volume de dados do servidor]` |
 
 **Próximo marco de revisão dos retidos (D-057):** a próxima versão estável ou 30/11/2027, o que vier primeiro. Como no
 Marco B, o marco é gatilho de revisão, não autorização de exclusão.
@@ -173,3 +173,5 @@ os manifestos usados, o log por arquivo, a lista de links, as permissões altera
 O resumo de transferência fica fora do repositório (D-044).
 
 Aprovado pelo responsável, PR #100.
+
+> Nota de 30/11/2026: caminhos substituídos por rótulos em 30/11/2026; histórico no Git.

@@ -85,12 +85,12 @@ outras regiões, estações ou modo móvel.
 - Cálculo: 10 casos × 3 conjuntos + controles ≈ 35 execuções LEC em arquivo local (segundos a poucos minutos cada).
 - Reaproveitado (só leitura): caixas seladas, arquivos de 13 níveis e CSVs de referência da 2b. Nada retido é
   alterado, movido ou apagado (cópia única, até o Marco B).
-- Resultados fora do Git, em nova pasta `/p1-swell/danilocs/lectk_stage3_levels_<data>/`, com sha256.
+- Resultados fora do Git, em nova pasta `[área de dados do servidor]/lectk_stage3_levels_<data>/`, com sha256.
 
 ## 8. Portões
 
 1. Aprovação deste pré-registro e dos limites.
-2. Inspeção somente leitura na Swell (disponibilidade, `develop` do clone, env `lorenz-4d`, caixas seladas e
+2. Inspeção somente leitura no [servidor remoto] (disponibilidade, `develop` do clone, env `lorenz-4d`, caixas seladas e
    arquivos de 13 níveis retidos, disco livre, processos em curso) → relatório ao responsável.
 3. Confirmação do uso da credencial WEkEO pelo responsável → downloads.
 4. LEC, controles e tabelas; C1 deve passar antes da interpretação.
@@ -101,4 +101,6 @@ outras regiões, estações ou modo móvel.
 Hipótese K; 1000 hPa abaixo do relevo (D-015); eleger fonte; mudar o padrão de níveis do LECTK (se sugerido,
 vira recomendação para decisão separada); alterar código.
 
-Aprovado pelo responsável em 27/11/2026, no pedido de execução da etapa 3; uso da credencial WEkEO autorizado no mesmo dia, depois da inspeção somente leitura da Swell.
+Aprovado pelo responsável em 27/11/2026, no pedido de execução da etapa 3; uso da credencial WEkEO autorizado no mesmo dia, depois da inspeção somente leitura do [servidor remoto].
+
+> Nota de 30/11/2026: caminhos e nome do servidor substituídos por rótulos em 30/11/2026; histórico no Git.

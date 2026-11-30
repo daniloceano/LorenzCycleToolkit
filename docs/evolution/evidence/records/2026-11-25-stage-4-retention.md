@@ -1,8 +1,8 @@
-# Etapa 4 — retenção dos dados na Swell (GOV-RET-01, D-028) e D-044 (25/11/2026)
+# Etapa 4 — retenção dos dados no [servidor remoto] (GOV-RET-01, D-028) e D-044 (25/11/2026)
 
 **Estado operacional: ENCERRADA — RETENÇÃO VALIDADA.**
 
-**Natureza:** só documentação no repositório; nenhum código, teste, dependência ou CI mudou. Na Swell, as exclusões
+**Natureza:** só documentação no repositório; nenhum código, teste, dependência ou CI mudou. No [servidor remoto], as exclusões
 foram feitas exclusivamente pelo manifesto aprovado. `main`, tags e releases ficam inalterados.
 
 **Base:** `develop` em `b4c68bd` (PR #89); `main` em `48fe8e2`. Branch única do encerramento (D-042):
@@ -10,17 +10,17 @@ foram feitas exclusivamente pelo manifesto aprovado. `main`, tags e releases fic
 
 ## Resumo em linguagem simples
 
-As campanhas da 2b e os testes da etapa 4 tinham deixado **80,9 GB** em dez pastas na Swell. Foram **apagados
+As campanhas da 2b e os testes da etapa 4 tinham deixado **80,9 GB** em dez pastas no [servidor remoto]. Foram **apagados
 56,84 GB (52,93 GiB)**: downloads brutos já cobertos pelos arquivos de entrada guardados, cópias idênticas dos mesmos
 arquivos, peças de pedidos que falharam, cópias de código idênticas ao Git, ambientes recriáveis e temporários. Ficam
 **24,04 GB**, que são as entradas das 78 comparações de regressão (e os resultados de referência), os manifestos, selos
 e relatórios da 2b, o código exclusivo (harness e scripts de comparação) e poucos extras. Esses retidos continuam
-**só na Swell**: o responsável **dispensou a cópia independente** (§4). Nada foi baixado.
+**só no [servidor remoto]**: o responsável **dispensou a cópia independente** (§4). Nada foi baixado.
 
 ## 1. Escopo e autorização
 
 - **Política:** [GOV-RET-01](../../retention-policy.md), incluindo a emenda do §7; D-028 (dados guardados até o fim da
-  etapa 4), D-034 (Swell com consulta prévia), D-042 (branch única) e D-044 (§9).
+  etapa 4), D-034 ([servidor remoto] com consulta prévia), D-042 (branch única) e D-044 (§9).
 - **Parte 1:** inventário só de leitura (listagem completa, sha256 de todos os arquivos de 1 MB ou mais, links,
   hardlinks, manifestos da 2b, blobs de cada cópia de código contra o Git). Ver §2.
 - **Parte 2:** manifesto apresentado e **aprovado expressamente pelo responsável em 25/11/2026** (todo o manifesto,
@@ -29,7 +29,7 @@ e relatórios da 2b, o código exclusivo (harness e scripts de comparação) e p
 
 ## 2. Inventário (somente leitura)
 
-Pastas em `/p1-swell/danilocs/`: `lectk_bench2b_20261109` (fase 1), `lectk_bench2b_round2_20261113` (rodada
+Pastas em `[área de dados do servidor]/`: `lectk_bench2b_20261109` (fase 1), `lectk_bench2b_round2_20261113` (rodada
 complementar), `lectk_bench2b_phase2_20261119` (fase 2), `lectk_stage4a_diag_20261122`, `lectk_stage4a_kerchunk_20261123`,
 `lectk_stage4a1_default_cap_20261123`, `lectk_stage4b1_wekeo_20261123`, `lectk_stage4b2_arco_20261124`,
 `lectk_stage4b3_destine_20261124` e `lectk_stage4d_zarr3_20261125`: **22.954 arquivos e links** (26.439 entradas com
@@ -92,7 +92,7 @@ entrada; `MANIFESTO_EXCLUSAO_diretorios.tsv`: diretórios que ficam vazios):
 | RETER | R-EVIDENCIA | 7.074 | 50.001.600 | manifestos, selos, relatórios, logs, scripts, CSVs de referência |
 | INVESTIGAR | — | 0 | 0 | nenhum arquivo de 1 MB ou mais ficou sem classe |
 
-**Fora do escopo e não tocados:** `/p1-swell/danilocs/LorenzCycleToolkit` (clone em `develop` `c0e3942`, mais um arquivo
+**Fora do escopo e não tocados:** `[área de dados do servidor]/LorenzCycleToolkit` (clone em `develop` `c0e3942`, mais um arquivo
 não rastreado `inputs/namelist_WRF_bigua`; **INVESTIGAR** em outra ocasião) e `lectk_zarr_vertical_20261102` (LZV, outra
 frente já encerrada, retido até o Marco B).
 
@@ -103,13 +103,13 @@ foi apagado** (proposta do responsável; pode servir fora do projeto); reavaliar
 
 - **Proposta:** camadas 0 e 1 (evidência, código e scripts exclusivos; os arquivos da DestinE v2, 4,52 GiB), em pasta local
   fora do Git; camada 2 (demais entradas, 11,45 GiB) dependia de decisão, pelo espaço no Mac Mini.
-- **Decisão do responsável (25/11/2026):** pular a cópia. Motivos dados: é muito mais rápido baixar de novo na Swell que
+- **Decisão do responsável (25/11/2026):** pular a cópia. Motivos dados: é muito mais rápido baixar de novo no [servidor remoto] que
   transferir, e ele não quer muitos dados no computador. **A escolha é dele**; ficou registrada aqui.
 - **O que aconteceu:** a camada 0 (7.053 arquivos, 435 MB) foi copiada e conferida; a camada 1 foi iniciada e
   interrompida em cerca de 2,1 GB de 4,85 GB. **A cópia local foi apagada por inteiro** a pedido do responsável (a
   primeira tentativa de `rm` falhou em arquivos selados somente leitura; liberei a escrita só dentro dessa pasta e apaguei).
   Nada dessa cópia resta no Mac Mini.
-- **Consequência:** os retidos têm **uma só cópia, na Swell**. Em particular, os 12 conteúdos da DestinE v2 (4,52 GiB: 10
+- **Consequência:** os retidos têm **uma só cópia, no [servidor remoto]**. Em particular, os 12 conteúdos da DestinE v2 (4,52 GiB: 10
   `common_destine_*` da fase 2, `4b3/run/case_19790205.nc` e `4b3/cmp/destine_new_19790205.nc`) só se recuperariam de
   novo se o store v2 continuar sendo servido (D-043 o mantém como alternativa enquanto for servido) e, mesmo então, a
   igualdade de bytes não está garantida. O responsável decidiu assumir isso.
@@ -128,7 +128,7 @@ foi apagado** (proposta do responsável; pode servir fora do projeto); reavaliar
 - **Tentativa 2 (22:33 UTC, 1 min):** `chmod u+w` em **104 diretórios do manifesto** (todos dentro dessas duas árvores);
   **15.775 arquivos e links apagados (56.787.560.060 B) e 1.899 diretórios removidos; 0 falhas.** Com o tar da tentativa 1:
   15.776 entradas, 56.837.838.460 B.
-- **Registro durável:** `/p1-swell/danilocs/lectk_stage4d_zarr3_20261125/retention_stage4_20261125/` (7,0 MB;
+- **Registro durável:** `[área de dados do servidor]/lectk_stage4d_zarr3_20261125/retention_stage4_20261125/` (7,0 MB;
   `SHA256SUMS` conferido): manifestos, o documento de aprovação, os dois logs por arquivo, a conferência final e os
   três scripts. sha256: `exec_log.txt` `60e4ea3e…7c42`, `exec_log_tentativa1.txt` `a97acf44…0490`, `verify_after.txt`
   `2a5fc0a9…4cec6`, `exec_manifest.py` `dae45898…3c36`, `exec_manifest2.py` `122b623f…2c6`, `verify_after.py` `f40914f0…6666`.
@@ -162,7 +162,7 @@ foi apagado** (proposta do responsável; pode servir fora do projeto); reavaliar
 
 ## 7. Retenções (todas até o Marco B, D-013, salvo nota)
 
-| O que | Onde (`/p1-swell/danilocs/`) | Finalidade | Reavaliação |
+| O que | Onde (`[área de dados do servidor]/`) | Finalidade | Reavaliação |
 |---|---|---|---|
 | 57 destinos de entrada da fase 2 (30 conteúdos) | `lectk_bench2b_20261109/runs/campaign/…`, `lectk_bench2b_round2_20261113/runs/campaign/…` (links em `lectk_bench2b_phase2_20261119/inputs/`) | base de regressão do ambiente (78 comparações) | Marco B |
 | 5 entradas principais e 5 de grade comum da etapa 4 (caso 19790205) | `lectk_stage4{a1,b1,b2,b3}_*/run{,2}/case_19790205.nc`, `lectk_stage4a_kerchunk_*/out/common_kerchunk_*`, `lectk_stage4b1_*/lec34/{wekeo_new,cds_2b}_*`, `lectk_stage4b2_*/cmp/arco_new_*`, `lectk_stage4b3_*/cmp/destine_new_*` | idem | Marco B |
@@ -172,14 +172,14 @@ foi apagado** (proposta do responsável; pode servir fora do projeto); reavaliar
 | Referências kerchunk | `lectk_bench2b_20261109/ref/kerchunk_refs`, `lectk_stage4a1_default_cap_20261123/run/inputs/kerchunk_refs` | a regressão da 4a1 as lê; os bytes da 2b e da 4a diferem | Marco B |
 | Captura bruta do diagnóstico da 4a (R-DIAG, 105 MB) | `lectk_stage4a_diag_20261122/data/` | o pedido 989514 foi apagado no NCAR; não se recria | Marco B (decidir descartar ou não) |
 | 19 arquivos fora do GitHub e `dev.tgz` | em `lectk_stage4b2_*/code{,_v1}`, `lectk_stage4b3_*/work{,_z}`, `lectk_stage4d_*/dev{,2}`, `lectk_stage4a1_*/code` | rascunhos e versões locais não publicadas | Marco B |
-| Ambiente `lorenz-4d` | `/home/danilocs/.conda/envs/lorenz-4d` | ambiente do projeto (D-043) | Marco B |
-| Ambiente `lorenz` | `/home/danilocs/.conda/envs/lorenz` | pode servir fora do projeto | Marco B |
+| Ambiente `lorenz-4d` | `[ambientes conda do servidor]/lorenz-4d` | ambiente do projeto (D-043) | Marco B |
+| Ambiente `lorenz` | `[ambientes conda do servidor]/lorenz` | pode servir fora do projeto | Marco B |
 
 **Recriar código das campanhas:** `git archive <commit>` com os commits da §2.
 
 ## 8. Pendências
 
-- **INVESTIGAR:** o clone `/p1-swell/danilocs/LorenzCycleToolkit` (fora da lista).
+- **INVESTIGAR:** o clone `[área de dados do servidor]/LorenzCycleToolkit` (fora da lista).
 - **Backlog de código** (registrado em [queue.md](../../queue.md)): trocar `drop` por `drop_vars` em
   `src/utils/preprocessing.py` (linhas 428 e 430). É o aviso de depreciação do xarray; não muda resultados.
 - **Resumo de transferência:** fora do repositório (D-044).
@@ -187,3 +187,5 @@ foi apagado** (proposta do responsável; pode servir fora do projeto); reavaliar
 ## 9. Fechamento (D-044)
 
 Aprovado pelo responsável, PR #90.
+
+> Nota de 30/11/2026: caminhos e nome do servidor substituídos por rótulos em 30/11/2026; histórico no Git.
