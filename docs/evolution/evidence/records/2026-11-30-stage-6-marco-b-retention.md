@@ -172,4 +172,4 @@ os manifestos usados, o log por arquivo, a lista de links, as permissões altera
 
 O resumo de transferência fica fora do repositório (D-044).
 
-Aprovado pelo responsável, PR #N.
+Aprovado pelo responsável, PR #100.
