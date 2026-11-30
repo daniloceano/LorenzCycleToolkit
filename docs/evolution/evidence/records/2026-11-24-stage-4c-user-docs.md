@@ -1,7 +1,7 @@
 # Etapa 4c — reescrita da documentação de usuário das rotas ERA5 (24/11/2026)
 
 **Natureza:** registro documental. Só documentação de usuário (`docs/source`), registros e `CHANGELOG.md`. Nenhum
-código, teste, dependência ou CI muda. Nenhum uso da Swell e nenhum download. `main`, tags e releases inalterados.
+código, teste, dependência ou CI muda. Nenhum uso do [servidor remoto] e nenhum download. `main`, tags e releases inalterados.
 
 **Base:** `develop` em `dbd7fbc` (PR #85); `main` em `48fe8e2`. Etapa 3 "Não aberta" (conferido). Branch única da
 etapa: `docs/stage-4c-user-docs` (D-042).
@@ -109,6 +109,8 @@ presente na página e na tabela de fatos acima; nenhum número novo.
   - a árvore do merge é idêntica à do commit `b37420d` (diff vazio);
   - o build do Sphinx (`-n`, o mesmo ambiente isolado) a partir de um `git archive` de `30e6c2b` terminou com 0 avisos;
   - a página renderizada tem os 7 cartões de prós e contras;
-  - em `docs/source` não há caminho da Swell nem credencial, só modelos como `<your-api-key>`.
-- **Pendências da etapa 4 (sem mudança):** decisão sobre ler os stores Zarr v3 da DestinE, retenção dos dados na Swell
+  - em `docs/source` não há caminho do [servidor remoto] nem credencial, só modelos como `<your-api-key>`.
+- **Pendências da etapa 4 (sem mudança):** decisão sobre ler os stores Zarr v3 da DestinE, retenção dos dados no [servidor remoto]
   (D-028) e resumo de transferência. Os dois achados do `--help` (§6) continuam abertos para decisão.
+
+> Nota de 30/11/2026: nome do servidor substituído por rótulo em 30/11/2026; histórico no Git.

@@ -1,7 +1,7 @@
 # Etapa 0 e etapa 4a — rotas ERA5, correções dos clientes NCAR e CDS e kerchunk como padrão do `--ncar`
 
 **Data:** 19/11/2026. **Base:** `develop` em `d65e515` (PR #74); `main` em `48fe8e2`.
-**Estado deste registro:** integrado em `develop` pelo PR #75 (merge `c0e3942`); diagnóstico na Swell **confirmado** (23/11/2026); verificação do kerchunk como padrão e encerramento na §6 (23/11/2026); teto de volume do `--ncar` (4a.1) na §7 (23/11/2026).
+**Estado deste registro:** integrado em `develop` pelo PR #75 (merge `c0e3942`); diagnóstico no [servidor remoto] **confirmado** (23/11/2026); verificação do kerchunk como padrão e encerramento na §6 (23/11/2026); teto de volume do `--ncar` (4a.1) na §7 (23/11/2026).
 
 ## 1. Decisões do responsável (19/11/2026)
 
@@ -12,7 +12,7 @@
 | D-031 | ARCO Zarr terá integração nativa; substitui a orientação da LZV de "não implementar rota Zarr agora" (base: D-012). |
 | D-032 | Etapa 4 dividida em 4a (correções e padrão), 4b (um cliente por PR, começando pela WEkEO) e 4c (reescrita completa da documentação, por último). |
 | D-033 | Proteção do CDS: estado remoto conhecido e encerrado não bloqueia (no máximo uma nova tentativa de download, sem novo pedido); estado desconhecido ou pendente continua bloqueando. |
-| D-034 | A Swell é o servidor de processamento preferido, sempre com consulta prévia ao responsável. |
+| D-034 | O [servidor remoto] é o servidor de processamento preferido, sempre com consulta prévia ao responsável. |
 
 ## 2. Inventário das rotas após a 4a
 
@@ -50,11 +50,11 @@
 oeste).
 
 **Proveniência.** Registros da 2b lidos sem alteração em
-`/p1-swell/danilocs/lectk_bench2b_round2_20261113` (`logs/campaign_rep{1,2,3}_gas_19790205.log`,
+`[área de dados do servidor]/lectk_bench2b_round2_20261113` (`logs/campaign_rep{1,2,3}_gas_19790205.log`,
 `manifests/campaign/rep1/gas/19790205_case.json`, estados `subset_request*.json` das três repetições).
 Pedido de teste: mesmo controle do segmento oeste da 2b (`d633000`, `197903181200/to/197903270000`,
 T/Z/W/U/V, −34,75 a −70, −71,75 a −0,25), pedido GDEX 989514. Script e dados em
-`/p1-swell/danilocs/lectk_stage4a_diag_20261122/` (fora do repositório; ≈ 101 MB); só o arquivo T de
+`[área de dados do servidor]/lectk_stage4a_diag_20261122/` (fora do repositório; ≈ 101 MB); só o arquivo T de
 19/03/1979 foi baixado, por um soquete TLS bruto com teto de 200 MB.
 
 **Na 2b.** As três repetições falharam no mesmo arquivo
@@ -89,7 +89,7 @@ descartadas para este arquivo. O caso 19790585 não foi testado; a mesma causa �
   catálogo público do GDEX e **ainda não foi conferido** contra o serviço real.
 - Todos os testes novos são offline, com respostas simuladas. Só o arquivo T de 19/03/1979 do caso 19790205
   foi medido de novo; a recuperação completa do caso pela rota Get a Subset não foi refeita.
-- O pedido de teste 989514 não pôde ser apagado (a conexão da Swell com `gdex.ucar.edu` deu timeout duas
+- O pedido de teste 989514 não pôde ser apagado (a conexão do [servidor remoto] com `gdex.ucar.edu` deu timeout duas
   vezes no pedido de remoção); ficou listado como `Completed` e expira pelas regras do GDEX.
 - Os testes de "antes" da correção do limite por arquivo rodaram com o `gdex_sources.py` da `develop`.
 - Os testes de mapas não rodaram localmente (sem os arquivos Natural Earth); ficam para o CI.
@@ -100,17 +100,17 @@ descartadas para este arquivo. O caso 19790585 não foi testado; a mesma causa �
 (`…/thredds/fileServer/files/g/d633000/kerchunk/pressure_levels/`) respondeu **HTTP 404** no serviço real. O catálogo
 `catalog_d633000.xml` do GDEX lista as referências em `files/d633000/kerchunk/pressure_levels/`, sem o `g/`; o
 endereço `https://tds.gdex.ucar.edu/thredds/fileServer/files/d633000/kerchunk/pressure_levels/` respondeu
-**HTTP 200** (`temperature.1970-1979-remote.json`, 14 172 501 B), do Mac e da Swell. Com autorização do responsável,
+**HTTP 200** (`temperature.1970-1979-remote.json`, 14 172 501 B), do Mac e do [servidor remoto]. Com autorização do responsável,
 `KERCHUNK_REFS_URL` foi corrigido, com um teste que falhava antes da correção e passa depois.
 
-**Teste real na Swell (autorizado em 23/11/2026).** Caso 19790205, mesmo pedido selado da rodada 2 da 2b (caixa,
+**Teste real no [servidor remoto] (autorizado em 23/11/2026).** Caso 19790205, mesmo pedido selado da rodada 2 da 2b (caixa,
 13 níveis, 35 horários), método padrão do `--ncar` (`DEFAULT_NCAR_METHOD`, kerchunk), referências numa pasta vazia,
 teto de 12 GiB, um download por vez. Código: `c0e3942` mais a correção do endereço. Pasta:
-`/p1-swell/danilocs/lectk_stage4a_kerchunk_20261123/` (fora do repositório; ≈ 1,7 GB).
+`[área de dados do servidor]/lectk_stage4a_kerchunk_20261123/` (fora do repositório; ≈ 1,7 GB).
 
 | Grandeza | Valor |
 |---|---|
-| 1ª tentativa (11:55–12:09 UTC) | 3 de 5 referências baixadas; a de `u` falhou 4 vezes (1 resposta incompleta e 3 timeouts de conexão da Swell, `Errno 110`); parou antes de qualquer dado do caso |
+| 1ª tentativa (11:55–12:09 UTC) | 3 de 5 referências baixadas; a de `u` falhou 4 vezes (1 resposta incompleta e 3 timeouts de conexão do [servidor remoto], `Errno 110`); parou antes de qualquer dado do caso |
 | 2ª tentativa (12:22–12:52 UTC) | as 3 referências reaproveitadas; `u` e `v` baixadas do endereço corrigido; recuperação completa |
 | Referências | 5 arquivos, 14,2 a 28,2 MB; sha256 iguais aos da rodada 2 da 2b |
 | Tempo de recuperação (2ª tentativa) | 1 560,5 s (2b, rodada 2, rep. 1: 1 914,4 s) |
@@ -125,7 +125,7 @@ reproduz bit a bit a saída da 2b, dentro da tolerância do pré-registro da fas
 
 - O `--ncar` do programa principal usa o teto fixo de 8 GiB (`DEFAULT_MAX_TOTAL_BYTES`) e não tem `--max-gib`;
   recusaria este caso (≈ 10,1 GiB). O teste usou o mesmo cliente com teto de 12 GiB.
-- A conexão da Swell com `tds.gdex.ucar.edu` falhou de forma intermitente (respostas incompletas e timeouts); as 4
+- A conexão do [servidor remoto] com `tds.gdex.ucar.edu` falhou de forma intermitente (respostas incompletas e timeouts); as 4
   tentativas por referência não bastaram na primeira vez. Nenhum arquivo parcial foi guardado.
 
 **Notas do responsável (23/11/2026).**
@@ -133,8 +133,8 @@ reproduz bit a bit a saída da 2b, dentro da tolerância do pré-registro da fas
 - A folga de 2× do Get a Subset (`SUBSET_SIZE_CEILING`) fica mantida por escolha consciente; a causa medida (§4)
   pedia ≈ 0,14 %.
 - O pedido de teste 989514 (§4, §5) foi apagado pelo responsável.
-- O destino de `/p1-swell/danilocs/lectk_stage4a_diag_20261122/` (≈ 101 MB) e de
-  `/p1-swell/danilocs/lectk_stage4a_kerchunk_20261123/` (≈ 1,7 GB) fica para o fim da etapa 4, junto com os dados
+- O destino de `[área de dados do servidor]/lectk_stage4a_diag_20261122/` (≈ 101 MB) e de
+  `[área de dados do servidor]/lectk_stage4a_kerchunk_20261123/` (≈ 1,7 GB) fica para o fim da etapa 4, junto com os dados
   da 2b (D-028).
 
 ## 7. 23/11/2026 — Etapa 4a.1: teto de volume do `--ncar` no programa principal
@@ -179,15 +179,15 @@ Total: 19 falhavam antes (19/19) e 19 passam depois. Suíte completa no Mac (amb
 (`test_packaging::test_installed_metadata_matches_pyproject`, `cmocean` ausente do ambiente instalado, falha igual na
 `develop` limpa) e 16 erros do fixture de Natural Earth (arquivos ausentes localmente; ficam para o CI).
 
-### 7.3 Teste real na Swell (autorizado em 23/11/2026, com consulta prévia, D-034)
+### 7.3 Teste real no [servidor remoto] (autorizado em 23/11/2026, com consulta prévia, D-034)
 
 Comando principal, sem `--ncar-method` e sem `--max-gib`:
 `lorenzcycletoolkit.py case_19790205.nc -f -r --ncar --trackfile inputs/track --time-resolution 6 -o kerchunk_19790205`.
-Pasta nova `/p1-swell/danilocs/lectk_stage4a1_default_cap_20261123/` (fora do repositório; 1,6 GB). Track
+Pasta nova `[área de dados do servidor]/lectk_stage4a1_default_cap_20261123/` (fora do repositório; 1,6 GB). Track
 `track_19790205.txt` (sha256 `9da9d809…`, o selado da 2b), caixa e namelist da fase 2 (cópias das do teste da 4a);
 referências copiadas de `lectk_stage4a_kerchunk_20261123/refs` (sha256 conferidos; as originais não foram
 alteradas). Código: export do checkout **não commitado** sobre `c464955` (sha256 do `git diff HEAD` no momento do
-teste: `58f70d87…`; as alterações posteriores foram só documentação). Ambiente `lorenz` da Swell (Python 3.12.12, NumPy
+teste: `58f70d87…`; as alterações posteriores foram só documentação). Ambiente `lorenz` do [servidor remoto] (Python 3.12.12, NumPy
 2.0.0, xarray 2024.2.0, MetPy 1.6.2). Estimativa prévia (`--dry-run`, mesmo plano): 9,864 GiB, abaixo dos 12 GiB
 aprovados; vigia do meu processo com parada em 12 GiB pelo contador da interface (não disparou).
 
@@ -245,3 +245,5 @@ principal e o LEC não foi refeito sobre o arquivo de grade comum.
 ## Fora deste registro
 
 Aprovação, merge, CI e releitura deste documento não podem constar dele.
+
+> Nota de 30/11/2026: caminhos e nome do servidor substituídos por rótulos em 30/11/2026; histórico no Git.

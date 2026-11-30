@@ -1,15 +1,15 @@
-# Etapa 3 — retenção dos dados na Swell (GOV-RET-01) e encerramento (27/11/2026)
+# Etapa 3 — retenção dos dados no [servidor remoto] (GOV-RET-01) e encerramento (27/11/2026)
 
 **Estado operacional: ENCERRADA — RETENÇÃO VALIDADA.**
 
-**Natureza:** só documentação no repositório; nenhum código, teste, dependência, padrão do LECTK ou CI mudou. Na Swell,
+**Natureza:** só documentação no repositório; nenhum código, teste, dependência, padrão do LECTK ou CI mudou. No [servidor remoto],
 as exclusões foram feitas exclusivamente pelos manifestos aprovados. `main`, tags e releases ficam inalterados.
 
 **Base:** `develop` em `b9f8ea4` (PR #93). Branch única do encerramento (D-042): `docs/stage-3-closure-2026-11-27`.
 
 ## Resumo em linguagem simples
 
-A medição da etapa 3 tinha deixado **19,11 GB** na pasta `/p1-swell/danilocs/lectk_stage3_levels_20261127/`. Foram
+A medição da etapa 3 tinha deixado **19,11 GB** na pasta `[área de dados do servidor]/lectk_stage3_levels_20261127/`. Foram
 **apagados 19,09 GB**: os downloads brutos da WEkEO, os arquivos recortados por conjunto de níveis, a venv do cliente
 `hda` e o clone do código. Ficam **15,2 MB**: os resultados do LEC (CSVs, logs, manifestos de execução), os scripts,
 as tabelas, o estado do download e os selos. Os números da etapa podem ser conferidos com o que ficou; para refazer o
@@ -17,9 +17,9 @@ cálculo a partir dos dados é preciso baixar de novo da WEkEO (§6).
 
 ## 1. Escopo e autorização
 
-- **Política:** [GOV-RET-01](../../retention-policy.md); D-034 (Swell com consulta prévia), D-042 (branch única) e
+- **Política:** [GOV-RET-01](../../retention-policy.md); D-034 ([servidor remoto] com consulta prévia), D-042 (branch única) e
   D-044 (fechamento).
-- **Pasta:** só `/p1-swell/danilocs/lectk_stage3_levels_20261127/`. Os retidos da 2b, da etapa 4 e da LZV não foram
+- **Pasta:** só `[área de dados do servidor]/lectk_stage3_levels_20261127/`. Os retidos da 2b, da etapa 4 e da LZV não foram
   tocados; dois arquivos selados da 2b foram apenas lidos para conferir entradas (§2).
 - **Parte 1:** inventário só de leitura, sem seguir links. Manifesto apresentado ao responsável.
 - **Parte 2:** **aprovação expressa do responsável em 27/11/2026**, incluindo o descarte de `code/`, que estava em
@@ -58,7 +58,7 @@ Script `scripts/execute_exclusion_stage3.py` (`24ebd394…`):
 
 **Resultado:** 1.498 arquivos e links e 242 pastas removidos, **19.092.049.494 bytes** (soma exata dos dois
 manifestos), **sem nenhuma divergência**. `du` da pasta: 19.107.052.617 B antes, 15.154.889 B depois; espaço livre de
-`/p1-swell` aumentou 19.096.477.696 B. Log em `logs/exclusion_stage3.log`; resumo em `state/exclusion_stage3.json`.
+`[volume de dados do servidor]` aumentou 19.096.477.696 B. Log em `logs/exclusion_stage3.log`; resumo em `state/exclusion_stage3.json`.
 
 ## 4. O que ficou (até o Marco B, D-013)
 
@@ -88,3 +88,5 @@ futura não é garantida; um novo download deve ser conferido contra os sha256 d
 ## 7. Fechamento (D-044)
 
 Aprovado pelo responsável, PR #94.
+
+> Nota de 30/11/2026: caminhos e nome do servidor substituídos por rótulos em 30/11/2026; histórico no Git.

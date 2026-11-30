@@ -3,7 +3,7 @@
 **Natureza:** registro documental. Torna permanentes os resultados da etapa 3 (D-016), executada em 27/11/2026
 conforme o [pré-registro](2026-11-27-stage-3-vertical-levels-preregistration.md). **Nada executável muda no
 repositório:** nenhum código, teste, dependência, padrão de níveis ou CI. Dados, scripts, tabelas e selos ficam fora
-do Git, na Swell. `main`, tags e releases continuam inalterados.
+do Git, no [servidor remoto]. `main`, tags e releases continuam inalterados.
 
 **Base:** `develop` em `754ec2e` (PR #92).
 
@@ -25,7 +25,7 @@ um pouco menor (−2,0 %). Em casos isolados, termos de fronteira e resíduos mu
 
 ## 1. Execução
 
-- **Pasta (fora do Git):** `/p1-swell/danilocs/lectk_stage3_levels_20261127/`.
+- **Pasta (fora do Git):** `[área de dados do servidor]/lectk_stage3_levels_20261127/`.
 - **Código do LECTK:** clone de `develop` em `754ec2e4a924b8a7d0a6f9ec5ac18227e338a7eb`, árvore limpa antes e
   depois (D-040); SHA gravado em cada `run_manifest.json`. Ambiente `lorenz-4d` (D-043); para o download, venv
   `--system-site-packages` sobre ele com `hda==2.40`.
@@ -160,3 +160,5 @@ O texto acima fica como foi aprovado; esta nota corrige duas frases do resumo e 
   linha de 27/11/2026 em [overview.md](../../overview.md).
 
 Encerramento e retenção: [registro de retenção da etapa 3](2026-11-27-stage-3-retention.md).
+
+> Nota de 30/11/2026: caminhos e nome do servidor substituídos por rótulos em 30/11/2026; histórico no Git.

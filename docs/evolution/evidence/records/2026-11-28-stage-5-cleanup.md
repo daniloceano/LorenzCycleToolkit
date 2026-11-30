@@ -123,12 +123,13 @@ DestinE (zarr ausente no Mac). Execuções anteriores da etapa: P1 — 758 passa
 ## 8. Branches remotas
 
 - **Excluídas pelo responsável em 27/11/2026:** `cressman-filter` (`bea4ee3`) e `global-deviations` (`1dfd64c`), com
-  cópia em `~/LECTK_archive/branches_apagadas_2026-11-27.bundle` (SHA-256
+  cópia em `[pasta de arquivos do Mac]/branches_apagadas_2026-11-27.bundle` (SHA-256
   `f864df5461eeceafae7c0a27de19225151d018f1a44720d46c3dcac9e978053f`, 97 943 034 bytes; `git bundle verify` ok). Para
-  restaurar:
+  restaurar (**nota de 30/11/2026:** o responsável decidiu descartar esta cópia nessa data; o comando fica só como histórico e
+  só funcionaria se o bundle ainda existisse):
 
   ```bash
-  git fetch ~/LECTK_archive/branches_apagadas_2026-11-27.bundle \
+  git fetch [pasta de arquivos do Mac]/branches_apagadas_2026-11-27.bundle \
     refs/remotes/origin/cressman-filter:refs/heads/cressman-filter \
     refs/remotes/origin/global-deviations:refs/heads/global-deviations
   ```
@@ -166,11 +167,11 @@ DestinE (zarr ausente no Mac). Execuções anteriores da etapa: P1 — 758 passa
   esta etapa.
 - **Não integradas, mantidas:** `gh-pages` e `joss-submission`.
 
-## 9. Swell
+## 9. [servidor remoto]
 
-Em 27/11/2026 o responsável autorizou uma leitura só de consulta do clone `/p1-swell/danilocs/LorenzCycleToolkit` (o
+Em 27/11/2026 o responsável autorizou uma leitura só de consulta do clone `[área de dados do servidor]/LorenzCycleToolkit` (o
 arquivo não rastreado citado na etapa 4). A tentativa de conexão foi em 28/11/2026 e **não foi estabelecida** (`ssh
-swell`: tempo esgotado na troca do banner); nada foi lido nem feito lá, e a tentativa não foi repetida. A pendência do
+[servidor remoto]`: tempo esgotado na troca do banner); nada foi lido nem feito lá, e a tentativa não foi repetida. A pendência do
 clone continua aberta.
 
 ## 10. Pendências e limitações
@@ -191,3 +192,5 @@ clone continua aberta.
 ## 11. Fechamento (D-044)
 
 Aprovado pelo responsável, PR #95.
+
+> Nota de 30/11/2026: caminhos e nome do servidor substituídos por rótulos em 30/11/2026; histórico no Git.
